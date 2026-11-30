@@ -5,6 +5,7 @@ import { VideoBg, SectionHeading, CaseCard, EndingSection, Placeholder, FitText,
 import { Play, X } from "lucide-react";
 import { NavBar } from "./NavBar";
 import { CasePage } from "./CasePage";
+import { TeamPage } from "./TeamPage";
 import { animateScrollTo, useSectionPaging } from "./smoothScroll";
 import { parsePath, routePath, seoFor, casePath, SITE_ORIGIN, type Seo, type Route } from "./routes";
 
@@ -208,6 +209,9 @@ export default function App({ initialPath }: { initialPath?: string }) {
         </main>
       )}
 
+      {/* ── TEAM PAGE ──────────────────────────────────── */}
+      {page === "team" && <TeamPage c={c} />}
+
       {/* ── CASE PAGE ──────────────────────────────────── */}
       {page === "case" && caseId && (
         <CasePage key={caseId} c={c} id={caseId} openCase={openCase} openCases={openCases} goto={goto} linkClick={linkClick} />
@@ -356,6 +360,9 @@ export default function App({ initialPath }: { initialPath?: string }) {
                     {c.whoWeAre.leadLink}
                   </a>
                   {c.whoWeAre.lead.split(c.whoWeAre.leadLink)[1]}
+                  <span className="block mt-4 lg:mt-6">
+                    <a href="/team" onClick={linkClick(() => goPage("team"))} className="btn btn-brand cut-sm !py-2.5 lg:!py-3 !text-[12px] lg:!text-[13px]">{c.team.meetLabel}</a>
+                  </span>
                 </p>
               </div>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 lg:gap-x-10 gap-y-5 lg:gap-y-10 mt-[clamp(1rem,6svh,6rem)]">
@@ -388,33 +395,6 @@ export default function App({ initialPath }: { initialPath?: string }) {
             </section>
           </Placeholder>
 
-          {/* Team */}
-          <Placeholder ready={c.team.ready} label="team photos and names">
-            <section className="mt-24 lg:mt-32 px-6 lg:px-20 py-24 lg:py-32" aria-labelledby="team-heading">
-              <div className="max-w-[1360px] mx-auto">
-                <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 lg:mb-16">
-                  <SectionHeading><span id="team-heading">{c.team.headline}</span></SectionHeading>
-                  <p className="text-[15px] lg:text-[17px] font-medium max-w-[30ch] lg:text-right">{c.team.intro}</p>
-                </div>
-                <ul className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10">
-                  {c.team.members.map((m, i) => (
-                    <li key={m.role + i}>
-                      <div className="relative cut-md bg-zinc-300 overflow-hidden" style={{ aspectRatio: "4 / 5" }}>
-                        {m.photo
-                          ? <img src={m.photo} alt={m.name} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-                          : <span className="absolute inset-0 flex items-center justify-center display text-white/80" style={{ fontSize: "4rem" }} aria-hidden="true">
-                              {m.name.split(" ").map((w) => w[0]).join("")}
-                            </span>}
-                      </div>
-                      <h3 className="mt-4 text-[17px] font-bold" style={{ letterSpacing: "-0.008em" }}>{m.name}</h3>
-                      <p className="text-[13px] font-bold">{m.role}</p>
-                      <p className="text-[12px] text-[color:var(--steel)] mt-1">{m.languages}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-          </Placeholder>
 
           <EndingSection c={c} />
         </main>
@@ -443,7 +423,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
               <ul className="space-y-2.5">
                 {c.nav.links.map((l) => (
                   <li key={l.id}>
-                    <a href={`/#${l.id}`} onClick={linkClick(() => goto(l.id))} className="text-[14px] font-bold text-white/85 hover:text-[color:var(--signal)] transition-colors">{l.label}</a>
+                    <a href={l.page ? `/${l.page}` : `/#${l.id}`} onClick={linkClick(() => (l.page ? goPage(l.page) : goto(l.id)))} className="text-[14px] font-bold text-white/85 hover:text-[color:var(--signal)] transition-colors">{l.label}</a>
                   </li>
                 ))}
                 <li><a href="/portfolio" onClick={linkClick(openCases)} className="text-[14px] font-bold text-white/85 hover:text-[color:var(--signal)] transition-colors">All cases</a></li>

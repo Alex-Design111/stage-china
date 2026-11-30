@@ -15,11 +15,13 @@ export function parsePath(pathname: string): Route {
   const m = p.match(/^\/cases\/([a-z0-9-]+)$/);
   if (m && C.cases.items.some((i) => i.id === m[1])) return { page: "case", caseId: m[1] };
   if (p === "/portfolio" || p === "/cases") return { page: "portfolio", caseId: null };
+  if (p === "/team") return { page: "team", caseId: null };
   return { page: "home", caseId: null };
 }
 
 export function routePath(r: Route): string {
   if (r.page === "case" && r.caseId) return casePath(r.caseId);
+  if (r.page === "team") return "/team";
   return r.page === "portfolio" ? "/portfolio" : "/";
 }
 
@@ -48,6 +50,14 @@ export function seoFor(r: Route): Seo {
       image: DEFAULT_IMAGE,
     };
   }
+  if (r.page === "team") {
+    return {
+      title: "Our Team: Event Producers in Shanghai, Beijing & Hong Kong | Stagency",
+      description: "Meet the Stagency China team: event producers, designers and project managers in Shanghai, Beijing, Shenzhen and Hong Kong, backed by New Imagination DMC.",
+      path: "/team",
+      image: DEFAULT_IMAGE,
+    };
+  }
   return {
     title: "Event Production in China: Galas & Conferences | Stagency",
     description: "Event production in China for international companies: gala dinners, conferences and events with full DMC support. Tell us your city, dates and guests.",
@@ -60,5 +70,6 @@ export function seoFor(r: Route): Seo {
 export const ALL_ROUTES: Route[] = [
   { page: "home", caseId: null },
   { page: "portfolio", caseId: null },
+  { page: "team", caseId: null },
   ...C.cases.items.map((i) => ({ page: "case" as Page, caseId: i.id })),
 ];

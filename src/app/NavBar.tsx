@@ -35,7 +35,7 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, goto, goPage }: NavBarP
 
           <div className="hidden lg:flex items-center gap-6 xl:gap-9">
             {c.nav.links.map((l) => (
-              <a key={l.id} href={`/#${l.id}`} onClick={click(() => goto(l.id))}
+              <a key={l.id} href={l.page ? `/${l.page}` : `/#${l.id}`} onClick={click(() => (l.page ? goPage(l.page) : goto(l.id)))}
                 className="text-[13px] font-bold text-inherit hover:text-[color:var(--signal)] transition-colors whitespace-nowrap">
                 {l.label}
               </a>
@@ -63,7 +63,7 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, goto, goPage }: NavBarP
         </div>
         <nav className="flex flex-col gap-3">
           {c.nav.links.map((l) => (
-            <a key={l.id} href={`/#${l.id}`} onClick={click(() => goto(l.id))}
+            <a key={l.id} href={l.page ? `/${l.page}` : `/#${l.id}`} onClick={click(() => (l.page ? goPage(l.page) : goto(l.id)))}
               className="display text-left text-white hover:text-[color:var(--signal)] transition-colors"
               style={{ fontSize: "clamp(1.9rem, 8.5vw, 2.8rem)" }}>
               {l.label}

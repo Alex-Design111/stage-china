@@ -1,4 +1,4 @@
-export type Page = "home" | "portfolio" | "case";
+export type Page = "home" | "portfolio" | "case" | "team";
 
 export type CaseItem = {
   id: string;
@@ -15,6 +15,7 @@ export const C = {
       { id: "cases", label: "Cases" },
       { id: "services", label: "Services" },
       { id: "who-we-are", label: "Who we are" },
+      { id: "team", label: "Team", page: "team" as Page },
       { id: "contact", label: "Contact" },
     ],
     cta: "Start a project",
@@ -241,17 +242,60 @@ export const C = {
     ],
   },
 
-  // PLACEHOLDER — add photos to /public/assets/team/ and real names, then set ready: true
+  // Team page (/team). Names, roles and bios from the Stagency China Credentials 2026 deck
   team: {
-    ready: false,
-    headline: "The people on site",
-    intro: "You'll work directly with the people who run your event.",
-    members: [
-      { name: "Name Surname", role: "CEO", languages: "English, Russian, Chinese", photo: "" },
-      { name: "Name Surname", role: "Head of production", languages: "English, Chinese", photo: "" },
-      { name: "Name Surname", role: "Senior producer", languages: "English, Italian", photo: "" },
-      { name: "Name Surname", role: "DMC manager", languages: "English, Russian", photo: "" },
+    headline: "Our team",
+    intro: "Producers, designers and project managers in four offices across China: Shanghai, Beijing, Shenzhen and Hong Kong. Every project is led by people you talk to directly.",
+    leadershipLabel: "Leadership",
+    leaders: [
+      {
+        name: "Dustin Chan", role: "CEO", photo: "/assets/team/dustin.jpg",
+        sub: "Founder and General Manager, New Imagination DMC China", subLink: "New Imagination DMC China",
+        bio: "A graduate in Tourism Management with more than a decade in destination management. Dustin leads New Imagination and curates Stagency China, an important part of the group, helping international guests discover China beyond the familiar.",
+      },
+      {
+        name: "Alex Altenkov", role: "Creative Director", photo: "/assets/team/alex.jpg",
+        sub: "Stagency China", subLink: "",
+        bio: "Eight years in design, event production and creative direction. Alex pairs an artistic, creative vision with structured planning and project management, and knows both what foreign corporate clients expect and how China's local market works.",
+      },
     ],
+    offices: [
+      {
+        id: "shanghai", title: "Shanghai", tag: "Main office",
+        intro: "Our main office and creative hub. The Shanghai team leads project management, event design, production and procurement for events in Shanghai and East China.",
+        people: [
+          { name: "Linlin", full: "Linlin Li", role: "Digital Marketing Manager", photo: "/assets/team/linlin.jpg" },
+          { name: "Morgan", full: "Morgan Xia", role: "Project Manager", photo: "/assets/team/morgan.jpg" },
+          { name: "Sara", full: "Sara Ferrante", role: "Event Design Coordinator", photo: "/assets/team/sara.jpg" },
+          { name: "Veronica", full: "Veronica", role: "Vendor & Production Manager", photo: "/assets/team/veronica.jpg" },
+          { name: "Wyatt", full: "Wyatt Li", role: "Procurement Manager", photo: "/assets/team/wyatt.jpg" },
+        ],
+      },
+      {
+        id: "beijing", title: "Beijing", tag: "Beijing office",
+        intro: "Our team in the capital, covering North China: project management, tech and AV, event design, logistics and procurement, from city ballrooms to the Great Wall.",
+        people: [
+          { name: "Aaron", full: "Aaron Luo", role: "Event Design Coordinator", photo: "/assets/team/aaron.jpg" },
+          { name: "Alexey", full: "Alexey Stalberg", role: "Project Manager", photo: "/assets/team/alexey.jpg" },
+          { name: "Camila", full: "Camila Zhang", role: "Logistics & Transportation Manager", photo: "/assets/team/camila.jpg" },
+          { name: "Clara", full: "Clara Li", role: "Vendor & Production Manager", photo: "/assets/team/clara.jpg" },
+          { name: "Elio", full: "Elio", role: "Tech & AV Specialist", photo: "/assets/team/elio.jpg" },
+          { name: "Tina", full: "Tina Yang", role: "Procurement Coordinator", photo: "/assets/team/tina.jpg" },
+        ],
+      },
+      {
+        id: "southern-china", title: "Southern China", tag: "Shenzhen & Hong Kong",
+        intro: "Based in Shenzhen and Hong Kong, covering the Greater Bay Area: Hong Kong, Macau, Shenzhen and Guangzhou. Project management, event design, production and logistics.",
+        people: [
+          { name: "Icey", full: "Icey Huang", role: "Vendor & Production Manager", photo: "/assets/team/icey.jpg" },
+          { name: "Louis", full: "Louis Lin", role: "Senior Manager", photo: "/assets/team/louis.jpg" },
+          { name: "Lucas", full: "Lucas Lin", role: "Event Design Coordinator", photo: "/assets/team/lucas.jpg" },
+          { name: "Riva", full: "Riva Li", role: "Junior Project Manager", photo: "/assets/team/riva.jpg" },
+          { name: "Wendy", full: "Wendy", role: "Logistics & Transportation Coordinator", photo: "/assets/team/wendy.jpg" },
+        ],
+      },
+    ],
+    meetLabel: "Meet the team",
   },
 
   portfolioPage: {
