@@ -192,27 +192,27 @@ export const CASE_STORIES: Record<string, CaseStory> = {
     format: "Exhibition stand",
     overview: [
       "A 260 m² pavilion for a medical AI company at a Shanghai exhibition.",
-      "We designed and built an open, technology-led space with demo areas, meeting zones and integrated screens.",
+      "We designed an open, technology-led space with demo areas, meeting zones and integrated screens.",
     ],
-    scope: ["Stand concept and 3D visualisation", "Build and fabrication", "Screens and lighting", "Meeting and demo areas"],
-    services: ["Exhibition stands", "3D visualisation", "Build and fabrication", "LED screens and projection"],
+    scope: ["Stand concept and layout", "3D visualisation", "Screen and lighting design", "Meeting and demo areas"],
+    services: ["Exhibition stands", "3D visualisation", "Scenography and stage design", "Event branding and signage"],
   },
   "tech-lounge": {
     format: "Exhibition stand",
     overview: [
       "An 80 m² lounge stand for a technology company in Beijing.",
-      "A hospitality-focused space for client meetings, combining brand graphics, lighting and comfortable lounge furniture.",
+      "We designed a hospitality-focused space for client meetings, combining brand graphics, lighting and comfortable lounge furniture.",
     ],
-    scope: ["Stand concept and 3D visualisation", "Build and fabrication", "Lounge furniture and lighting", "Brand graphics"],
-    services: ["Exhibition stands", "3D visualisation", "Build and fabrication", "Event branding and signage"],
+    scope: ["Stand concept and layout", "3D visualisation", "Lounge and lighting design", "Brand graphics"],
+    services: ["Exhibition stands", "3D visualisation", "Event branding and signage"],
   },
   "timber-booth": {
     format: "Exhibition stand",
     overview: [
       "A 50 m² stand for a timber harvesting equipment brand in Shanghai.",
-      "A compact stand built around the product, with clear brand graphics and space for demonstrations and conversations.",
+      "We designed a compact stand around the product, with clear brand graphics and space for demonstrations and conversations.",
     ],
-    scope: ["Stand concept and 3D visualisation", "Build and fabrication", "Graphics and lighting", "Product display"],
-    services: ["Exhibition stands", "3D visualisation", "Build and fabrication", "Event branding and signage"],
+    scope: ["Stand concept and layout", "3D visualisation", "Graphics and lighting design", "Product display"],
+    services: ["Exhibition stands", "3D visualisation", "Event branding and signage"],
   },
 };

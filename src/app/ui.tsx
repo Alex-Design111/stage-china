@@ -1,5 +1,6 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback, type ReactNode, type CSSProperties } from "react";
 import { BriefForm } from "./BriefForm";
+import { IMAGE_SIZES } from "./imageSizes";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import type { ContentType, CaseItem } from "./content";
 
@@ -110,6 +111,54 @@ export function SectionHeading({ children, light = false, className = "" }: {
   );
 }
 
+// Card label: stands read as "Stand" rather than the internal "Booth"
+export const tagLabel = (tag?: string) => (tag === "Booth" ? "Stand" : tag);
+
+// ── Social and messenger buttons (footer) ────────────────
+export function SocialButtons({ socials, m }: {
+  socials: ContentType["footer"]["socials"]["links"]; m: ContentType["footer"]["messengers"];
+}) {
+  const [qrOpen, setQrOpen] = useState(false);
+  const pill = "inline-block px-2.5 py-2 text-[11px] 2xl:px-3 2xl:text-[12px] font-bold bg-white text-black hover:bg-[color:var(--signal)] transition-colors whitespace-nowrap";
+  useEffect(() => {
+    if (!qrOpen) return;
+    document.body.style.overflow = "hidden";
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setQrOpen(false); };
+    window.addEventListener("keydown", esc);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", esc); };
+  }, [qrOpen]);
+  const links = [...socials, { name: "WhatsApp", url: m.whatsapp }, { name: "Telegram", url: m.telegram }];
+  return (
+    <>
+      <ul className="flex flex-wrap gap-2">
+        {links.map((l) => (
+          <li key={l.name}>
+            <a href={l.url} target="_blank" rel="noopener noreferrer" aria-label={`Stagency China on ${l.name}`} className={pill}>{l.name}</a>
+          </li>
+        ))}
+        <li><button type="button" onClick={() => setQrOpen(true)} className={pill} aria-haspopup="dialog">WeChat</button></li>
+      </ul>
+      {qrOpen && (
+        <div className="reel-in fixed inset-0 z-[300] bg-black/80 flex items-center justify-center p-6" onClick={() => setQrOpen(false)}
+          role="dialog" aria-modal="true" aria-labelledby="wechat-title">
+          <div className="relative bg-white text-black w-full max-w-[360px] p-7 sm:p-8 text-center" onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setQrOpen(false)} className="absolute top-3 right-3 w-10 h-10 flex items-center justify-center bg-black text-white hover:bg-[color:var(--signal)] transition-colors" aria-label="Close">
+              <X size={18} />
+            </button>
+            <h2 id="wechat-title" className="display" style={{ fontSize: "1.5rem" }}>WeChat</h2>
+            <p className="mt-2 text-[13px] text-black/65">Scan the code in WeChat to add us.</p>
+            <img src={m.wechat.qr} alt="Stagency China WeChat QR code" width={600} height={600} className="mt-5 mx-auto w-full max-w-[260px] h-auto" />
+            {/* phones only: open the add-contact screen straight in the WeChat app */}
+            <div className="sm:hidden mt-6">
+              <a href={m.wechat.link} target="_blank" rel="noopener noreferrer" className="btn btn-brand cut-sm !text-[12px]">Open in WeChat</a>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
 // ── Responsive photo ─────────────────────────────────────
 // Every JPG in /assets has WebP copies at 800 and 1600 px (made by scripts/make-webp.py);
 // browsers pick the smallest that fits, and the JPG stays as the fallback.
@@ -118,10 +167,12 @@ export function Picture({ src, alt, sizes = "100vw", className, loading = "lazy"
 }) {
   const responsive = /^\/assets\/.+\.jpe?g$/i.test(src);
   const base = src.replace(/\.jpe?g$/i, "");
+  const dim = IMAGE_SIZES[src];
   return (
     <picture className="contents">
       {responsive && <source type="image/webp" srcSet={`${base}-800.webp 800w, ${base}-1600.webp 1600w`} sizes={sizes} />}
-      <img src={src} alt={alt} loading={loading} decoding="async" draggable={draggable} className={className} />
+      <img src={src} alt={alt} loading={loading} decoding="async" draggable={draggable} className={className}
+        width={dim?.[0]} height={dim?.[1]} />
     </picture>
   );
 }
@@ -149,7 +200,7 @@ export function CaseCard({ title, sub, tag, src, video, href, onClick, large = f
           className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       )}
       <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.1) 55%, rgba(0,0,0,0) 100%)" }} />
-      <span className="absolute top-3 sm:top-4 left-3 sm:left-4 bg-white text-black text-[11px] sm:text-[12px] font-bold px-2 sm:px-2.5 py-0.5 sm:py-1">{tag}</span>
+      <span className="absolute top-3 sm:top-4 left-3 sm:left-4 bg-white text-black text-[11px] sm:text-[12px] font-bold px-2 sm:px-2.5 py-0.5 sm:py-1">{tagLabel(tag)}</span>
       {video && (
         <span className="absolute top-3 sm:top-4 right-3 sm:right-4 flex items-center gap-1.5 bg-black/55 text-white text-[11px] sm:text-[12px] font-bold px-2 sm:px-2.5 py-0.5 sm:py-1">
           <Play size={11} fill="currentColor" /> Video
@@ -198,61 +249,61 @@ export function ImageGallery({ images, video, poster, title, subtitle, tag, stor
     return () => window.removeEventListener("keydown", fn);
   }, [total, onClose]);
 
+  const prev = () => setIdx((i) => (i - 1 + total) % total);
+  const next = () => setIdx((i) => (i + 1) % total);
+
+  // Full-screen viewer: the whole photo or video at the largest size the screen allows, never cropped
   return (
-    <div className="fixed inset-0 z-[300] flex justify-center p-4 lg:p-10 overflow-y-auto"
-      style={{ backgroundColor: "rgba(0,0,0,0.95)" }} onClick={onClose}
+    <div className="reel-in fixed inset-0 z-[300] flex flex-col" style={{ backgroundColor: "#000" }} onClick={onClose}
       role="dialog" aria-modal="true" aria-label={title}>
-      <div className="relative w-full max-w-6xl my-auto" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-end justify-between gap-6 mb-4 text-white">
-          <div>
-            {tag && <span className="inline-block bg-white text-black text-[12px] font-bold px-2.5 py-1 mb-3">{tag}</span>}
-            <TitleTag className="font-bold leading-none m-0" style={{ fontSize: "clamp(1.25rem,2.3vw,1.9rem)", letterSpacing: "-0.008em" }}>{title}</TitleTag>
-            {subtitle && <p className="text-white/60 text-sm mt-2">{subtitle}</p>}
-          </div>
-          <div className="flex items-center gap-5 shrink-0">
-            <span className="text-sm font-bold tabular-nums text-white/70">{idx + 1} / {total}</span>
-            <button onClick={onClose} className="w-11 h-11 flex items-center justify-center bg-white text-black hover:bg-[color:var(--signal)] transition-colors" aria-label="Close gallery">
-              <X size={20} />
-            </button>
-          </div>
+      <div className="flex items-center justify-between gap-6 px-4 lg:px-8 pt-3 lg:pt-5 pb-3 text-white shrink-0">
+        <div className="min-w-0">
+          <TitleTag className="font-bold leading-tight m-0 truncate" style={{ fontSize: "clamp(1rem,1.6vw,1.35rem)", letterSpacing: "-0.008em" }}>{title}</TitleTag>
+          {subtitle && <p className="text-white/55 text-[12px] lg:text-[13px] mt-1 truncate">{subtitle}</p>}
         </div>
-        <div className="relative overflow-hidden bg-zinc-900 cut-lg" style={{ aspectRatio: "16/9", maxHeight: "68vh", width: "100%" }}
-          onTouchStart={(e) => { swipe.current = e.touches[0].clientX; }}
-          onTouchEnd={(e) => {
-            const dx = e.changedTouches[0].clientX - swipe.current;
-            if (total > 1 && Math.abs(dx) > 45) setIdx((i) => (i + (dx < 0 ? 1 : -1) + total) % total);
-          }}>
-          {cur.kind === "video"
-            ? <video key={cur.src} src={cur.src} poster={poster} controls autoPlay playsInline className="w-full h-full object-cover bg-black" />
-            : <Picture key={cur.src} src={cur.src} loading="eager" sizes="(min-width: 1152px) 1152px, 100vw" alt={`${title}, photo ${idx + (video ? 0 : 1)} of ${images.length}`} className="w-full h-full object-cover" />}
-          {total > 1 && (
-            <>
-              <button onClick={() => setIdx((i) => (i - 1 + total) % total)} aria-label="Previous"
-                className="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-16 flex items-center justify-center bg-black/60 hover:bg-black text-white transition-colors">
-                <ChevronLeft size={24} />
-              </button>
-              <button onClick={() => setIdx((i) => (i + 1) % total)} aria-label="Next"
-                className="absolute right-0 top-1/2 -translate-y-1/2 w-12 h-16 flex items-center justify-center bg-black/60 hover:bg-black text-white transition-colors">
-                <ChevronRight size={24} />
-              </button>
-            </>
-          )}
+        <div className="flex items-center gap-4 lg:gap-5 shrink-0">
+          {total > 1 && <span className="text-sm font-bold tabular-nums text-white/70">{idx + 1} / {total}</span>}
+          <button onClick={onClose} className="w-11 h-11 flex items-center justify-center bg-white text-black hover:bg-[color:var(--signal)] transition-colors" aria-label="Close">
+            <X size={20} />
+          </button>
         </div>
+      </div>
+      <div className="relative flex-1 min-h-0 flex items-center justify-center px-2 lg:px-20"
+        onTouchStart={(e) => { swipe.current = e.touches[0].clientX; }}
+        onTouchEnd={(e) => {
+          const dx = e.changedTouches[0].clientX - swipe.current;
+          if (total > 1 && Math.abs(dx) > 45) (dx < 0 ? next : prev)();
+        }}>
+        {cur.kind === "video"
+          ? <video key={cur.src} src={cur.src} poster={poster} controls autoPlay playsInline onClick={(e) => e.stopPropagation()}
+              className="max-w-full max-h-full w-auto h-auto bg-black" />
+          : <span className="contents" onClick={(e) => e.stopPropagation()}>
+              <Picture key={cur.src} src={cur.src} loading="eager" sizes="100vw" alt={`${title}, photo ${idx + (video ? 0 : 1)} of ${images.length}`}
+                className="max-w-full max-h-full w-auto h-auto object-contain select-none" />
+            </span>}
         {total > 1 && (
-          <div className="flex gap-2 mt-4">
-            {media.map((m, i) => (
-              <button key={m.src} onClick={() => setIdx(i)} aria-label={m.kind === "video" ? "Video" : `Photo ${i + (video ? 0 : 1)}`}
-                className="h-1 transition-all duration-200"
-                style={{ width: i === idx ? "48px" : "20px", background: i === idx ? "var(--brand-gradient)" : "rgba(255,255,255,0.3)" }} />
-            ))}
-          </div>
-        )}
-        {story ? <CaseStory story={story} /> : IS_DEV && (
-          <Placeholder ready={false} label="case story (add story to this case in content.ts)">
-            <CaseStory story={{ brief: "What the client asked for.", idea: "What we proposed and why.", result: "What happened on the day, with numbers.", guests: "000" }} />
-          </Placeholder>
+          <>
+            <button onClick={(e) => { e.stopPropagation(); prev(); }} aria-label="Previous"
+              className="absolute left-0 lg:left-4 top-1/2 -translate-y-1/2 w-11 h-16 lg:w-12 flex items-center justify-center bg-black/60 lg:bg-white/10 hover:bg-white hover:text-black text-white transition-colors">
+              <ChevronLeft size={24} />
+            </button>
+            <button onClick={(e) => { e.stopPropagation(); next(); }} aria-label="Next"
+              className="absolute right-0 lg:right-4 top-1/2 -translate-y-1/2 w-11 h-16 lg:w-12 flex items-center justify-center bg-black/60 lg:bg-white/10 hover:bg-white hover:text-black text-white transition-colors">
+              <ChevronRight size={24} />
+            </button>
+          </>
         )}
       </div>
+      {total > 1 ? (
+        <div className="flex justify-center flex-wrap gap-2 px-4 py-4 lg:py-5 shrink-0" onClick={(e) => e.stopPropagation()}>
+          {media.map((m, i) => (
+            <button key={m.src} onClick={() => setIdx(i)} aria-label={m.kind === "video" ? "Video" : `Photo ${i + (video ? 0 : 1)}`}
+              className="h-1 transition-all duration-200"
+              style={{ width: i === idx ? "40px" : "16px", background: i === idx ? "var(--brand-gradient)" : "rgba(255,255,255,0.3)" }} />
+          ))}
+        </div>
+      ) : <div className="h-4 lg:h-5 shrink-0" />}
+      {story && <div className="px-4 lg:px-8 pb-6" onClick={(e) => e.stopPropagation()}><CaseStory story={story} /></div>}
     </div>
   );
 }

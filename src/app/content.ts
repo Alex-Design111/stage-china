@@ -68,7 +68,7 @@ export const C = {
       body: "A launch, a show or a night no one has done before. We'll build it.",
       cta: "Tell us your idea",
     },
-    secondary: "We also design and build exhibition stands at China's trade fairs.",
+    secondary: "We also design exhibition stands for China's trade fairs.",
     secondaryLink: "See stand projects",
   },
 
@@ -298,7 +298,6 @@ export const C = {
     contacts: [
       { label: "Email", value: "stagency@newimaginationdmc.com", href: "mailto:stagency@newimaginationdmc.com?subject=Project%20inquiry" },
       { label: "Phone", value: "+86 130 7415 6537", href: "tel:+8613074156537" },
-      { label: "Telegram", value: "+7 937 523 30 37", href: "https://t.me/+79375233037" },
       { label: "Office", value: "Room 3422, 34th Floor, Block A, Zhongyi Building, 580 Nanjing West Road, Jing'an District, Shanghai" },
     ],
   },
@@ -313,6 +312,13 @@ export const C = {
         { name: "Instagram", url: "https://www.instagram.com/stagencychina/" },
         { name: "LinkedIn", url: "https://www.linkedin.com/company/stagencychina/" },
       ],
+    },
+    // Messenger buttons in the footer. WeChat has no web link, so its button shows how to add us.
+    messengers: {
+      whatsapp: "https://wa.me/79375233037",
+      telegram: "https://t.me/+79375233037",
+      // the QR code's own link opens the add-contact screen in WeChat on phones
+      wechat: { qr: "/assets/wechat-qr.png", link: "https://u.wechat.com/MOM82Qpt-dPSQkyopEDoTwE?s=2" },
     },
     dmc: "Part of New Imagination DMC Group China",
     legal: "© 2026 Stagency China by New Imagination DMC Group China. All rights reserved.",

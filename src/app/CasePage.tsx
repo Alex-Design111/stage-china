@@ -5,6 +5,7 @@ import { IMGS } from "./images";
 import { CASE_STORIES } from "./caseStories";
 import { casePath } from "./routes";
 import { CaseCard, EndingSection, ImageGallery, Picture } from "./ui";
+import { Play } from "lucide-react";
 
 type Click = (fn: () => void) => (e: React.MouseEvent) => void;
 
@@ -49,11 +50,14 @@ export function CasePage({ c, id, openCase, openCases, goto, linkClick }: {
   const more = [...after, ...same.filter((x) => items.indexOf(x) < i)].slice(0, 3);
 
   const photos = project.gallery;
+  // the viewer shows the video (if any) first, then every photo
+  const offset = project.video ? 1 : 0;
+  const heroIndex = project.video ? 0 : Math.max(0, photos.indexOf(project.preview));
 
   return (
     <main id="main-content">
       {lightbox !== null && (
-        <ImageGallery images={photos} video={null} startIndex={lightbox} title={item.title} subtitle={item.sub} tag={item.tag}
+        <ImageGallery images={photos} video={project.video ?? null} poster={project.poster ?? project.preview} startIndex={lightbox} title={item.title} subtitle={item.sub} tag={item.tag}
           onClose={() => setLightbox(null)} />
       )}
 
@@ -72,15 +76,25 @@ export function CasePage({ c, id, openCase, openCases, goto, linkClick }: {
               </div>
             ))}
           </dl>
-          <div className="relative mt-6 lg:mt-10 cut-lg overflow-hidden bg-zinc-900 h-[clamp(200px,calc(100svh-480px),720px)] lg:h-[clamp(260px,calc(100svh-470px),720px)]">
+          {/* press to open the video or photo full size */}
+          <button type="button" onClick={() => setLightbox(heroIndex)}
+            className="group relative block w-full mt-6 lg:mt-10 cut-lg overflow-hidden bg-zinc-900 cursor-zoom-in h-[clamp(200px,calc(100svh-480px),720px)] lg:h-[clamp(260px,calc(100svh-470px),720px)]"
+            aria-label={project.video ? `Play the ${item.title} video` : `Open photo of ${item.title} full size`}>
             {project.video ? (
-              <video src={project.video} poster={project.poster ?? project.preview} controls playsInline muted preload="metadata"
-                className="absolute inset-0 w-full h-full object-cover" aria-label={`${item.title}: video`} />
+              <video src={project.video} poster={project.poster ?? project.preview} playsInline muted preload="metadata" tabIndex={-1}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" aria-hidden="true" />
             ) : (
               <Picture src={project.preview} alt={`${item.title}, ${item.sub}`} loading="eager" sizes="(min-width: 1440px) 1360px, 100vw"
-                className="absolute inset-0 w-full h-full object-cover" />
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
             )}
-          </div>
+            {project.video && (
+              <span className="absolute inset-0 flex items-center justify-center">
+                <span className="flex items-center gap-2.5 bg-white text-black px-5 py-3 text-[13px] font-bold group-hover:bg-[color:var(--signal)] transition-colors">
+                  <Play size={16} fill="currentColor" /> Play video
+                </span>
+              </span>
+            )}
+          </button>
         </div>
       </section>
 
@@ -116,14 +130,14 @@ export function CasePage({ c, id, openCase, openCases, goto, linkClick }: {
       )}
 
       {/* All photos */}
-      <section data-bg="dark" className="slide slide-anim bg-black text-white px-6 lg:px-20" aria-labelledby="gallery-heading">
+      <section data-bg="dark" data-free="top" className="slide slide-anim bg-black text-white px-6 lg:px-20" aria-labelledby="gallery-heading">
         <div className="max-w-[1360px] mx-auto">
           <h2 id="gallery-heading" className="display" style={{ fontSize: "clamp(1.7rem, 3vw, 2.8rem)" }}>Gallery</h2>
           <div className="mt-8 lg:mt-10 grid grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-4 auto-rows-[40vw] sm:auto-rows-[30vw] lg:auto-rows-[clamp(160px,19vw,290px)]">
             {photos.map((src, n) => (
-              <button key={src} type="button" onClick={() => setLightbox(n)}
-                className={`group relative overflow-hidden bg-zinc-900 ${tileSpan(n, photos.length)}`}
-                aria-label={`Open photo ${n + 1} of ${photos.length}`}>
+              <button key={src} type="button" onClick={() => setLightbox(n + offset)}
+                className={`group relative overflow-hidden bg-zinc-900 cursor-zoom-in ${tileSpan(n, photos.length)}`}
+                aria-label={`Open photo ${n + 1} of ${photos.length} full size`}>
                 <Picture src={src} alt={`${item.title}, ${parts[0]}: photo ${n + 1}`} sizes={n === 0 ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, 50vw"}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
               </button>

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { C, type Page } from "./content";
 import { IMGS, VIDEOS } from "./images";
-import { VideoBg, SectionHeading, CaseCard, EndingSection, Placeholder, FitText, Picture } from "./ui";
+import { VideoBg, SectionHeading, CaseCard, EndingSection, Placeholder, FitText, Picture, SocialButtons } from "./ui";
 import { Play, X } from "lucide-react";
 import { NavBar } from "./NavBar";
 import { CasePage } from "./CasePage";
@@ -423,7 +423,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
       {/* ── FOOTER ─────────────────────────────────────── */}
       <footer data-bg="dark" className="snap-end bg-black text-white border-t border-white/15 px-6 lg:px-20 pt-16 lg:pt-20 pb-10">
         <div className="max-w-[1360px] mx-auto">
-          <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="grid gap-12 md:grid-cols-[1.6fr_0.8fr_1fr]">
             <div>
               {/* logo and slogan share one width */}
               <div className="w-[260px] lg:w-[300px]">
@@ -435,18 +435,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
                 {c.footer.dmc}
               </a>
               <div className="mt-8 empty:hidden">
-                <Placeholder ready={c.footer.socials.ready} label="social links" compact>
-                  <ul className="flex gap-3">
-                    {c.footer.socials.links.map((sl) => (
-                      <li key={sl.name}>
-                        <a href={sl.url} target="_blank" rel="noopener noreferrer" aria-label={`Stagency China on ${sl.name}`}
-                          className="inline-block px-3.5 py-2 text-[12px] font-bold bg-white text-black hover:bg-[color:var(--signal)] transition-colors">
-                          {sl.name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </Placeholder>
+                <SocialButtons socials={c.footer.socials.links} m={c.footer.messengers} />
               </div>
             </div>
             <nav aria-label="Footer navigation">

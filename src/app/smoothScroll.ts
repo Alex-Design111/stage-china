@@ -108,16 +108,24 @@ export function useSectionPaging(enabled: boolean) {
       }
     };
 
-    // A section marked data-free (the cases grid) scrolls normally once its top reaches the menu;
-    // paging only brings you to it and takes over again after its last row.
-    const inFree = (dir: 1 | -1) => {
-      const el = document.querySelector<HTMLElement>("[data-free]");
-      if (!el) return false;
+    // Sections marked data-free (the cases grid, a case gallery) scroll normally inside;
+    // paging brings you to them and takes over again at their edges.
+    // data-free="top": free from the section's own top (it already leaves room for the menu).
+    const freeZone = () => {
       const y = window.scrollY, vh = window.innerHeight;
       const navH = document.querySelector("nav")?.getBoundingClientRect().height ?? 0;
-      const r = el.getBoundingClientRect();
-      const start = r.top + y - navH, end = r.bottom + y - vh;
-      return dir === 1 ? y >= start - 2 && y < end - 2 : y > start + 2 && y <= end + 2;
+      for (const el of Array.from(document.querySelectorAll<HTMLElement>("[data-free]"))) {
+        const r = el.getBoundingClientRect();
+        const start = Math.round(r.top + y - (el.dataset.free === "top" ? 0 : navH));
+        const end = Math.round(r.bottom + y - vh);
+        if (end > start && y >= start - 2 && y <= end + 2) return { start, end, y };
+      }
+      return null;
+    };
+    const inFree = (dir: 1 | -1) => {
+      const z = freeZone();
+      if (!z) return false;
+      return dir === 1 ? z.y < z.end - 2 : z.y > z.start + 2;
     };
 
     const go = (dir: 1 | -1) => {
@@ -135,7 +143,19 @@ export function useSectionPaging(enabled: boolean) {
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey || zoomed()) return; // pinch-zoom gesture, or the page is zoomed in
       if (document.body.style.overflow === "hidden") return; // a modal is open
-      if (!locked && !animating && e.deltaY !== 0 && inFree(e.deltaY > 0 ? 1 : -1)) { acc = 0; return; } // normal scrolling here
+      if (!locked && !animating && e.deltaY !== 0 && inFree(e.deltaY > 0 ? 1 : -1)) {
+        // normal scrolling here, but stop exactly at the edge so a fling doesn't skip the next section
+        const z = freeZone()!;
+        const step = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+        const next = z.y + step;
+        if (next > z.end || next < z.start) {
+          e.preventDefault();
+          window.scrollTo(0, next > z.end ? z.end : z.start);
+          locked = true; glideDone = true; lastWheel = performance.now(); lastAbs = Math.abs(step);
+        }
+        acc = 0;
+        return;
+      }
       e.preventDefault();
       const now = performance.now();
       const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
