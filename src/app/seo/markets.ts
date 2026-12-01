@@ -47,9 +47,9 @@ const IMG = {
   av: "/assets/content/ballroom-stage-lighting-led.jpg",
   shows: "/assets/content/aerial-hoop-performer.jpg",
   stands: "/assets/MF_1.jpg",
-  shanghai: "/assets/projects/conference-400-shanghai-1.jpg",
-  beijing: "/assets/content/great-wall-at-night.jpg",
-  south: "/assets/projects/gala-40-hongkong-1.jpg",
+  shanghai: "/assets/projects/gala-400-shanghai-3.jpg",
+  beijing: "/assets/projects/great-wall-gala-beijing-1.jpg",
+  south: "/assets/projects/gala-40-hongkong-2.jpg",
 };
 
 export const RU: Market = {
@@ -109,9 +109,9 @@ export const RU: Market = {
     title: "Где мы работаем",
     intro: "Офисы в Шанхае, Пекине, Шэньчжэне и Гонконге. Мероприятия по всему Китаю, от Яншо до Великой стены.",
     items: [
-      { h: "Шанхай", p: "Главный офис и креативный центр. Набережная Бунд, арт-пространства West Bund, залы отелей и выставочные центры.", image: IMG.shanghai, alt: "Конференция под бетонным куполом площадки 1933 Shanghai", key: "city:shanghai" },
-      { h: "Пекин", p: "Великая стена, исторические площадки и большие залы для гала-ужинов и конференций на 1 000+ гостей.", image: IMG.beijing, alt: "Великая стена ночью с подсветкой", key: "city:beijing" },
-      { h: "Шэньчжэнь и Гонконг", p: "Команда Южного Китая с местными сотрудниками, говорящими на кантонском: крыши и круизы в Гонконге, площадки и шоурумы в Шэньчжэне.", image: IMG.south, alt: "Терраса на крыше с видом на ночной Гонконг, сервированная для ужина", key: "city:shenzhen-hong-kong" },
+      { h: "Шанхай", p: "Главный офис и креативный центр. Набережная Бунд, арт-пространства West Bund, залы отелей и выставочные центры.", image: IMG.shanghai, alt: "Историческое здание в Шанхае с арками в красной подсветке на гала-вечере", key: "city:shanghai" },
+      { h: "Пекин", p: "Великая стена, исторические площадки и большие залы для гала-ужинов и конференций на 1 000+ гостей.", image: IMG.beijing, alt: "Сцена с золотыми драконами у надвратной башни Великой стены", key: "city:beijing" },
+      { h: "Шэньчжэнь и Гонконг", p: "Команда Южного Китая с местными сотрудниками, говорящими на кантонском: крыши и круизы в Гонконге, площадки и шоурумы в Шэньчжэне.", image: IMG.south, alt: "Столы у панорамных окон с видом на ночную гавань Виктория", key: "city:shenzhen-hong-kong" },
     ],
   },
   process: {
@@ -240,9 +240,9 @@ export const IT: Market = {
     title: "Dove lavoriamo",
     intro: "Uffici a Shanghai, Pechino, Shenzhen e Hong Kong. Eventi in tutta la Cina, da Yangshuo alla Grande Muraglia.",
     items: [
-      { h: "Shanghai", p: "Sede principale e centro creativo. Il Bund, gli spazi d'arte del West Bund, le sale degli hotel e i centri espositivi.", image: IMG.shanghai, alt: "Conferenza sotto la cupola di cemento del 1933 Shanghai", key: "city:shanghai" },
-      { h: "Pechino", p: "La Grande Muraglia, luoghi storici e grandi sale per gala e conferenze per oltre 1.000 ospiti.", image: IMG.beijing, alt: "La Grande Muraglia illuminata di notte", key: "city:beijing" },
-      { h: "Shenzhen e Hong Kong", p: "Il team della Cina meridionale, con collaboratori locali che parlano cantonese: terrazze e crociere a Hong Kong, location e showroom a Shenzhen.", image: IMG.south, alt: "Terrazza panoramica apparecchiata per una cena con vista su Hong Kong di notte", key: "city:shenzhen-hong-kong" },
+      { h: "Shanghai", p: "Sede principale e centro creativo. Il Bund, gli spazi d'arte del West Bund, le sale degli hotel e i centri espositivi.", image: IMG.shanghai, alt: "Edificio storico di Shanghai con le arcate illuminate di rosso per una gala", key: "city:shanghai" },
+      { h: "Pechino", p: "La Grande Muraglia, luoghi storici e grandi sale per gala e conferenze per oltre 1.000 ospiti.", image: IMG.beijing, alt: "Palco con draghi dorati davanti a una torre della Grande Muraglia", key: "city:beijing" },
+      { h: "Shenzhen e Hong Kong", p: "Il team della Cina meridionale, con collaboratori locali che parlano cantonese: terrazze e crociere a Hong Kong, location e showroom a Shenzhen.", image: IMG.south, alt: "Tavoli davanti alle vetrate con vista notturna sul porto di Victoria", key: "city:shenzhen-hong-kong" },
     ],
   },
   process: {
