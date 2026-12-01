@@ -213,8 +213,8 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
   return (
     <div className="bg-white text-black">
-      <NavBar c={c} mode={navMode} menuOpen={menuOpen}
-        setMenuOpen={setMenuOpen} goto={goto} goPage={goPage} />
+      <NavBar c={c} mode={navMode} menuOpen={menuOpen} setMenuOpen={setMenuOpen}
+        go={go} goto={goto} goPage={goPage} current={routePath({ page, caseId })} />
 
       <a href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-black focus:text-white">
@@ -287,29 +287,33 @@ export default function App({ initialPath }: { initialPath?: string }) {
               <div className="absolute inset-x-0 bottom-0 h-28" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.4), rgba(0,0,0,0))" }} />
             </div>
 
-            <div className="relative z-10 flex flex-col items-center justify-center px-5">
+            {/* Centre: the full logo lockup (with "by New Imagination…") and the slogan, with clear air between them */}
+            <div className="relative z-10 flex flex-col items-center justify-center px-5 pt-[72px] lg:pt-[84px] pb-[150px] lg:pb-[110px] h-full">
               <div style={{ width: "min(500px, 78vw)", filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.4)) drop-shadow(0 2px 8px rgba(0,0,0,0.22))" }}>
                 <div className="hero-logo m-0">
                   <img src="/assets/stagency-logo-hero.png" alt="Stagency China by New Imagination DMC Group China"
                     width={1000} height={512} className="block w-full h-auto" />
                 </div>
-                <FitText text={c.hero.slogan} className="hero-in d-3 display text-white mt-5 lg:mt-6 text-center" />
-              </div>
-              <div className="hero-in d-5 mt-7 empty:hidden">
-                <Placeholder ready={c.hero.reel.ready} label="showreel" compact>
-                  <button onClick={() => c.hero.reel.url && setReelOpen(true)}
-                    className="btn btn-brand cut-sm gap-3 !text-[13px]">
-                    <Play size={15} fill="currentColor" aria-hidden="true" />
-                    {c.hero.reel.label}
-                  </button>
-                </Placeholder>
+                <FitText text={c.hero.slogan} className="hero-in d-3 display text-white mt-9 lg:mt-12 text-center" />
               </div>
             </div>
 
+            {/* Bottom line: what we do on the left, the promo button on the right (the site's usual place for orange buttons) */}
             <div className="absolute bottom-0 inset-x-0 z-10 px-6 lg:px-20 hero-in d-5">
-              <div className="max-w-[1360px] mx-auto border-t border-white/25 py-5 text-center">
-                <h1 className="text-white text-[12px] sm:text-[13px] lg:text-[14px] font-bold leading-snug text-balance m-0">{c.homeSeo.h1}</h1>
-                <p className="mt-1 text-white/70 text-[11px] sm:text-[12px] lg:text-[13px] leading-snug text-balance m-0">{c.whatWeDo.heroLine}</p>
+              <div className="max-w-[1360px] mx-auto border-t border-white/25 py-5 lg:py-6 flex flex-col items-center sm:flex-row sm:justify-between gap-4 sm:gap-8 text-center sm:text-left">
+                <div className="min-w-0">
+                  <h1 className="text-white text-[12px] sm:text-[13px] lg:text-[14px] font-bold leading-snug text-balance m-0">{c.homeSeo.h1}</h1>
+                  <p className="mt-1 text-white/70 text-[11px] sm:text-[12px] lg:text-[13px] leading-snug text-balance m-0">{c.whatWeDo.heroLine}</p>
+                </div>
+                <div className="empty:hidden shrink-0">
+                  <Placeholder ready={c.hero.reel.ready} label="showreel" compact>
+                    <button onClick={() => c.hero.reel.url && setReelOpen(true)}
+                      className="btn bg-white text-black hover:bg-[color:var(--signal)] hover:text-white gap-2 !px-4 !py-2.5 !text-[11px] lg:!text-[12px]">
+                      <Play size={11} fill="currentColor" aria-hidden="true" />
+                      {c.hero.reel.label}
+                    </button>
+                  </Placeholder>
+                </div>
               </div>
             </div>
           </section>
@@ -537,13 +541,11 @@ export default function App({ initialPath }: { initialPath?: string }) {
             <nav aria-label="Footer navigation">
               <h2 className="text-[12px] font-bold text-white/50 mb-4">Explore</h2>
               <ul className="space-y-2.5">
-                {c.nav.links.map((l) => (
-                  <li key={l.id}>
-                    <a href={l.page ? `/${l.page}` : `/#${l.id}`} onClick={linkClick(() => (l.page ? goPage(l.page) : goto(l.id)))} className="text-[14px] font-bold text-white/85 hover:text-[color:var(--signal)] transition-colors">{l.label}</a>
+                {c.nav.explore.map((l) => (
+                  <li key={l.path}>
+                    <a href={l.path} onClick={linkClick(() => go(l.path))} className="text-[14px] font-bold text-white/85 hover:text-[color:var(--signal)] transition-colors">{l.label}</a>
                   </li>
                 ))}
-                <li><a href="/portfolio" onClick={linkClick(openCases)} className="text-[14px] font-bold text-white/85 hover:text-[color:var(--signal)] transition-colors">All cases</a></li>
-                <li><a href="/guides" onClick={linkClick(() => go("/guides"))} className="text-[14px] font-bold text-white/85 hover:text-[color:var(--signal)] transition-colors">Guides</a></li>
               </ul>
             </nav>
             <nav aria-label="Services and cities">

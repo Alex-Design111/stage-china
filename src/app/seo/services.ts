@@ -204,8 +204,8 @@ export const SERVICES: ServicePage[] = [
     metaDescription: "Sound, lighting, LED screens, projection, special effects and show control for events in China, planned and run by our own technical team.",
     h1: "Event AV, LED and stage production in China",
     intro: "Sound, lighting, LED screens, projection, special effects and show control for conferences, galas and parties in China. Planned by our technical team, rehearsed before the doors open and run on the night.",
-    image: "/assets/content/stage-lanterns-beam-lights.jpg",
-    imageAlt: "Dancers on stage under beam lights and hanging lanterns at a corporate gala",
+    image: "/assets/content/ballroom-stage-lighting-led.jpg",
+    imageAlt: "Hotel ballroom set for a gala dinner, with a lighting truss of moving heads, an LED stage wall and side screens",
     blocks: [
       {
         h: "Technology planned with the creative, not after it",

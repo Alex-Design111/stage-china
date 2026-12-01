@@ -10,13 +10,22 @@ export type CaseItem = {
 
 export const C = {
   nav: {
+    // Top menu: real pages. "cities" opens the drop-down with the three city pages.
     links: [
-      { id: "who-we-are", label: "Who we are" },
-      { id: "what-we-do", label: "What we do" },
-      { id: "cases", label: "Cases" },
-      { id: "services", label: "Services" },
-      { id: "team", label: "Team", page: "team" as Page },
-      { id: "contact", label: "Contact" },
+      { label: "Services", path: "/services" },
+      { label: "Cases", path: "/portfolio" },
+      { label: "Cities", path: "cities" },
+      { label: "For agencies", path: "/event-support-china" },
+      { label: "Team", path: "/team" },
+    ],
+    // Footer "Explore" column: home sections and main pages
+    explore: [
+      { label: "Who we are", path: "/#who-we-are" },
+      { label: "Services", path: "/services" },
+      { label: "Cases", path: "/portfolio" },
+      { label: "Team", path: "/team" },
+      { label: "Guides", path: "/guides" },
+      { label: "Contact", path: "/#contact" },
     ],
     cta: "Start a project",
   },

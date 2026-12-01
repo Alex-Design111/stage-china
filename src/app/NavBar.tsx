@@ -1,5 +1,8 @@
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import type { Page, ContentType } from "./content";
+import { CITIES } from "./seo/cities";
+import { cityPath } from "./routes";
 
 interface NavBarProps {
   c: ContentType;
@@ -7,8 +10,11 @@ interface NavBarProps {
   mode: "hero" | "dark" | "light";
   menuOpen: boolean;
   setMenuOpen: (v: boolean) => void;
+  go: (path: string) => void;
   goto: (id: string) => void;
   goPage: (p: Page) => void;
+  /** address of the page on screen, for marking the current menu item */
+  current: string;
 }
 
 // Real links for crawlers; ordinary clicks stay in-page (new-tab clicks still work)
@@ -17,10 +23,95 @@ const click = (fn: () => void) => (e: React.MouseEvent) => {
   e.preventDefault(); fn();
 };
 
-export function NavBar({ c, mode, menuOpen, setMenuOpen, goto, goPage }: NavBarProps) {
+const CITY_LINKS = CITIES.map((ct) => ({ label: ct.name, path: cityPath(ct.id) }));
+const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
+
+// Which menu item the current page belongs to
+function isCurrent(path: string, current: string) {
+  if (path === "cities") return current.startsWith("/event-production-");
+  if (path === "/portfolio") return current === "/portfolio" || current.startsWith("/cases/");
+  if (path === "/services") return current === "/services" || current.startsWith("/services/");
+  return current === path;
+}
+
+const LINK = "text-[13px] font-bold text-inherit hover:text-[color:var(--signal)] transition-colors whitespace-nowrap";
+// Thin line under the menu item of the page on screen
+const Current = ({ on }: { on: boolean }) => (
+  <span aria-hidden="true" className="absolute left-0 right-0 -bottom-1.5 h-[2px] bg-current origin-left transition-transform duration-300"
+    style={{ transform: on ? "scaleX(1)" : "scaleX(0)", transitionTimingFunction: EASE }} />
+);
+
+// ── Cities drop-down (desktop) ───────────────────────────
+// Opens on hover with a mouse, on click/tap, and from the keyboard. The panel floats under the bar,
+// in the bar's own colours, so nothing on the page moves.
+function CitiesMenu({ label, panelBg, ink, go, active }: {
+  label: string; panelBg: string; ink: string; go: (path: string) => void; active: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const btn = useRef<HTMLButtonElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const show = () => { window.clearTimeout(timer.current); setOpen(true); };
+  // short delay, so moving the pointer from the word to the panel doesn't close it
+  const hide = (delay = 160) => { window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setOpen(false), delay); };
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => { if (!wrap.current?.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("pointerdown", onDown); document.removeEventListener("keydown", onKey); };
+  }, [open]);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  return (
+    <div ref={wrap} className="relative"
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") show(); }}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") hide(); }}
+      onBlur={(e) => { if (!wrap.current?.contains(e.relatedTarget as Node)) hide(0); }}>
+      <button ref={btn} type="button" aria-expanded={open} aria-controls="cities-menu"
+        onClick={() => (open ? setOpen(false) : show())}
+        className={`${LINK} relative flex items-center gap-1.5`}>
+        {label}
+        <ChevronDown size={14} strokeWidth={2.5} aria-hidden="true"
+          className="transition-transform duration-300" style={{ transform: open ? "rotate(180deg)" : "none", transitionTimingFunction: EASE }} />
+        <Current on={active} />
+      </button>
+      {/* the padding bridges the gap between the word and the bottom of the bar */}
+      <div id="cities-menu"
+        className="absolute left-[-1.5rem] top-full pt-[32px]"
+        style={{
+          opacity: open ? 1 : 0,
+          transform: open ? "translateY(0)" : "translateY(-6px)",
+          visibility: open ? "visible" : "hidden",
+          pointerEvents: open ? "auto" : "none",
+          transition: open
+            ? `opacity 220ms ${EASE}, transform 220ms ${EASE}, visibility 0s`
+            : `opacity 160ms ease-out, transform 160ms ease-out, visibility 0s linear 160ms`,
+        }}>
+        <ul className="min-w-[250px] py-3" style={{ backgroundColor: panelBg, color: ink }}>
+          {CITY_LINKS.map((l) => (
+            <li key={l.path}>
+              <a href={l.path} onClick={click(() => { setOpen(false); go(l.path); })}
+                className="block px-6 py-2.5 text-[13px] font-bold whitespace-nowrap hover:text-[color:var(--signal)] focus-visible:text-[color:var(--signal)] transition-colors">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+export function NavBar({ c, mode, menuOpen, setMenuOpen, go, goto, goPage, current }: NavBarProps) {
   // Contrast with the section underneath: white section -> black bar, black section -> white bar
   const bar = mode === "hero" ? "transparent" : mode === "light" ? "#000" : "#fff";
   const ink = mode === "dark" ? "#000" : "#fff";
+  const [citiesOpen, setCitiesOpen] = useState(false);
+  useEffect(() => { if (!menuOpen) setCitiesOpen(false); }, [menuOpen]);
+
   return (
     <>
       <nav aria-label="Main navigation"
@@ -34,10 +125,14 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, goto, goPage }: NavBarP
           </a>
 
           <div className="hidden lg:flex items-center gap-6 xl:gap-9">
-            {c.nav.links.map((l) => (
-              <a key={l.id} href={l.page ? `/${l.page}` : `/#${l.id}`} onClick={click(() => (l.page ? goPage(l.page) : goto(l.id)))}
-                className="text-[13px] font-bold text-inherit hover:text-[color:var(--signal)] transition-colors whitespace-nowrap">
+            {c.nav.links.map((l) => l.path === "cities" ? (
+              <CitiesMenu key={l.path} label={l.label} go={go} active={isCurrent(l.path, current)}
+                panelBg={mode === "dark" ? "#fff" : "#000"} ink={ink} />
+            ) : (
+              <a key={l.path} href={l.path} onClick={click(() => go(l.path))}
+                aria-current={isCurrent(l.path, current) ? "page" : undefined} className={`${LINK} relative`}>
                 {l.label}
+                <Current on={isCurrent(l.path, current)} />
               </a>
             ))}
             <a href="/#contact" onClick={click(() => goto("contact"))} className="btn btn-brand cut-sm !py-3 !text-[12px] whitespace-nowrap">
@@ -52,25 +147,52 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, goto, goPage }: NavBarP
         </div></div>
       </nav>
 
-      <div className="fixed inset-0 z-[100] flex flex-col bg-black px-5 pt-4 pb-8 transition-opacity duration-300"
+      <div className="fixed inset-0 z-[100] flex flex-col bg-black px-5 pt-4 pb-8 overflow-y-auto transition-opacity duration-300"
         style={{ opacity: menuOpen ? 1 : 0, pointerEvents: menuOpen ? "auto" : "none" }}
         aria-hidden={!menuOpen}>
-        <div className="flex justify-between items-center h-[56px] mb-10">
+        <div className="flex justify-between items-center h-[56px] mb-10 shrink-0">
           <img src="/assets/stagency-logo-nav.png" alt="" className="h-10 w-auto" />
           <button onClick={() => setMenuOpen(false)} className="w-11 h-11 flex items-center justify-center text-white" aria-label="Close menu">
             <X size={26} />
           </button>
         </div>
-        <nav className="flex flex-col gap-3">
-          {c.nav.links.map((l) => (
-            <a key={l.id} href={l.page ? `/${l.page}` : `/#${l.id}`} onClick={click(() => (l.page ? goPage(l.page) : goto(l.id)))}
+        <nav className="flex flex-col gap-3" aria-label="Menu">
+          {c.nav.links.map((l) => l.path === "cities" ? (
+            <div key={l.path}>
+              <button type="button" aria-expanded={citiesOpen} aria-controls="m-cities" onClick={() => setCitiesOpen((v) => !v)}
+                className="display text-left text-white hover:text-[color:var(--signal)] transition-colors flex items-center gap-3"
+                style={{ fontSize: "clamp(1.9rem, 8.5vw, 2.8rem)" }}>
+                {l.label}
+                <ChevronDown aria-hidden="true" className="w-[0.6em] h-[0.6em] transition-transform duration-300"
+                  strokeWidth={3} style={{ transform: citiesOpen ? "rotate(180deg)" : "none", transitionTimingFunction: EASE }} />
+              </button>
+              {/* grows smoothly from zero height */}
+              <div id="m-cities" className="grid transition-[grid-template-rows,opacity] duration-300"
+                style={{ gridTemplateRows: citiesOpen ? "1fr" : "0fr", opacity: citiesOpen ? 1 : 0, transitionTimingFunction: EASE }}>
+                <div className="overflow-hidden">
+                  <ul className="pt-2 pb-1">
+                    {CITY_LINKS.map((ct) => (
+                      <li key={ct.path}>
+                        <a href={ct.path} tabIndex={citiesOpen ? 0 : -1} onClick={click(() => go(ct.path))}
+                          className="block py-1.5 text-[16px] font-bold text-white/80 hover:text-[color:var(--signal)] transition-colors">
+                          {ct.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <a key={l.path} href={l.path} onClick={click(() => go(l.path))}
+              aria-current={isCurrent(l.path, current) ? "page" : undefined}
               className="display text-left text-white hover:text-[color:var(--signal)] transition-colors"
               style={{ fontSize: "clamp(1.9rem, 8.5vw, 2.8rem)" }}>
               {l.label}
             </a>
           ))}
         </nav>
-        <ul className="mt-auto mb-5 flex gap-3">
+        <ul className="mt-auto pt-8 mb-5 flex gap-3">
           {c.footer.socials.links.map((sl) => (
             <li key={sl.name}>
               <a href={sl.url} target="_blank" rel="noopener noreferrer" aria-label={`Stagency China on ${sl.name}`}
@@ -78,7 +200,7 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, goto, goPage }: NavBarP
             </li>
           ))}
         </ul>
-        <a href="/#contact" onClick={click(() => goto("contact"))} className="btn btn-brand cut-sm w-full !py-5">
+        <a href="/#contact" onClick={click(() => goto("contact"))} className="btn btn-brand cut-sm w-full !py-5 shrink-0">
           {c.nav.cta}
         </a>
       </div>
