@@ -29,6 +29,8 @@ function withHead(html, seo, ld = []) {
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${t}$2`)
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${d}$2`)
     .replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${img}$2`)
+    // the 1200×630 size only describes the default share image; page photos have their own sizes
+    .replace(/\s*<meta property="og:image:width" content="1200" \/>\s*<meta property="og:image:height" content="630" \/>/, (m) => (seo.image.endsWith("/assets/og-cover.jpg") ? m : ""))
     .replace('<meta name="robots" content="index, follow" />', seo.noindex ? '<meta name="robots" content="noindex" />' : '<meta name="robots" content="index, follow" />')
     .replace("<!--head-extra-->", [ldScript(ld), ga4HeadSnippet()].filter(Boolean).join("\n    "));
 }
@@ -47,7 +49,7 @@ for (const r of ALL_ROUTES) {
 }
 
 // Real "not found" page: Netlify serves it with a 404 status for unknown addresses
-const notFound = withHead(template, { title: "Page not found | Stagency China", description: "This page doesn't exist. Go to the Stagency China home page.", path: "/", image: SITE_ORIGIN + "/assets/og-image.jpg" })
+const notFound = withHead(template, { title: "Page not found | Stagency China", description: "This page doesn't exist. Go to the Stagency China home page.", path: "/", image: SITE_ORIGIN + "/assets/og-cover.jpg" })
   .replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex" />')
   .replace(/<script type="module"[^>]*><\/script>/, "")
   .replace('<div id="root"></div>', `<div id="root"><main style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#000;color:#fff;text-align:center;padding:24px;font-family:var(--font-sans)">

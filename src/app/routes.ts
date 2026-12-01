@@ -64,7 +64,7 @@ export type Seo = {
   jsonLd: object[];
 };
 
-const DEFAULT_IMAGE = `${SITE_ORIGIN}/assets/og-image.jpg`;
+const DEFAULT_IMAGE = `${SITE_ORIGIN}/assets/og-cover.jpg`;
 const ORG_ID = `${SITE_ORIGIN}/#organization`;
 const abs = (p: string) => (p.startsWith("http") ? p : SITE_ORIGIN + p);
 const clip = (s: string, n = 155) => (s.length > n + 3 ? s.slice(0, n).replace(/\s+\S*$/, "") + "…" : s);
