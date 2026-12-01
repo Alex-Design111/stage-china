@@ -1,7 +1,15 @@
 [build]
   # client bundle -> server renderer -> finished HTML for every page (scripts/prerender.mjs)
-  command = "npm run build"
+  # then IndexNow pings Bing and Yandex about changed pages (production deploys only, see scripts/indexnow.mjs)
+  command = "npm run build && node scripts/indexnow.mjs"
   publish = "dist"
+
+# The timeline template is no longer offered: old links go to the planning guide
+[[redirects]]
+  from = "/downloads/*"
+  to = "/guides/how-to-plan-a-corporate-event-in-china"
+  status = 301
+  force = true
 
 # Old service pages were merged into the home page — send visitors and search engines there
 [[redirects]]

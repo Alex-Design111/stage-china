@@ -7,8 +7,16 @@ import { trackLead } from "./analytics";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export function BriefForm({ c, onClose }: { c: ContentType; onClose: () => void }) {
-  const f = c.ending.form;
+export type FormText = ContentType["ending"]["form"];
+export type FormHints = { city: string; dates: string; guests: string; choose: string };
+const EN_HINTS: FormHints = { city: "Shanghai, Beijing…", dates: "e.g. May 2027", guests: "e.g. 250", choose: "Choose…" };
+
+// form / lang / hints: the Russian and Italian landing pages pass their own texts. Those briefs carry a
+// "language" field and say thank you inside the panel instead of opening the English thank-you page.
+export function BriefForm({ c, onClose, form, lang, hints = EN_HINTS }: {
+  c: ContentType; onClose: () => void; form?: FormText; lang?: string; hints?: FormHints;
+}) {
+  const f = form ?? c.ending.form;
   const [status, setStatus] = useState<Status>("idle");
   const first = useRef<HTMLInputElement>(null);
 
@@ -31,6 +39,7 @@ export function BriefForm({ c, onClose }: { c: ContentType; onClose: () => void 
       if (!res.ok) throw new Error(String(res.status));
       trackLead(String(data.get("format") ?? ""));
       setStatus("sent");
+      if (lang) return;
       // the thank-you page is the conversion page in analytics
       onClose();
       window.dispatchEvent(new CustomEvent("stagency:navigate", { detail: "/thank-you" }));
@@ -62,6 +71,7 @@ export function BriefForm({ c, onClose }: { c: ContentType; onClose: () => void 
 
             <form name="brief" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="company-website" onSubmit={submit} className="mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-5">
               <input type="hidden" name="form-name" value="brief" />
+              {lang && <input type="hidden" name="language" value={lang} />}
               {/* spam trap: people never see or fill this */}
               <p className="hidden"><label>Leave empty <input name="company-website" tabIndex={-1} autoComplete="off" /></label></p>
 
@@ -69,20 +79,20 @@ export function BriefForm({ c, onClose }: { c: ContentType; onClose: () => void 
               <div><label className={label} htmlFor="b-email">{f.fields.email} *</label><input id="b-email" name="email" type="email" required autoComplete="email" className={input} /></div>
               <div><label className={label} htmlFor="b-company">{f.fields.company}</label><input id="b-company" name="company" autoComplete="organization" className={input} /></div>
               <div><label className={label} htmlFor="b-phone">{f.fields.phone}</label><input id="b-phone" name="phone" autoComplete="tel" className={input} /></div>
-              <div><label className={label} htmlFor="b-city">{f.fields.city} *</label><input id="b-city" name="city" required placeholder="Shanghai, Beijing…" className={input} /></div>
-              <div><label className={label} htmlFor="b-dates">{f.fields.dates} *</label><input id="b-dates" name="dates" required placeholder="e.g. May 2027" className={input} /></div>
-              <div><label className={label} htmlFor="b-guests">{f.fields.guests} *</label><input id="b-guests" name="guests" required inputMode="numeric" placeholder="e.g. 250" className={input} /></div>
+              <div><label className={label} htmlFor="b-city">{f.fields.city} *</label><input id="b-city" name="city" required placeholder={hints.city} className={input} /></div>
+              <div><label className={label} htmlFor="b-dates">{f.fields.dates} *</label><input id="b-dates" name="dates" required placeholder={hints.dates} className={input} /></div>
+              <div><label className={label} htmlFor="b-guests">{f.fields.guests} *</label><input id="b-guests" name="guests" required inputMode="numeric" placeholder={hints.guests} className={input} /></div>
               <div>
                 <label className={label} htmlFor="b-format">{f.fields.format}</label>
                 <select id="b-format" name="format" defaultValue="" className={input}>
-                  <option value="" disabled>Choose…</option>
+                  <option value="" disabled>{hints.choose}</option>
                   {f.formats.map((x) => <option key={x}>{x}</option>)}
                 </select>
               </div>
               <div className="sm:col-span-2">
                 <label className={label} htmlFor="b-budget">{f.fields.budget}</label>
                 <select id="b-budget" name="budget" defaultValue="" className={input}>
-                  <option value="" disabled>Choose…</option>
+                  <option value="" disabled>{hints.choose}</option>
                   {f.budgets.map((x) => <option key={x}>{x}</option>)}
                 </select>
               </div>

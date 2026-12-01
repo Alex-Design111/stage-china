@@ -1,5 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback, type ReactNode, type CSSProperties } from "react";
-import { BriefForm } from "./BriefForm";
+import { BriefForm, type FormText, type FormHints } from "./BriefForm";
 import { IMAGE_SIZES } from "./imageSizes";
 import { BRAND_ICONS } from "./brandIcons";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
@@ -144,6 +144,24 @@ export function TitleRow({ title, as: Tag = "h2", id, size, intro, note, action,
   );
 }
 
+// ── Point grid ───────────────────────────────────────────
+// Short points under a rule (only the first rule orange). Each point spans two rows of a subgrid, so the
+// texts start on one line even when a heading wraps, and every row of points lines up on the same columns.
+export function PointGrid({ items, dark, cols }: { items: { h: string; p: string }[]; dark: boolean; cols?: string }) {
+  const c = cols ?? (items.length % 5 === 0 ? "lg:grid-cols-5" : items.length % 4 === 0 ? "lg:grid-cols-4" : items.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-2");
+  return (
+    <div className={`grid grid-cols-1 sm:grid-cols-2 ${c} gap-x-8 lg:gap-x-10 gap-y-6 lg:gap-y-9`}>
+      {items.map((n, i) => (
+        <div key={n.h} className="relative row-span-2 grid grid-rows-subgrid gap-y-1.5 lg:gap-y-2 pt-3 lg:pt-5">
+          <div className={`absolute top-0 left-0 right-0 h-[2px] ${i === 0 ? "bg-brand" : dark ? "bg-white/25" : "bg-black/20"}`} />
+          <h3 className="text-[15px] lg:text-[18px] font-bold leading-tight">{n.h}</h3>
+          <p className={`text-[12px] lg:text-[14px] leading-relaxed ${dark ? "text-white/65" : "text-black/65"}`}>{n.p}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // Card label: stands read as "Stand" rather than the internal "Booth"
 export const tagLabel = (tag?: string) => (tag === "Booth" ? "Stand" : tag);
 
@@ -251,6 +269,14 @@ export function SocialButtons({ socials, m }: {
 // ── Responsive photo ─────────────────────────────────────
 // Every JPG in /assets has WebP copies at 800 and 1600 px (made by scripts/make-webp.py);
 // browsers pick the smallest that fits, and the JPG stays as the fallback.
+// Where the subject of a photo sits, so wide and narrow crops keep the best part in view
+const FOCUS: Record<string, string> = {
+  "/assets/projects/gala-400-shanghai-3.jpg": "50% 40%",
+  "/assets/projects/great-wall-gala-beijing-1.jpg": "50% 60%",
+  "/assets/projects/gala-40-hongkong-2.jpg": "50% 42%",
+  "/assets/content/great-wall-gala-setup-aerial.jpg": "50% 50%",
+};
+
 export function Picture({ src, alt, sizes = "100vw", className, loading = "lazy", draggable, style }: {
   src: string; alt: string; sizes?: string; className?: string; loading?: "lazy" | "eager"; draggable?: boolean; style?: CSSProperties;
 }) {
@@ -260,7 +286,7 @@ export function Picture({ src, alt, sizes = "100vw", className, loading = "lazy"
   return (
     <picture className="contents">
       {responsive && <source type="image/webp" srcSet={`${base}-800.webp 800w, ${base}-1600.webp 1600w`} sizes={sizes} />}
-      <img src={src} alt={alt} loading={loading} decoding="async" draggable={draggable} className={className} style={style}
+      <img src={src} alt={alt} loading={loading} decoding="async" draggable={draggable} className={className} style={FOCUS[src] ? { objectPosition: FOCUS[src], ...style } : style}
         width={dim?.[0]} height={dim?.[1]} />
     </picture>
   );
@@ -413,16 +439,39 @@ function CaseStory({ story }: { story: NonNullable<CaseItem["story"]> }) {
 }
 
 // ── Ending section: CTA, big email button, photo ─────────
-export function EndingSection({ c, dark = false }: { c: ContentType; dark?: boolean }) {
-  const e = c.ending;
+// The landing pages in other languages pass their own texts (text, form, lang, hints) and a messenger row (extra)
+export function EndingSection({ c, dark = false, text, form, lang, hints, extra }: {
+  c: ContentType; dark?: boolean;
+  text?: { headline: string; sub: string; briefCtaLabel: string; briefCta: string; orEmail: string; photoAlt: string };
+  form?: FormText; lang?: string; hints?: FormHints; extra?: ReactNode;
+}) {
+  const e = { ...c.ending, ...text };
+  // the headline always fits on two lines: sized from the column width and its longest line
+  const longest = Math.max(...e.headline.split("\n").map((l) => l.length));
+  const perChar = /[\u0400-\u04FF]/.test(e.headline) ? 0.86 : 0.74; // Cyrillic capitals run wider
+  const fontSize = `min(4.2rem, ${Math.min(12, 97 / (longest * perChar)).toFixed(2)}cqw)`;
+  // letters differ in width, so after layout shrink the headline if its longest line still overflows
+  const head = useRef<HTMLHeadingElement>(null);
+  useIsoLayoutEffect(() => {
+    const h = head.current;
+    if (!h) return;
+    const fit = () => {
+      h.style.fontSize = fontSize;
+      if (h.scrollWidth > h.clientWidth + 1) h.style.fontSize = `${(parseFloat(getComputedStyle(h).fontSize) * h.clientWidth / h.scrollWidth) * 0.99}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(h.parentElement!);
+    return () => ro.disconnect();
+  }, [fontSize]);
   const [briefOpen, setBriefOpen] = useState(false);
   const closeBrief = useCallback(() => setBriefOpen(false), []);
   return (
     <section id="contact" data-bg={dark ? "dark" : "light"} className={`slide slide-anim px-6 lg:px-20 ${dark ? "bg-black" : "bg-white"}`} aria-labelledby="contact-heading">
       <div className="max-w-[1360px] mx-auto bg-brand cut-lg grid lg:grid-cols-[1fr_1fr] overflow-hidden">
-        <div className="text-black px-6 sm:px-10 lg:px-14 pt-6 lg:pt-14 pb-12 lg:pb-24 flex flex-col" style={{ containerType: "inline-size" }}>
+        <div className={`text-black px-6 sm:px-10 lg:px-14 pt-6 lg:pt-14 pb-12 ${extra ? "lg:pb-14" : "lg:pb-24"} flex flex-col`} style={{ containerType: "inline-size" }}>
           {/* always two lines: sized from the column width (widest line ≈ 8.1 × the font size) */}
-          <h2 id="contact-heading" className="display whitespace-pre" style={{ fontSize: "min(4.2rem, 12cqw)" }}>
+          <h2 ref={head} id="contact-heading" className="display" style={{ whiteSpace: "pre", fontSize }}>
             {e.headline}
           </h2>
           <p className="mt-4 lg:mt-6 text-[13px] lg:text-[17px] leading-snug max-w-[34ch] font-medium">{e.sub}</p>
@@ -437,13 +486,14 @@ export function EndingSection({ c, dark = false }: { c: ContentType; dark?: bool
               {e.cta.split("@")[0]}@<wbr />{e.cta.split("@")[1]}
             </a>
           </p>
+          {extra}
         </div>
         {/* phones: the full venue photo sits on top, uncropped by the corner cut */}
         <div className="relative order-first lg:order-none aspect-[3/2] lg:aspect-auto lg:min-h-0">
           <Picture src={e.photo} alt={e.photoAlt} sizes="(min-width: 1024px) 50vw, 100vw" className="absolute inset-0 w-full h-full object-cover" />
         </div>
       </div>
-      {briefOpen && <BriefForm c={c} onClose={closeBrief} />}
+      {briefOpen && <BriefForm c={c} onClose={closeBrief} form={form} lang={lang} hints={hints} />}
     </section>
   );
 }

@@ -52,7 +52,6 @@ export type Guide = {
   image: string;
   imageAlt: string;
   blocks: TextBlock[];
-  download?: { label: string; href: string; note: string };
   services: string[];
   cities: string[];
   cases: string[];

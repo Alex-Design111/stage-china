@@ -5,7 +5,7 @@
 import type { ReactNode } from "react";
 import type { ContentType } from "./content";
 import { IMGS } from "./images";
-import { Accordion, CaseCard, EndingSection, Picture, TitleRow } from "./ui";
+import { Accordion, CaseCard, EndingSection, Picture, PointGrid, TitleRow } from "./ui";
 import { casePath, servicePath, cityPath, guidePath, SUPPORT_PATH, crumbsFor, type Route } from "./routes";
 import { SERVICES, SERVICES_HUB, PROCESS, serviceById } from "./seo/services";
 import { CITIES, cityById } from "./seo/cities";
@@ -76,8 +76,8 @@ function PageHero({ route, nav, h1, intro, image, imageAlt, cta = true, extra }:
 
 // Text blocks side by side, so a section fits one screen on desktop
 function BlockColumns({ blocks, dark, cols }: { blocks: TextBlock[]; dark: boolean; cols?: number }) {
-  const n = cols ?? Math.min(blocks.length, 3);
-  const grid = n >= 3 ? "lg:grid-cols-3" : n === 2 ? "lg:grid-cols-2" : "";
+  const n = cols ?? Math.min(blocks.length, 4);
+  const grid = n >= 4 ? "lg:grid-cols-2 xl:grid-cols-4" : n === 3 ? "lg:grid-cols-3" : n === 2 ? "lg:grid-cols-2" : "";
   const muted = dark ? "text-white/70" : "text-black/70";
   return (
     <div className={`grid grid-cols-1 ${grid} gap-x-10 gap-y-6`}>
@@ -104,20 +104,6 @@ function BlockColumns({ blocks, dark, cols }: { blocks: TextBlock[]; dark: boole
 }
 
 // Short cards with a coloured top line, like the advantages under "Who we are"
-function PointGrid({ items, dark }: { items: { h: string; p: string }[]; dark: boolean }) {
-  const cols = items.length >= 4 ? "lg:grid-cols-4" : items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2";
-  return (
-    <div className={`grid grid-cols-1 sm:grid-cols-2 ${cols} gap-x-8 lg:gap-x-10 gap-y-5`}>
-      {items.map((n, i) => (
-        <div key={n.h} className="relative pt-3 lg:pt-5">
-          <div className={`absolute top-0 left-0 right-0 h-[2px] ${i === 0 ? "bg-brand" : dark ? "bg-white/25" : "bg-black/20"}`} />
-          <h3 className="text-[15px] lg:text-[18px] font-bold leading-tight">{n.h}</h3>
-          <p className={`mt-1.5 lg:mt-2 text-[12px] lg:text-[14px] leading-relaxed ${dark ? "text-white/65" : "text-black/65"}`}>{n.p}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 // A list in columns with heavy rules, like the home services list
 function RuledList({ items, dark }: { items: string[]; dark: boolean }) {
@@ -236,7 +222,7 @@ export function ServicesHubPage({ nav }: { nav: NavProps }) {
     <main id="main-content">
       <PageHero route={route} nav={nav} h1={SERVICES_HUB.h1} intro={SERVICES_HUB.intro} image={SERVICES_HUB.image} imageAlt={SERVICES_HUB.imageAlt} />
       <Slide dark={false} label="What we produce">
-        <HeadRow dark={false} title="What we produce" intro="Six services, one production team. Choose a format to see what it involves, our cases and answers to common questions." />
+        <HeadRow dark={false} title="What we produce" intro="Every format, one production team. Choose a format to see what it involves, our cases and answers to common questions." />
         <div className="mt-5 lg:mt-10"><Tiles items={tiles} nav={nav} cols={4} /></div>
       </Slide>
       <Slide dark label={SERVICES_HUB.blocks[0].h}>
@@ -395,15 +381,7 @@ export function GuidePage({ id, nav }: { id: string; nav: NavProps }) {
       ))}
       <Slide dark={nextDark} label="Next steps">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-20 items-start">
-          {g.download ? (
-            <div className="bg-brand cut-md p-6 lg:p-10 text-black">
-              <h2 className="display" style={{ fontSize: "clamp(1.3rem, 2.2vw, 2rem)" }}>{g.download.label}</h2>
-              <p className="mt-3 text-[13px] lg:text-[15px] leading-snug">{g.download.note}</p>
-              <div className="mt-5 flex justify-end"><a href={g.download.href} download className="btn btn-ink !py-3 !text-[12px] lg:!text-[13px]">Download (.xlsx)</a></div>
-            </div>
-          ) : (
-            <h2 className="display trim-cap" style={{ fontSize: H2_SIZE }}>Keep reading</h2>
-          )}
+          <h2 className="display trim-cap" style={{ fontSize: H2_SIZE }}>Keep reading</h2>
           <div>
             <h3 className={`trim-cap text-[12px] lg:text-[13px] font-bold ${nextDark ? "text-white/55" : "text-black/55"}`}>More guides</h3>
             <ul className="mt-4">

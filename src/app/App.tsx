@@ -4,6 +4,9 @@ import { IMGS, VIDEOS } from "./images";
 import { VideoBg, SectionHeading, CaseCard, EndingSection, Placeholder, FitText, Picture, SocialButtons, WeChatLink, Accordion, TitleRow } from "./ui";
 import { Play, X } from "lucide-react";
 import { NavBar } from "./NavBar";
+import { MarketPage } from "./MarketPage";
+import { MARKETS, marketPage } from "./seo/markets";
+import { LocalPageView } from "./LocalPage";
 import { CasePage } from "./CasePage";
 import { TeamPage } from "./TeamPage";
 import { ServicesHubPage, ServicePage, CityPage, SupportPage, GuidesHubPage, GuidePage, ThanksPage, type NavProps } from "./InfoPages";
@@ -14,7 +17,7 @@ import { animateScrollTo, useSectionPaging } from "./smoothScroll";
 import { parsePath, routePath, seoFor, jsonLdFor, casePath, servicePath, cityPath, SUPPORT_PATH, SITE_ORIGIN, type Seo, type Route } from "./routes";
 
 // Pages that show one item (its id sits in caseId)
-const DETAIL: Page[] = ["case", "service", "city", "guide"];
+const DETAIL: Page[] = ["case", "service", "city", "guide", "market"];
 
 
 // Which background sits under the top menu: "hero" (video), "dark" or "light"
@@ -50,6 +53,8 @@ function setMeta(attr: string, key: string, content: string) {
 // Keep the head tags in step with the page shown (the build already ships them for every address)
 function applyHead(m: Seo, ld: object[]) {
   const url = SITE_ORIGIN + m.path;
+  document.documentElement.lang = m.lang ?? "en";
+  setMeta("property", "og:locale", m.locale ?? "en_US");
   setMeta("name", "robots", m.noindex ? "noindex" : "index, follow");
   let el = document.getElementById("page-jsonld");
   if (!el) { el = document.createElement("script"); el.id = "page-jsonld"; el.setAttribute("type", "application/ld+json"); document.head.appendChild(el); }
@@ -179,13 +184,31 @@ export default function App({ initialPath }: { initialPath?: string }) {
     const [pathname, hash] = path.split("#");
     if (!pathname || pathname === "/") { if (hash) { goto(hash); return; } goPage("home"); return; }
     const r = parsePath(pathname);
-    switchPage(r.page, undefined, r.caseId);
+    // "/ru#cases": open the page, then jump to the section
+    switchPage(r.page, hash ? () => {
+      const el = document.getElementById(hash);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" as ScrollBehavior });
+    } : undefined, r.caseId);
   };
   const toContact = () => {
     const el = document.getElementById("contact");
     if (el) animateScrollTo(el.getBoundingClientRect().top + window.scrollY);
   };
   const nav: NavProps = { c, go, linkClick, toContact };
+  // Russian / Italian landing page on screen, if any; its menu links scroll within the page
+  const found = page === "market" && caseId ? marketPage(caseId) : undefined;
+  const market = found?.m;
+  const localPage = found?.page;
+  // Language links (menu and footer): the same page in each language when it exists, otherwise that language's home
+  const alts = seoFor({ page, caseId }).alternates ?? [];
+  const langs = [{ lang: "en", code: "EN", name: "English", path: "/" }, ...MARKETS.map((mk) => ({ lang: mk.lang, code: mk.lang.toUpperCase(), name: mk.langName, path: mk.path }))]
+    .map((l) => ({ ...l, path: alts.find((a) => a.lang === l.lang)?.path ?? l.path }));
+  const currentLang = market?.lang ?? "en";
+  const scrollToId = (id: string) => {
+    setMenuOpen(false);
+    const el = document.getElementById(id);
+    if (el) animateScrollTo(el.getBoundingClientRect().top + window.scrollY);
+  };
 
   // The brief form sends people to /thank-you after a successful send (counted as a conversion)
   useEffect(() => {
@@ -214,7 +237,16 @@ export default function App({ initialPath }: { initialPath?: string }) {
   return (
     <div className="bg-white text-black">
       <NavBar c={c} mode={navMode} menuOpen={menuOpen} setMenuOpen={setMenuOpen}
-        go={go} goto={goto} goPage={goPage} current={routePath({ page, caseId })} />
+        go={go} goto={goto} goPage={goPage} current={routePath({ page, caseId })} scrollTo={scrollToId}
+        langs={langs} currentLang={currentLang}
+        local={market ? {
+          base: market.path,
+          links: [
+            { label: market.nav.about, id: "about" }, { label: market.nav.services, id: "services" },
+            { label: market.nav.cases, id: "cases" }, { label: market.nav.cities, id: "cities" }, { label: market.nav.faq, id: "faq" },
+          ],
+          cta: market.nav.cta,
+        } : undefined} />
 
       <a href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-black focus:text-white">
@@ -266,6 +298,15 @@ export default function App({ initialPath }: { initialPath?: string }) {
       {page === "guides" && <GuidesHubPage nav={nav} />}
       {page === "guide" && caseId && <GuidePage key={caseId} id={caseId} nav={nav} />}
       {page === "thanks" && <ThanksPage nav={nav} />}
+
+      {/* ── RUSSIAN AND ITALIAN LANDING PAGES ──────────── */}
+      {page === "market" && market && !localPage && (
+        <MarketPage key={market.lang} c={c} m={market} onPromo={() => c.hero.reel.url && setReelOpen(true)}
+          linkClick={linkClick} go={go} openCases={openCases} />
+      )}
+      {page === "market" && market && localPage && (
+        <LocalPageView key={caseId} c={c} m={market} page={localPage} go={go} linkClick={linkClick} />
+      )}
 
       {/* ── CASE PAGE ──────────────────────────────────── */}
       {page === "case" && caseId && (
@@ -357,6 +398,14 @@ export default function App({ initialPath }: { initialPath?: string }) {
                     <div className={`absolute top-0 left-0 right-0 h-[2px] ${i === 0 ? "bg-brand" : "bg-black/20"}`} />
                     <h3 className="text-[13px] sm:text-[15px] lg:text-[18px] font-bold leading-tight">{a.title}</h3>
                     <p className="text-[11px] sm:text-[13px] leading-relaxed text-black/60">{a.short}</p>
+                    {"links" in a && a.links && (
+                      <p className="mt-1 lg:mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] sm:text-[13px] font-bold">
+                        {a.links.map((l) => (
+                          <a key={l.path} href={l.path} hrefLang={l.lang} lang={l.lang} onClick={linkClick(() => go(l.path))}
+                            className="underline underline-offset-4 decoration-[color:var(--signal)] hover:text-[color:var(--signal)] transition-colors">{l.label}</a>
+                        ))}
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>
@@ -574,7 +623,18 @@ export default function App({ initialPath }: { initialPath?: string }) {
               <p className="mt-4 text-[12px] text-white/50 leading-relaxed max-w-[34ch]">{c.ending.contacts.find((x) => x.label === "Office")?.value}</p>
             </div>
           </div>
-          <p className="mt-16 pt-6 border-t border-white/15 text-[12px] text-white/45">{c.footer.legal}</p>
+          <div className="mt-16 pt-6 border-t border-white/15 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
+            <p className="text-[12px] text-white/45">{c.footer.legal}</p>
+            {/* language versions: English site, Russian and Italian landing pages */}
+            <ul className="flex gap-4 text-[12px] font-bold" aria-label="Languages">
+              {langs.map((l) => (
+                <li key={l.lang}>
+                  <a href={l.path} hrefLang={l.lang} lang={l.lang} onClick={linkClick(() => go(l.path))}
+                    className={`transition-colors hover:text-[color:var(--signal)] ${currentLang === l.lang ? "text-white" : "text-white/55"}`}>{l.name}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </footer>
       </div>

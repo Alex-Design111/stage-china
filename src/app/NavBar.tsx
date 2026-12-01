@@ -15,6 +15,13 @@ interface NavBarProps {
   goPage: (p: Page) => void;
   /** address of the page on screen, for marking the current menu item */
   current: string;
+  /** scroll to a section of the page on screen */
+  scrollTo: (id: string) => void;
+  /** Russian / Italian pages: their own menu (sections of the language's home page) and button text */
+  local?: { base: string; links: { label: string; id: string }[]; cta: string };
+  /** language versions of the page on screen */
+  langs: { lang: string; code: string; path: string }[];
+  currentLang: string;
 }
 
 // Real links for crawlers; ordinary clicks stay in-page (new-tab clicks still work)
@@ -105,7 +112,9 @@ function CitiesMenu({ label, panelBg, ink, go, active }: {
   );
 }
 
-export function NavBar({ c, mode, menuOpen, setMenuOpen, go, goto, goPage, current }: NavBarProps) {
+export function NavBar({ c, mode, menuOpen, setMenuOpen, go, goto, goPage, current, scrollTo, local, langs, currentLang }: NavBarProps) {
+  // menu links of the language pages: scroll on that language's home page, open it from its inner pages
+  const toSection = (id: string) => (local && current !== local.base ? go(`${local.base}#${id}`) : scrollTo(id));
   // Contrast with the section underneath: white section -> black bar, black section -> white bar
   const bar = mode === "hero" ? "transparent" : mode === "light" ? "#000" : "#fff";
   const ink = mode === "dark" ? "#000" : "#fff";
@@ -124,6 +133,24 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, go, goto, goPage, curre
               width={360} height={160} {...{ fetchpriority: "high" }} className="h-10 lg:h-12 w-auto" />
           </a>
 
+          {local ? (
+            <div className="hidden lg:flex items-center gap-6 xl:gap-9">
+              {local.links.map((l) => (
+                <a key={l.id} href={`${local.base}#${l.id}`} onClick={click(() => toSection(l.id))} className={LINK}>{l.label}</a>
+              ))}
+              <ul className="flex items-center gap-3 text-[12px] font-bold" aria-label="Languages">
+                {langs.map((g) => (
+                  <li key={g.code}>
+                    <a href={g.path} hrefLang={g.lang} onClick={click(() => go(g.path))} aria-current={currentLang === g.lang ? "true" : undefined}
+                      className={`transition-colors hover:text-[color:var(--signal)] ${currentLang === g.lang ? "" : "opacity-55"}`}>{g.code}</a>
+                  </li>
+                ))}
+              </ul>
+              <a href="#contact" onClick={click(() => scrollTo("contact"))} className="btn btn-brand cut-sm !py-3 !text-[12px] whitespace-nowrap">
+                {local.cta}
+              </a>
+            </div>
+          ) : (
           <div className="hidden lg:flex items-center gap-6 xl:gap-9">
             {c.nav.links.map((l) => l.path === "cities" ? (
               <CitiesMenu key={l.path} label={l.label} go={go} active={isCurrent(l.path, current)}
@@ -139,6 +166,7 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, go, goto, goPage, curre
               {c.nav.cta}
             </a>
           </div>
+          )}
 
           <button className="lg:hidden w-11 h-11 flex items-center justify-center text-inherit"
             onClick={() => setMenuOpen(true)} aria-label="Open menu">
@@ -157,7 +185,14 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, go, goto, goPage, curre
           </button>
         </div>
         <nav className="flex flex-col gap-3" aria-label="Menu">
-          {c.nav.links.map((l) => l.path === "cities" ? (
+          {local && local.links.map((l) => (
+            <a key={l.id} href={`${local.base}#${l.id}`} onClick={click(() => toSection(l.id))}
+              className="display text-left text-white hover:text-[color:var(--signal)] transition-colors"
+              style={{ fontSize: "clamp(1.9rem, 8.5vw, 2.8rem)" }}>
+              {l.label}
+            </a>
+          ))}
+          {!local && c.nav.links.map((l) => l.path === "cities" ? (
             <div key={l.path}>
               <button type="button" aria-expanded={citiesOpen} aria-controls="m-cities" onClick={() => setCitiesOpen((v) => !v)}
                 className="display text-left text-white hover:text-[color:var(--signal)] transition-colors flex items-center gap-3"
@@ -192,7 +227,15 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, go, goto, goPage, curre
             </a>
           ))}
         </nav>
-        <ul className="mt-auto pt-8 mb-5 flex gap-3">
+        <ul className="mt-auto pt-8 mb-4 flex gap-5 text-[14px] font-bold" aria-label="Languages">
+          {langs.map((g) => (
+            <li key={g.code}>
+              <a href={g.path} hrefLang={g.lang} onClick={click(() => go(g.path))}
+                className={currentLang === g.lang ? "text-white" : "text-white/50 hover:text-white"}>{g.code}</a>
+            </li>
+          ))}
+        </ul>
+        <ul className="mb-5 flex gap-3">
           {c.footer.socials.links.map((sl) => (
             <li key={sl.name}>
               <a href={sl.url} target="_blank" rel="noopener noreferrer" aria-label={`Stagency China on ${sl.name}`}
@@ -200,8 +243,8 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, go, goto, goPage, curre
             </li>
           ))}
         </ul>
-        <a href="/#contact" onClick={click(() => goto("contact"))} className="btn btn-brand cut-sm w-full !py-5 shrink-0">
-          {c.nav.cta}
+        <a href={local ? "#contact" : "/#contact"} onClick={click(() => (local ? scrollTo("contact") : goto("contact")))} className="btn btn-brand cut-sm w-full !py-5 shrink-0">
+          {local ? local.cta : c.nav.cta}
         </a>
       </div>
     </>

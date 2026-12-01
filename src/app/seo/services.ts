@@ -14,7 +14,7 @@ export const SERVICES_HUB = {
     {
       h: "One team from the first sketch to the last cue",
       p: [
-        "Most international companies planning an event in China end up juggling a venue, an AV supplier, a décor company, a performer agency and a local DMC, often through translators. We bring all of that under one production team that speaks English, Russian, Italian and Chinese, and works directly with the suppliers.",
+        "Most international companies planning an event in China end up juggling a venue, an AV supplier, a décor company, a performer agency and a local DMC. We bring all of that under one production team that works in English, Russian, Italian and Chinese, directly with the suppliers.",
         "Because Stagency China is the event production team of New Imagination DMC Group China, the same people can also arrange hotels, transport, guides and the rest of your programme. You get one plan, one quotation and one point of contact.",
       ],
     },
@@ -33,8 +33,8 @@ export const PROCESS = [
 // Questions that apply to every service page; each page adds its own
 export const COMMON_FAQ: Faq[] = [
   { q: "How far ahead should we start planning?", a: "For a large gala or conference, three to six months gives the best choice of venues and time for permits and custom builds. Smaller events can come together in a few weeks, depending on venue availability." },
-  { q: "Which languages does your team work in?", a: "English, Russian, Italian and Chinese. You talk directly to the producers running your event, with no interpreter in between." },
-  { q: "Which currency do you quote in?", a: "We quote in USD or CNY, item by item. For companies in China we can issue official Chinese VAT invoices (fapiao)." },
+  { q: "Which languages does your team work in?", a: "English, Russian, Italian and Chinese, with one producer as your main contact." },
+  { q: "Can we pay from abroad?", a: "Yes. We accept payments from abroad in different currencies, against an itemised quotation." },
   { q: "Do you handle permits and approvals?", a: "Yes. We advise on what your event needs, from venue and heritage-site approvals to performance and safety filings, and handle the applications with the venue and the authorities." },
 ];
 
@@ -46,9 +46,9 @@ export const SERVICES: ServicePage[] = [
     name: "Gala dinners",
     updated: "2026-12-01",
     metaTitle: "Corporate Gala Dinner Production in China | Stagency China",
-    metaDescription: "Gala dinners for 40 to 1,000 guests in Shanghai, Beijing, Shenzhen, Hong Kong and at the Great Wall: venue, staging, décor, shows and AV in one team.",
+    metaDescription: "Gala dinners of any size, up to 1,000+ guests, in Shanghai, Beijing, Shenzhen, Hong Kong and at the Great Wall: venue, staging, décor, shows and AV in one team.",
     h1: "Corporate gala dinners in China",
-    intro: "Gala dinners for international companies, from a rooftop table for 40 in Hong Kong to a ballroom for 1,000 in Beijing. We produce the whole evening: venue, stage, décor, show, AV and crew.",
+    intro: "Gala dinners for international companies, from private dinners to ballrooms for 1,000 guests and more. We produce the whole evening: venue, stage, décor, show, AV and crew.",
     image: "/assets/content/drum-show-gala-stage.jpg",
     imageAlt: "Drummers in red performing on a gala dinner stage in front of a lantern-themed LED screen",
     blocks: [
@@ -88,7 +88,7 @@ export const SERVICES: ServicePage[] = [
     cases: ["great-wall-gala-beijing", "gala-1000-beijing", "wild-dining-yangshuo", "gala-400-shanghai", "gala-40-hongkong", "dinner-200-beijing"],
     cities: ["shanghai", "beijing", "shenzhen-hong-kong"],
     faq: [
-      { q: "What size of gala dinner can you produce?", a: "Our cases range from 40 guests on a Hong Kong rooftop to 1,000 guests in a Beijing ballroom. There's no strict minimum or maximum; the venue and budget set the limits." },
+      { q: "What size of gala dinner can you produce?", a: "We're not limited by scale. Our cases range from private dinners to 1,000 guests in a Beijing ballroom, and larger events are possible with the right venue." },
       { q: "Can we hold a gala dinner at the Great Wall?", a: "Yes, at selected sections and venues that allow private events, with the right approvals. We've produced a gala for 250 guests at the foot of a Great Wall gate tower, including the heritage-site permits and a marquee." },
       { q: "Do you arrange the food and drinks?", a: "We coordinate catering with the venue or an outside caterer, plan menus around your guests' dietary needs and time the service with the show." },
       ...COMMON_FAQ,
@@ -99,9 +99,9 @@ export const SERVICES: ServicePage[] = [
     name: "Conferences",
     updated: "2026-12-01",
     metaTitle: "Conference Production in China | Stagency China",
-    metaDescription: "Conferences for 100 to 1,000 delegates in Beijing and Shanghai: stage design, LED, sound, registration, live streaming and on-site technical crew.",
+    metaDescription: "Conferences for 100 to 1,000+ delegates in Beijing and Shanghai: stage design, LED, sound, registration, live streaming and on-site technical crew.",
     h1: "Conference production in China",
-    intro: "Corporate conferences, partner summits and kick-offs for 100 to 1,000 delegates in Beijing, Shanghai and across China. We design the stage, run the technology and keep every session on time.",
+    intro: "Corporate conferences, partner summits and kick-offs for 100 to 1,000+ delegates in Beijing, Shanghai and across China. We design the stage, run the technology and keep every session on time.",
     image: IMG + "conference-1000-beijing-1.jpg",
     imageAlt: "Wide conference stage with LED screens and broadcast lighting in front of 1,000 delegates",
     blocks: [
@@ -140,7 +140,7 @@ export const SERVICES: ServicePage[] = [
     cases: ["conference-1000-beijing", "conference-250-beijing", "conference-400-shanghai", "conference-100-shanghai"],
     cities: ["beijing", "shanghai", "shenzhen-hong-kong"],
     faq: [
-      { q: "How many delegates can you handle?", a: "Our cases run from partner conferences for 100 to plenaries for 1,000 delegates in Beijing. Larger programmes are possible with the right venue." },
+      { q: "How many delegates can you handle?", a: "We're not limited by scale. Our cases run from partner conferences for 100 to plenaries for 1,000 delegates in Beijing, and larger programmes are possible with the right venue." },
       { q: "Can you stream our conference to people abroad?", a: "Yes. We set up live streaming and recording, and plan the platform with you, since some services are not accessible from mainland China." },
       { q: "Can you organise the delegates' hotels and transfers too?", a: "Yes. Through New Imagination DMC we arrange hotels, transfers, meals and activities around the conference." },
       ...COMMON_FAQ,

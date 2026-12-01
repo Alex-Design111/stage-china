@@ -1,0 +1,357 @@
+// Russian and Italian inner pages (/ru/…, /it/…): services, cities, guides and case studies.
+// Built from the same blocks as the English pages: one section per screen, black and white alternating,
+// titles left with descriptions right, orange buttons on the right.
+import { useState, type ReactNode } from "react";
+import type { ContentType } from "./content";
+import { IMGS } from "./images";
+import { Accordion, CaseCard, EndingSection, ImageGallery, Picture, TitleRow, WeChatLink } from "./ui";
+import { casePath } from "./routes";
+import { localPath, pageByKey, type Market } from "./seo/markets";
+import type { LocalPage } from "./seo/local-types";
+
+type Click = (fn: () => void) => (e: React.MouseEvent) => void;
+const H2 = "clamp(1.7rem, 3.2vw, 3rem)";
+const BTN = "btn btn-brand cut-sm shrink-0 !py-3 !text-[12px] lg:!text-[13px]";
+const SVC_KEYS = ["svc:gala-dinners", "svc:conferences", "svc:events", "svc:av-technical", "svc:shows-entertainment", "svc:exhibition-stands"];
+const CITY_KEYS = ["city:shanghai", "city:beijing", "city:shenzhen-hong-kong"];
+
+function Slide({ dark, label, top = false, children }: { dark: boolean; label: string; top?: boolean; children: ReactNode }) {
+  return (
+    <section data-bg={dark ? "dark" : "light"} aria-label={label}
+      className={`slide slide-anim px-6 lg:px-20 ${top ? "slide-top [@media(max-height:760px)]:!pt-[calc(var(--nav-h)+2.5rem)]" : ""} ${dark ? "bg-black text-white" : "bg-white text-black"}`}>
+      <div className="max-w-[1360px] mx-auto">{children}</div>
+    </section>
+  );
+}
+
+// Text columns under a rule (first rule orange)
+function Columns({ blocks, dark, cols }: { blocks: { h: string; p: string[]; list?: string[] }[]; dark: boolean; cols?: string }) {
+  const grid = cols ?? (blocks.length >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2");
+  const muted = dark ? "text-white/70" : "text-black/70";
+  return (
+    <div className={`grid grid-cols-1 ${grid} gap-x-10 gap-y-6`}>
+      {blocks.map((b, i) => (
+        <div key={b.h} className="relative pt-3 lg:pt-5">
+          <div className={`absolute top-0 left-0 right-0 h-[2px] ${i === 0 ? "bg-brand" : dark ? "bg-white/25" : "bg-black/20"}`} />
+          <h3 className="text-[15px] lg:text-[19px] font-bold leading-tight">{b.h}</h3>
+          {b.p.filter(Boolean).map((t) => (
+            <p key={t.slice(0, 32)} className={`mt-2 lg:mt-3 text-[13px] lg:text-[14px] xl:text-[15px] [@media(max-height:760px)]:!text-[13px] leading-relaxed ${muted}`}>{t}</p>
+          ))}
+          {b.list && (
+            <ul className="mt-3 space-y-1.5">
+              {b.list.map((li) => (
+                <li key={li} className={`relative pl-4 text-[13px] lg:text-[14px] [@media(max-height:760px)]:!text-[12px] leading-relaxed ${muted}`}>
+                  <span className="absolute left-0 top-[0.6em] w-1.5 h-1.5 bg-brand" aria-hidden="true" />{li}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Ruled({ items, dark }: { items: string[]; dark: boolean }) {
+  return (
+    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10">
+      {items.map((it) => (
+        <li key={it} className={`border-t-2 ${dark ? "border-white/40" : "border-black"} py-2.5 lg:py-3.5 text-[13px] lg:text-[16px] font-bold`}>{it}</li>
+      ))}
+    </ul>
+  );
+}
+
+function Chips({ links, dark, go, linkClick }: { links: { label: string; path: string }[]; dark: boolean; go: (p: string) => void; linkClick: Click }) {
+  if (!links.length) return null;
+  return (
+    <ul className="mt-5 lg:mt-8 flex flex-wrap gap-2">
+      {links.map((l) => (
+        <li key={l.path}>
+          <a href={l.path} onClick={linkClick(() => go(l.path))}
+            className={`inline-block px-3 py-1.5 text-[12px] font-bold transition-colors ${dark ? "bg-white text-black" : "bg-black text-white"} hover:bg-[color:var(--signal)] hover:text-black`}>{l.label}</a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Photo cards linking to pages (other services, cities, guides)
+function PageCards({ items, dark, go, linkClick, h }: {
+  items: { path: string; title: string; text?: string; image: string; alt: string }[]; dark: boolean; go: (p: string) => void; linkClick: Click; h: string;
+}) {
+  return (
+    <ul className={`grid grid-cols-2 ${items.length > 3 ? "lg:grid-cols-5" : "lg:grid-cols-3"} gap-x-4 lg:gap-x-6 gap-y-5`}>
+      {items.map((it) => (
+        <li key={it.path}>
+          <a href={it.path} onClick={linkClick(() => go(it.path))} className="group block">
+            <div className={`relative overflow-hidden cut-md bg-zinc-800 ${h}`}>
+              <Picture src={it.image} alt={it.alt} sizes="(min-width: 1024px) 22vw, 50vw" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
+            </div>
+            <h3 className="mt-2.5 text-[14px] lg:text-[16px] font-bold leading-tight group-hover:text-[color:var(--signal)] transition-colors">{it.title}</h3>
+            {it.text && <p className={`mt-1 text-[12px] lg:text-[13px] leading-relaxed line-clamp-2 ${dark ? "text-white/65" : "text-black/65"}`}>{it.text}</p>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Crumbs({ m, page, go, linkClick }: { m: Market; page: LocalPage; go: (p: string) => void; linkClick: Click }) {
+  const section = { service: [m.ui.services, "services"], city: [m.ui.cities, "cities"], guide: [m.ui.guides, "guides"], case: [m.ui.cases, "cases"] }[page.kind];
+  const items = [{ name: m.ui.home, path: m.path }, { name: section[0], path: `${m.path}#${section[1]}` }];
+  return (
+    <nav aria-label="Breadcrumb" className="mb-4 lg:mb-6">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] lg:text-[13px] font-bold text-white/55">
+        {items.map((it, i) => (
+          <li key={it.path} className="flex items-center gap-2">
+            {i > 0 && <span aria-hidden="true">/</span>}
+            <a href={it.path} onClick={linkClick(() => go(it.path))} className="text-white/75 hover:text-[color:var(--signal)] transition-colors">{it.name}</a>
+          </li>
+        ))}
+        <li className="flex items-center gap-2"><span aria-hidden="true">/</span><span aria-current="page" className="line-clamp-1">{page.nav}</span></li>
+      </ol>
+    </nav>
+  );
+}
+
+// The contact block at the end of every local page: brief form in the language, messengers and the people who speak it
+export function LocalEnding({ c, m, dark }: { c: ContentType; m: Market; dark: boolean }) {
+  return (
+    <EndingSection c={c} dark={dark} text={{ ...m.ending }} form={m.form} lang={m.lang}
+      hints={m.lang === "ru"
+        ? { city: "Шанхай, Пекин…", dates: "например, май 2027", guests: "например, 250", choose: "Выберите…" }
+        : { city: "Shanghai, Pechino…", dates: "es. maggio 2027", guests: "es. 250", choose: "Scegliete…" }}
+      extra={
+        <>
+          <p className="mt-3 text-[12px] lg:text-[14px] font-medium flex flex-wrap items-center gap-x-3 gap-y-1">
+            {m.ending.messengers}
+            <a href={c.footer.messengers.whatsapp} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">WhatsApp</a>
+            <a href={c.footer.messengers.telegram} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">Telegram</a>
+            <WeChatLink m={c.footer.messengers} className="font-bold underline underline-offset-4" ariaLabel="WeChat" title="WeChat">WeChat</WeChatLink>
+          </p>
+          <div className="mt-4 lg:mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 [@media(max-height:760px)]:hidden max-sm:hidden">
+            <p className="text-[12px] font-bold w-full -mb-1">{m.ui.contactTitle}</p>
+            {m.ui.contacts.map((p) => (
+              <div key={p.name} className="flex items-center gap-2.5">
+                <Picture src={p.photo} alt={p.name} sizes="48px" className="w-11 h-11 lg:w-12 lg:h-12 object-cover rounded-full bg-black/10" />
+                <div className="leading-tight">
+                  <p className="text-[12px] lg:text-[13px] font-bold">{p.name}</p>
+                  <p className="text-[11px] lg:text-[12px]">{p.role}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      } />
+  );
+}
+
+export function LocalPageView({ c, m, page, go, linkClick }: { c: ContentType; m: Market; page: LocalPage; go: (p: string) => void; linkClick: Click }) {
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  const toContact = linkClick(() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }));
+  const brief = <a href="#contact" onClick={toContact} className={BTN}>{m.nav.cta}</a>;
+  const link = (key: string) => { const p = pageByKey(m, key); return p ? { path: localPath(m, p), page: p } : null; };
+
+  // case cards: the localized case page when there is one, otherwise the English case
+  const caseCards = (ids: string[]) => ids.map((id) => {
+    const lp = link(`case:${id}`);
+    const item = m.cases.items.find((x) => x.id === id);
+    const project = IMGS.getProject(id);
+    const href = lp?.path ?? casePath(id);
+    return (
+      <CaseCard key={id} title={item?.title ?? lp?.page.nav ?? id} sub={item?.sub ?? ""} tag={item?.stand ? m.cases.standTag : m.cases.tag}
+        src={project?.preview || ""} video={project?.video} href={href} onClick={linkClick(() => go(href))} />
+    );
+  });
+  const casesGrid = (ids: string[]) => (
+    <div className="mt-6 lg:mt-10 grid grid-cols-1 sm:grid-cols-3 auto-rows-[clamp(140px,calc(100svh-420px),340px)] gap-3 lg:gap-5">{caseCards(ids.slice(0, 3))}</div>
+  );
+  const serviceCards = SVC_KEYS.filter((k) => k !== page.key).map((k) => link(k)).filter(Boolean).map((x) => ({ path: x!.path, title: x!.page.nav, image: x!.page.image, alt: x!.page.imageAlt }));
+  const cityChips = CITY_KEYS.map((k) => link(k)).filter(Boolean).map((x) => ({ label: x!.page.nav, path: x!.path }));
+  const serviceChips = SVC_KEYS.map((k) => link(k)).filter(Boolean).map((x) => ({ label: x!.page.nav, path: x!.path }));
+  const guides = m.pages.filter((p) => p.kind === "guide" && p.key !== page.key);
+  // guide text in slides of two sections (three in the first slide when the count is odd, so none stands alone)
+  const groups: LocalPage["blocks"][] = [];
+  { const b = page.blocks; let i = 0; if (b.length % 2 === 1 && b.length >= 3) { groups.push(b.slice(0, 3)); i = 3; } for (; i < b.length; i += 2) groups.push(b.slice(i, i + 2)); }
+  const afterGuide = groups.length + (page.faq?.length ? 1 : 0);
+  const isCase = page.kind === "case";
+  const project = isCase ? IMGS.getProject(page.caseId!) : undefined;
+  const photos = (project?.gallery ?? []).slice(0, 6);
+
+  const hero = (
+    <section data-bg="dark" className="slide slide-anim bg-black text-white px-6 lg:px-20">
+      <div className="max-w-[1360px] mx-auto">
+        <Crumbs m={m} page={page} go={go} linkClick={linkClick} />
+        <TitleRow as="h1" title={page.h1} size={page.h1.length > 40 ? "clamp(1.6rem, 3.1vw, 2.9rem)" : "clamp(1.9rem, 4vw, 3.8rem)"} intro={page.intro} dark
+          note={page.kind === "guide" ? <>{m.ui.updated}: <time dateTime={page.updated}>{new Date(page.updated + "T00:00:00Z").toLocaleDateString(m.htmlLang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></> : undefined}
+          action={page.kind === "guide" ? undefined : brief} />
+        {page.facts && (
+          <dl className="mt-5 lg:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3">
+            {page.facts.map((f) => (
+              <div key={f.label} className="border-t-2 border-white/30 pt-2">
+                <dt className="text-[11px] lg:text-[12px] font-bold text-white/55">{f.label}</dt>
+                <dd className="m-0 text-[14px] lg:text-[17px] font-bold">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <div className={`relative mt-6 lg:mt-10 cut-lg overflow-hidden bg-zinc-900 ${page.facts
+          ? "h-[clamp(140px,calc(100svh-620px),520px)] lg:h-[clamp(130px,calc(100svh-600px),520px)]"
+          : "h-[clamp(160px,calc(100svh-540px),560px)] lg:h-[clamp(150px,calc(100svh-520px),560px)]"}`}>
+          <Picture src={page.image} alt={page.imageAlt} loading="eager" sizes="(min-width: 1440px) 1360px, 100vw" className="absolute inset-0 w-full h-full object-cover" />
+        </div>
+      </div>
+    </section>
+  );
+
+  const faq = (dark: boolean) => page.faq?.length ? (
+    <Slide dark={dark} label={m.ui.faq} top>
+      <div className="grid lg:grid-cols-4 gap-x-10 gap-y-5">
+        <h2 className="display trim-cap lg:col-span-2" style={{ fontSize: H2 }}>{m.ui.faq}</h2>
+        <div className="lg:col-span-2"><Accordion items={page.faq} dark={dark} /></div>
+      </div>
+    </Slide>
+  ) : null;
+
+  return (
+    <main id="main-content" lang={m.htmlLang}>
+      {lightbox !== null && (
+        <ImageGallery images={project?.gallery ?? []} video={project?.video ?? null} poster={project?.poster ?? project?.preview} startIndex={lightbox}
+          title={page.nav} subtitle={page.facts?.map((f) => f.value).join(", ")} onClose={() => setLightbox(null)} />
+      )}
+      {hero}
+
+      {page.kind === "service" && (
+        <>
+          <Slide dark={false} label={m.ui.expect}>
+            <TitleRow title={m.ui.expect} size={H2} dark={false} />
+            <div className="mt-5 lg:mt-10"><Columns blocks={page.blocks} dark={false} /></div>
+          </Slide>
+          {page.list && (
+            <Slide dark label={page.list.title}>
+              <TitleRow title={page.list.title} size={H2} intro={m.ui.handleIntro} dark action={brief} />
+              <div className="mt-5 lg:mt-10"><Ruled items={page.list.items} dark /></div>
+            </Slide>
+          )}
+          <Slide dark={false} label={m.process.title}>
+            <TitleRow title={m.process.title} size={H2} dark={false} />
+            <ol className="mt-6 lg:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 lg:gap-x-8 gap-y-5">
+              {m.process.steps.map((s, i) => (
+                <li key={s.h} className="relative pt-3 lg:pt-5">
+                  <div className={`absolute top-0 left-0 right-0 h-[2px] ${i === 0 ? "bg-brand" : "bg-black/20"}`} />
+                  <p className="text-[12px] font-bold" style={{ color: "var(--signal)" }}>{m.process.step} {i + 1}</p>
+                  <h3 className="mt-1 text-[15px] lg:text-[18px] font-bold leading-tight">{s.h}</h3>
+                  <p className="mt-1.5 lg:mt-2 text-[12px] lg:text-[14px] leading-relaxed text-black/65">{s.p}</p>
+                </li>
+              ))}
+            </ol>
+          </Slide>
+          {page.cases && (
+            <Slide dark label={m.ui.related}>
+              <TitleRow title={m.ui.related} size={H2} dark />
+              {casesGrid(page.cases)}
+              <Chips links={cityChips} dark go={go} linkClick={linkClick} />
+            </Slide>
+          )}
+          {faq(false)}
+          <Slide dark label={m.ui.moreServices}>
+            <TitleRow title={m.ui.moreServices} size={H2} dark />
+            <div className="mt-6 lg:mt-10"><PageCards items={serviceCards} dark go={go} linkClick={linkClick} h="h-[clamp(90px,calc(100svh-520px),260px)]" /></div>
+          </Slide>
+          <LocalEnding c={c} m={m} dark={false} />
+        </>
+      )}
+
+      {page.kind === "city" && (
+        <>
+          <Slide dark={false} label={m.ui.aboutCity}>
+            <TitleRow title={m.ui.aboutCity} size={H2} dark={false} />
+            <div className="mt-5 lg:mt-10"><Columns blocks={page.blocks} dark={false} /></div>
+            <Chips links={serviceChips} dark={false} go={go} linkClick={linkClick} />
+          </Slide>
+          {page.list && (
+            <Slide dark label={page.list.title}>
+              <TitleRow title={page.list.title} size={H2} dark action={brief} />
+              <div className="mt-5 lg:mt-10"><Ruled items={page.list.items} dark /></div>
+            </Slide>
+          )}
+          {page.cases && (
+            <Slide dark={false} label={m.ui.related}>
+              <TitleRow title={m.ui.related} size={H2} dark={false} />
+              {casesGrid(page.cases)}
+            </Slide>
+          )}
+          {faq(true)}
+          <Slide dark={false} label={m.ui.otherCities}>
+            <TitleRow title={m.ui.otherCities} size={H2} dark={false} />
+            <div className="mt-6 lg:mt-10">
+              <PageCards dark={false} go={go} linkClick={linkClick} h="h-[clamp(120px,calc(100svh-480px),340px)]"
+                items={CITY_KEYS.filter((k) => k !== page.key).map((k) => link(k)).filter(Boolean).map((x) => ({ path: x!.path, title: x!.page.nav, text: x!.page.intro, image: x!.page.image, alt: x!.page.imageAlt }))} />
+            </div>
+          </Slide>
+          <LocalEnding c={c} m={m} dark />
+        </>
+      )}
+
+      {page.kind === "guide" && (
+        <>
+          {groups.map((g, i) => (
+            <Slide key={g[0].h} dark={i % 2 === 1} label={g[0].h}>
+              <Columns blocks={g} dark={i % 2 === 1} cols={g.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"} />
+            </Slide>
+          ))}
+          {faq(groups.length % 2 === 1)}
+          <Slide dark={afterGuide % 2 === 1} label={m.ui.guidesTitle}>
+            <TitleRow title={m.ui.guidesTitle} size={H2} intro={m.ui.guidesIntro} dark={afterGuide % 2 === 1} action={brief} />
+            <div className="mt-6 lg:mt-10">
+              <PageCards dark={afterGuide % 2 === 1} go={go} linkClick={linkClick} h="h-[clamp(110px,calc(100svh-500px),300px)]"
+                items={[
+                  ...guides.map((g) => ({ path: localPath(m, g), title: g.nav, text: g.intro, image: g.image, alt: g.imageAlt })),
+                  ...["svc:gala-dinners", "svc:conferences"].map((k) => link(k)).filter(Boolean).map((x) => ({ path: x!.path, title: x!.page.nav, text: x!.page.intro, image: x!.page.image, alt: x!.page.imageAlt })),
+                ].slice(0, 3)} />
+            </div>
+          </Slide>
+          <LocalEnding c={c} m={m} dark={afterGuide % 2 === 0} />
+        </>
+      )}
+
+      {isCase && (
+        <>
+          <Slide dark={false} label={m.ui.story}>
+            <TitleRow title={m.ui.story} size={H2} dark={false} />
+            <div className="mt-5 lg:mt-10"><Columns blocks={page.blocks} dark={false} /></div>
+          </Slide>
+          {photos.length > 0 && (
+            <Slide dark label={m.ui.gallery}>
+              <TitleRow title={m.ui.gallery} size={H2} dark />
+              <ul className="mt-6 lg:mt-10 grid grid-cols-2 lg:grid-cols-3 auto-rows-[clamp(90px,calc((100svh-380px)/2),300px)] gap-2 lg:gap-4">
+                {photos.map((src, i) => (
+                  <li key={src}>
+                    <button type="button" onClick={() => setLightbox(i)} className="group relative block w-full h-full overflow-hidden bg-zinc-800" aria-label={`${page.nav}: ${i + 1}`}>
+                      <Picture src={src} alt={`${page.nav}, ${i + 1}`} sizes="(min-width: 1024px) 30vw, 50vw" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </Slide>
+          )}
+          {page.list && (
+            <Slide dark={false} label={page.list.title}>
+              <TitleRow title={page.list.title} size={H2} dark={false} action={brief} />
+              <div className="mt-5 lg:mt-10"><Ruled items={page.list.items} dark={false} /></div>
+              <Chips links={serviceChips} dark={false} go={go} linkClick={linkClick} />
+            </Slide>
+          )}
+          {page.cases && (
+            <Slide dark label={m.ui.moreCases}>
+              <TitleRow title={m.ui.moreCases} size={H2} dark />
+              {casesGrid(page.cases)}
+            </Slide>
+          )}
+          <LocalEnding c={c} m={m} dark={false} />
+        </>
+      )}
+    </main>
+  );
+}

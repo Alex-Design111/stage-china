@@ -21,9 +21,9 @@ export const GUIDES: Guide[] = [
     published: "2026-12-01",
     updated: "2026-12-01",
     metaTitle: "How to Plan a Corporate Event in China: Timeline | Stagency",
-    metaDescription: "A month-by-month timeline for foreign companies planning a gala, conference or incentive event in China, with a free production timeline template.",
+    metaDescription: "A month-by-month timeline for foreign companies planning a gala, conference or incentive event in China, plus the things they most often miss.",
     h1: "How to plan a corporate event in China: a timeline for foreign companies",
-    intro: "Planning an event in China from abroad works best backwards from the date. Here is the timeline we use for galas, conferences and incentive programmes of 100 to 1,000 guests, plus the things foreign companies most often miss. Download our production timeline template at the end.",
+    intro: "Planning an event in China from abroad works best backwards from the date. Here is the timeline we use for galas, conferences and incentive programmes of 100 to 1,000+ guests, plus the things foreign companies most often miss.",
     image: "/assets/content/crew-building-gala-set.jpg",
     imageAlt: "Crew laying the stage floor and building a giant fan set for a gala dinner",
     blocks: [
@@ -58,7 +58,7 @@ export const GUIDES: Guide[] = [
       {
         h: "Event week: build, rehearse, run",
         p: [
-          "Set-up usually starts one or two days before, depending on the venue. Plan a technical rehearsal and, for galas, a full run-through with performers. On the night, a show caller keeps every cue on time while the producer looks after you and your guests. Afterwards come load-out, final invoices and, for companies in China, official VAT invoices (fapiao).",
+          "Set-up usually starts one or two days before, depending on the venue. Plan a technical rehearsal and, for galas, a full run-through with performers. On the night, a show caller keeps every cue on time while the producer looks after you and your guests. Afterwards come load-out and final invoices.",
         ],
       },
       {
@@ -73,11 +73,6 @@ export const GUIDES: Guide[] = [
         ],
       },
     ],
-    download: {
-      label: "Download the production timeline template",
-      href: "/downloads/china-event-production-timeline-template.xlsx",
-      note: "The Excel template we use to track every item: production and shipping days, latest start date and status. Free, no sign-up.",
-    },
     services: ["gala-dinners", "conferences", "events"],
     cities: ["shanghai", "beijing", "shenzhen-hong-kong"],
     cases: ["gala-1000-beijing", "conference-1000-beijing", "great-wall-gala-beijing"],

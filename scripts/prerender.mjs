@@ -15,6 +15,9 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g
 // JSON-LD is written as-is; "</" is escaped so text can never close the script tag
 const ldScript = (ld) => ld.length ? `<script type="application/ld+json" id="page-jsonld">${JSON.stringify(ld).replace(/<\//g, "<\\/")}</script>` : "";
 
+// Language versions point at each other (home <-> /ru <-> /it), so engines show the right one per language
+const hreflang = (seo) => (seo.alternates ?? []).map((a) => `<link rel="alternate" hreflang="${a.lang}" href="${SITE_ORIGIN}${a.path}" />`).join("\n    ");
+
 function withHead(html, seo, ld = []) {
   const url = SITE_ORIGIN + seo.path;
   const t = esc(seo.title), d = esc(seo.description), img = esc(seo.image);
@@ -32,7 +35,9 @@ function withHead(html, seo, ld = []) {
     // the 1200×630 size only describes the default share image; page photos have their own sizes
     .replace(/\s*<meta property="og:image:width" content="1200" \/>\s*<meta property="og:image:height" content="630" \/>/, (m) => (seo.image.endsWith("/assets/og-cover.jpg") ? m : ""))
     .replace('<meta name="robots" content="index, follow" />', seo.noindex ? '<meta name="robots" content="noindex" />' : '<meta name="robots" content="index, follow" />')
-    .replace("<!--head-extra-->", [ldScript(ld), ga4HeadSnippet()].filter(Boolean).join("\n    "));
+    .replace('<html lang="en">', `<html lang="${seo.lang ?? "en"}">`)
+    .replace(/(<meta property="og:locale" content=")[^"]*(")/, `$1${seo.locale ?? "en_US"}$2`)
+    .replace("<!--head-extra-->", [hreflang(seo), ldScript(ld), ga4HeadSnippet()].filter(Boolean).join("\n    "));
 }
 
 const written = [];

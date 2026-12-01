@@ -12,8 +12,8 @@ export const CITIES: CityPage[] = [
     metaDescription: "Event production in Shanghai for international companies: venues, staging, AV, décor and on-site crew, run by our Jing'an office.",
     h1: "Event production in Shanghai",
     intro: "Event production and management in Shanghai for international companies: galas, conferences, launches and stands, run by our main office in Jing'an. One team handles the venue, the stage, the technology, the show and the crew.",
-    image: IMG + "conference-400-shanghai-1.jpg",
-    imageAlt: "Conference for 400 delegates under the lit concrete dome of 1933 Shanghai",
+    image: IMG + "gala-400-shanghai-3.jpg",
+    imageAlt: "Historic Shanghai building with its arches lit in red for a 400-guest gala evening",
     officeId: "shanghai",
     blocks: [
       {
@@ -61,8 +61,8 @@ export const CITIES: CityPage[] = [
     metaDescription: "Event production in Beijing for international companies, from hotel ballrooms to the Great Wall: venues, permits, staging, AV and shows.",
     h1: "Event production in Beijing",
     intro: "Event production and management in Beijing for international companies, from hotel ballrooms and skyline rooftops to the Great Wall. Our Beijing team handles venues, permits, staging, AV, shows and logistics across North China.",
-    image: "/assets/content/great-wall-at-night.jpg",
-    imageAlt: "The Great Wall lit up at night on the hills outside Beijing",
+    image: IMG + "great-wall-gala-beijing-1.jpg",
+    imageAlt: "Stage with golden dragons set up at a Great Wall gate tower for a 250-guest gala dinner",
     officeId: "beijing",
     blocks: [
       {
@@ -108,15 +108,15 @@ export const CITIES: CityPage[] = [
     metaTitle: "Shenzhen & Hong Kong Event Production | Stagency China",
     metaDescription: "Event production in Shenzhen, Hong Kong and the Greater Bay Area: dinners, launches and conferences, run by our Shenzhen and Hong Kong team.",
     h1: "Event production in Shenzhen and Hong Kong",
-    intro: "Event production in Shenzhen, Hong Kong and the Greater Bay Area, run by our Southern China team based in both cities. Rooftop dinners, launches, conferences and incentive evenings, with the same production standard as our events in Shanghai and Beijing.",
-    image: IMG + "gala-40-hongkong-1.jpg",
-    imageAlt: "Rooftop terrace set for a 40-guest gala dinner facing the Hong Kong skyline",
+    intro: "Event production in Shenzhen, Hong Kong and the Greater Bay Area, run by our Southern China team based in both cities, with local staff who speak Cantonese. Rooftop dinners, launches, conferences and incentive evenings, with the same production standard as our events in Shanghai and Beijing.",
+    image: IMG + "gala-40-hongkong-2.jpg",
+    imageAlt: "Dinner tables laid in front of floor-to-ceiling windows overlooking Victoria Harbour at night",
     officeId: "southern-china",
     blocks: [
       {
         h: "One team for Shenzhen, Hong Kong and the Greater Bay Area",
         p: [
-          "Our Southern China team works from Shenzhen and Hong Kong and covers the whole Greater Bay Area, including Macau and Guangzhou. They handle project management, event design, production and logistics, and know how to move people, equipment and suppliers across the border between the two cities.",
+          "Our Southern China team works from Shenzhen and Hong Kong and covers the whole Greater Bay Area, including Macau and Guangzhou. They handle project management, event design, production and logistics, and know how to move people, equipment and suppliers across the border between the two cities. Local team members speak Cantonese, so working with venues, suppliers and crews in the region is faster and more efficient.",
           "Shenzhen and Hong Kong work best together: Hong Kong for high-end evenings on rooftops, in private dining rooms and on harbour cruises; Shenzhen for modern venues, technology showrooms, factory visits and large conferences at a lower cost.",
         ],
       },
@@ -145,8 +145,8 @@ export const CITIES: CityPage[] = [
     faq: [
       { q: "Do you have a team in Shenzhen and Hong Kong?", a: "Yes. Our Southern China team works from Shenzhen and Hong Kong and covers the Greater Bay Area." },
       { q: "Can you organise a programme across Shenzhen and Hong Kong?", a: "Yes. We plan cross-border transport, customs for equipment and suppliers on both sides." },
-      { q: "What size of event can you run in Shenzhen and Hong Kong?", a: "From intimate dinners for 40 on a rooftop to conferences and galas in hotels and convention centres." },
-      { q: "Do you speak our language?", a: "Our team works in English, Russian, Italian and Chinese." },
+      { q: "What size of event can you run in Shenzhen and Hong Kong?", a: "Any size. We're not limited by scale: from private rooftop dinners to conferences and galas for 1,000+ guests in hotels and convention centres." },
+      { q: "Do you speak our language?", a: "Our team works in English, Russian, Italian and Chinese. In Shenzhen and Hong Kong our local staff also speak Cantonese, which makes communication across the region much more efficient." },
     ],
   },
 ];

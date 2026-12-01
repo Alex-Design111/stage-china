@@ -1,4 +1,4 @@
-export type Page = "home" | "portfolio" | "case" | "team" | "services" | "service" | "city" | "support" | "guides" | "guide" | "thanks";
+export type Page = "home" | "portfolio" | "case" | "team" | "services" | "service" | "city" | "support" | "guides" | "guide" | "thanks" | "market";
 
 export type CaseItem = {
   id: string;
@@ -37,13 +37,13 @@ export const C = {
     reel: { ready: true, label: "Watch promo", url: "/assets/stagency-showreel.mp4", poster: "/assets/stagency-showreel.jpg" },
   },
 
-  // Figures from the Stagency China Credentials 2026 deck
+  // Figures from the Stagency China Credentials 2026 deck; team size = people on the Team page (2 leaders + 16 office staff)
   stats: {
     ready: true,
     items: [
       { value: "100+", label: "Events delivered" },
       { value: "4", label: "Offices in China" },
-      { value: "4", label: "Working languages" },
+      { value: "18", label: "Team members" },
       { value: "1,000", label: "Guests at our largest event" },
     ],
   },
@@ -57,14 +57,14 @@ export const C = {
       {
         title: "Conferences",
         service: "conferences",
-        body: "Partner summits and corporate conferences for 50 to 1,000 delegates. Stage, AV, interpretation and delegate logistics in one plan.",
+        body: "Partner summits and corporate conferences for 50 to 1,000+ delegates. Stage, AV, interpretation and delegate logistics in one plan.",
         image: "/assets/projects/conference-400-shanghai-1.jpg",
         alt: "Conference audience under a domed steel roof with blue stage lighting",
       },
       {
         title: "Gala dinners",
         service: "gala-dinners",
-        body: "From a table on the Great Wall to a ballroom for 1,000. Décor, show programme, catering and the whole night produced end to end.",
+        body: "From a table on the Great Wall to a ballroom for 1,000 guests and more. Décor, show programme, catering and the whole night produced end to end.",
         image: "/assets/projects/gala-400-shanghai-2.jpg",
         alt: "Long candlelit gala tables in a colonnaded hall",
       },
@@ -104,8 +104,10 @@ export const C = {
       },
       {
         title: "We speak your language",
-        short: "English, Russian, Italian and Chinese. No middleman.",
-        body: "Our team works in English, Russian, Italian and Chinese. Briefs, contracts and show calls happen without a middleman.",
+        short: "English, Russian, Italian and Chinese.",
+        // links to the Russian and Italian pages, shown under the text
+        links: [{ label: "Русская версия", path: "/ru", lang: "ru" }, { label: "Versione italiana", path: "/it", lang: "it" }],
+        body: "Our team works in English, Russian, Italian and Chinese, with one producer as your main contact.",
       },
       {
         title: "Direct supplier network",
@@ -114,8 +116,8 @@ export const C = {
       },
       {
         title: "Every format, every scale",
-        short: "From a 40-guest dinner in Hong Kong to 1,000 delegates in Beijing.",
-        body: "From an intimate 40-guest dinner in Hong Kong to a 1,000-delegate conference in Beijing, produced with the same care.",
+        short: "Not limited by scale: from private dinners to 1,000+ guests.",
+        body: "We're not limited by scale. From a private dinner to galas and conferences for 1,000 guests and more, every event gets the same care.",
       },
     ],
   },
@@ -228,7 +230,7 @@ export const C = {
     intro: "Stagency China is an event production and event management company for international businesses in China. We plan, design, build and run gala dinners, conferences, launches, incentive events and exhibition stands in Shanghai, Beijing, Shenzhen, Hong Kong and across the country, with full DMC support from New Imagination DMC Group China for hotels, transport and programmes.",
     support: {
       title: "Event support for agencies and planners",
-      body: "Planning an event in China from abroad? We're your production team on the ground: venues, suppliers, permits, staging, AV and on-site crew, reporting to you in English, Russian or Italian, and working as part of your agency team.",
+      body: "Planning an event in China from abroad? We're your production partner in China: venues, suppliers, permits, staging, AV and on-site crew, with one producer reporting to you in English, Russian or Italian.",
       cta: "Event support in China",
     },
     citiesTitle: "Where we work",
@@ -236,9 +238,9 @@ export const C = {
     faq: [
       { q: "What does Stagency China do?", a: "We produce events in China for international companies: gala dinners, conferences, launches, incentive events and exhibition stands. One team handles planning, design, build, AV, shows and on-site crew." },
       { q: "Which cities do you work in?", a: "Our teams are based in Shanghai, Beijing, Shenzhen and Hong Kong, and we produce events wherever your programme goes in China, from Yangshuo to the Great Wall." },
-      { q: "Can you work with our agency or DMC?", a: "Yes. Many projects come from agencies and planners abroad. We can produce your design, work as part of your agency team and report to you in your language." },
-      { q: "What size of events do you handle?", a: "From private dinners for 40 guests to galas and conferences for 1,000." },
-      { q: "Which languages do you speak?", a: "English, Russian, Italian and Chinese, directly with the producers running your event." },
+      { q: "Can you work with our agency or DMC?", a: "Yes. Many projects come from agencies and planners abroad. We produce your design or ours, report to you in your language, and never contact your client directly unless you ask us to." },
+      { q: "What size of events do you handle?", a: "We're not limited by scale: from private dinners to galas and conferences for 1,000 guests and more, with the same team and standards." },
+      { q: "Which languages do you speak?", a: "Our team works in English, Russian, Italian and Chinese." },
     ],
   },
 
@@ -321,7 +323,7 @@ export const C = {
       },
       {
         id: "southern-china", title: "Southern China", tag: "Shenzhen & Hong Kong",
-        intro: "Based in Shenzhen and Hong Kong, covering the Greater Bay Area: Hong Kong, Macau, Shenzhen and Guangzhou. Project management, event design, production and logistics.",
+        intro: "Based in Shenzhen and Hong Kong, covering the Greater Bay Area: Hong Kong, Macau, Shenzhen and Guangzhou. Local team members speak Cantonese. Project management, event design, production and logistics.",
         people: [
           { name: "Icey", full: "Icey Huang", role: "Vendor & Production Manager", photo: "/assets/team/icey.jpg" },
           { name: "Louis", full: "Louis Lin", role: "Senior Manager", photo: "/assets/team/louis.jpg" },

@@ -8,6 +8,8 @@ import { SERVICES, SERVICES_HUB, serviceById, COMMON_FAQ } from "./seo/services"
 import { CITIES, cityById } from "./seo/cities";
 import { SUPPORT } from "./seo/support";
 import { GUIDES, GUIDES_HUB, guideById } from "./seo/guides";
+import { MARKETS, marketPage, localPath, pageByKey, type Market } from "./seo/markets";
+import type { LocalPage } from "./seo/local-types";
 import type { Faq } from "./seo/types";
 
 export const SITE_ORIGIN = "https://stagencychina.com";
@@ -37,6 +39,11 @@ export function parsePath(pathname: string): Route {
   m = p.match(/^\/guides\/([a-z0-9-]+)$/);
   if (m && guideById(m[1])) return { page: "guide", caseId: m[1] };
   if (p === "/thank-you") return { page: "thanks", caseId: null };
+  m = p.match(/^\/(ru|it)(?:\/([a-z0-9-]+(?:\/[a-z0-9-]+)?))?$/);
+  if (m) {
+    const id = m[2] ? `${m[1]}/${m[2]}` : m[1];
+    if (marketPage(id)) return { page: "market", caseId: id };
+  }
   return { page: "home", caseId: null };
 }
 
@@ -52,6 +59,7 @@ export function routePath(r: Route): string {
     case "guides": return "/guides";
     case "guide": return r.caseId ? guidePath(r.caseId) : "/guides";
     case "thanks": return "/thank-you";
+    case "market": return "/" + (r.caseId ?? "");
     default: return "/";
   }
 }
@@ -62,7 +70,13 @@ export type Seo = {
   updated: string;        // last real edit, used for <lastmod> in the sitemap
   noindex?: boolean;      // kept out of search results and the sitemap
   jsonLd: object[];
+  lang?: string;          // <html lang>, "en" when not set
+  locale?: string;        // og:locale, "en_US" when not set
+  alternates?: { lang: string; path: string }[]; // hreflang links between the language versions
 };
+
+// The home page and the Russian and Italian landing pages are language versions of each other
+const LANG_VERSIONS = [{ lang: "en", path: "/" }, ...MARKETS.map((m) => ({ lang: m.lang, path: m.path })), { lang: "x-default", path: "/" }];
 
 const DEFAULT_IMAGE = `${SITE_ORIGIN}/assets/og-cover.jpg`;
 const ORG_ID = `${SITE_ORIGIN}/#organization`;
@@ -135,7 +149,69 @@ export function crumbsFor(r: Route): Crumb[] {
   }
 }
 
+// The same content in English, Russian and Italian: hreflang links, x-default = English when it exists
+function alternatesFor(key: string, en?: string): { lang: string; path: string }[] {
+  const list: { lang: string; path: string }[] = [];
+  if (en) list.push({ lang: "en", path: en });
+  for (const mk of MARKETS) { const lp = pageByKey(mk, key); if (lp) list.push({ lang: mk.lang, path: localPath(mk, lp) }); }
+  if (en) list.push({ lang: "x-default", path: en });
+  return list.length > 1 ? list : [];
+}
+
+// Pages under /ru/… and /it/…
+function localSeo(mk: Market, lp: LocalPage): Seo {
+  const path = localPath(mk, lp);
+  const section = { service: [mk.ui.services, "services"], city: [mk.ui.cities, "cities"], guide: [mk.ui.guides, "guides"], case: [mk.ui.cases, "cases"] }[lp.kind];
+  const crumbs = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { name: mk.ui.home, item: SITE_ORIGIN + mk.path },
+      { name: section[0], item: `${SITE_ORIGIN}${mk.path}#${section[1]}` },
+      { name: lp.nav, item: SITE_ORIGIN + path },
+    ].map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })),
+  };
+  const webPage = {
+    "@context": "https://schema.org", "@type": "WebPage", url: SITE_ORIGIN + path, name: lp.metaTitle, description: lp.metaDescription,
+    inLanguage: mk.lang, isPartOf: { "@id": `${SITE_ORIGIN}/#website` }, publisher: orgRef, dateModified: lp.updated,
+  };
+  const ld: object[] = [webPage, crumbs];
+  if (lp.kind === "service" || lp.kind === "city") {
+    ld.push({
+      "@context": "https://schema.org", "@type": "Service", name: lp.h1, description: lp.metaDescription, url: SITE_ORIGIN + path,
+      provider: orgRef, image: abs(lp.image), areaServed: lp.kind === "city" ? { "@type": "City", name: lp.nav } : { "@type": "Country", name: "China" },
+    });
+  }
+  if (lp.kind === "guide") {
+    ld.push({
+      "@context": "https://schema.org", "@type": "Article", headline: lp.h1, description: lp.metaDescription, inLanguage: mk.lang,
+      image: [abs(lp.image)], datePublished: lp.updated, dateModified: lp.updated, author: orgRef, publisher: orgRef, mainEntityOfPage: SITE_ORIGIN + path,
+    });
+  }
+  if (lp.kind === "case") {
+    const project = IMGS.getProject(lp.caseId!);
+    ld.push({
+      "@context": "https://schema.org", "@type": "CreativeWork", name: lp.h1, description: lp.metaDescription, inLanguage: mk.lang,
+      url: SITE_ORIGIN + path, creator: orgRef, image: (project?.gallery ?? [lp.image]).slice(0, 6).map(abs),
+    });
+  }
+  if (lp.faq?.length) ld.push(faqPage(lp.faq));
+  return {
+    title: lp.metaTitle, description: lp.metaDescription, path, image: abs(lp.image), updated: lp.updated,
+    lang: mk.htmlLang, locale: mk.locale, alternates: alternatesFor(lp.key, lp.en), jsonLd: ld,
+  };
+}
+
+// English pages that also exist in Russian and Italian get hreflang links to them
+const KEY_BY_EN: Record<string, string> = {};
+for (const mk of MARKETS) for (const lp of mk.pages) if (lp.en) KEY_BY_EN[lp.en] = lp.key;
+
 export function seoFor(r: Route): Seo {
+  const s = seoForBase(r);
+  if (!s.alternates && KEY_BY_EN[s.path]) s.alternates = alternatesFor(KEY_BY_EN[s.path], s.path);
+  return s;
+}
+
+function seoForBase(r: Route): Seo {
   const crumbs = crumbsFor(r);
   const bc = crumbs.length ? [breadcrumbs(crumbs)] : [];
   switch (r.page) {
@@ -240,6 +316,19 @@ export function seoFor(r: Route): Seo {
       };
       return { title: g.metaTitle, description: g.metaDescription, path: guidePath(g.id), image: abs(g.image), updated: g.updated, jsonLd: [article, ...bc] };
     }
+    case "market": {
+      const found = marketPage(r.caseId!)!;
+      if (found.page) return localSeo(found.m, found.page);
+      const mk = found.m;
+      const webPage = {
+        "@context": "https://schema.org", "@type": "WebPage", url: SITE_ORIGIN + mk.path, name: mk.metaTitle, description: mk.metaDescription,
+        inLanguage: mk.lang, isPartOf: { "@id": `${SITE_ORIGIN}/#website` }, about: orgRef, publisher: orgRef, dateModified: mk.updated,
+      };
+      return {
+        title: mk.metaTitle, description: mk.metaDescription, path: mk.path, image: DEFAULT_IMAGE, updated: mk.updated,
+        lang: mk.htmlLang, locale: mk.locale, alternates: LANG_VERSIONS, jsonLd: [webPage, faqPage(mk.faq)],
+      };
+    }
     case "thanks":
       return {
         title: "Thank You | Stagency China", description: "Your brief is with us. We'll contact you soon.",
@@ -249,7 +338,7 @@ export function seoFor(r: Route): Seo {
       return {
         title: "Event Production & Management in China | Stagency China",
         description: "Event production and management in China for international companies: galas, conferences and on-site support in Shanghai, Beijing, Shenzhen and Hong Kong.",
-        path: "/", image: DEFAULT_IMAGE, updated: "2026-12-01",
+        path: "/", image: DEFAULT_IMAGE, updated: "2026-12-01", alternates: LANG_VERSIONS,
         jsonLd: [ORGANIZATION, WEBSITE, faqPage(C.homeSeo.faq)],
       };
   }
@@ -258,7 +347,7 @@ export function seoFor(r: Route): Seo {
 // Every page except home carries a pointer to the organisation, so engines tie them together
 export function jsonLdFor(r: Route): object[] {
   const s = seoFor(r);
-  if (r.page === "home") return s.jsonLd;
+  if (r.page === "home" || r.page === "market") return s.jsonLd;
   return [{ "@context": "https://schema.org", "@type": "WebPage", url: SITE_ORIGIN + s.path, name: s.title, isPartOf: { "@id": `${SITE_ORIGIN}/#website` }, publisher: orgRef, dateModified: s.updated }, ...s.jsonLd];
 }
 
@@ -274,6 +363,7 @@ export const ALL_ROUTES: Route[] = [
   { page: "guides", caseId: null },
   ...GUIDES.map((g) => ({ page: "guide" as Page, caseId: g.id })),
   ...C.cases.items.map((i) => ({ page: "case" as Page, caseId: i.id })),
+  ...MARKETS.flatMap((m) => [{ page: "market" as Page, caseId: m.lang }, ...m.pages.map((lp) => ({ page: "market" as Page, caseId: `${m.lang}/${lp.slug}` }))]),
   { page: "thanks", caseId: null },
 ];
 
