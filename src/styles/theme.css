@@ -306,4 +306,14 @@ html.snap.js-paging { scroll-snap-type: none; }
   .slide-anim:not(.is-in) > * { opacity: 1; transform: none; }
 }
 .slide > * { width: 100%; }
+/* sections with opening answers start high, so an answer grows downwards instead of re-centring the section */
+.slide.slide-top { justify-content: flex-start; padding-top: calc(var(--nav-h) + clamp(2rem, 14svh, 9rem)); }
 .display { text-wrap: balance; }
+
+/* Trims a text box to the tops of its capitals and its baseline, whatever the line height
+   (Unbounded Straight: ascent .995, descent .245, capitals .75 of the font size).
+   Lets a big title and the smaller text beside it line up edge to edge.
+   Don't combine with margin classes on the same element. */
+@utility trim-cap {
+  margin-block: calc((1.24em - 1lh) / 2 - 0.245em);
+}

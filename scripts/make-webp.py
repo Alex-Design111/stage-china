@@ -1,12 +1,13 @@
 """Make 800 px and 1600 px WebP copies of every JPG the site uses
-(any "/assets/....jpg" path in src/app/images.ts or content.ts). Skips ones already made.
+(any "/assets/....jpg" path in images.ts, content.ts, InfoPages.tsx or seo/*.ts). Skips ones already made.
 Run after adding photos:  python3 scripts/make-webp.py"""
 import pathlib, re
 from PIL import Image
 site = pathlib.Path(__file__).resolve().parent.parent
 paths = set()
-for f in ("src/app/images.ts", "src/app/content.ts"):
-    paths |= set(re.findall(r'"(/assets/[^"]+\.jpe?g)"', (site / f).read_text()))
+sources = [site / "src/app/images.ts", site / "src/app/content.ts", site / "src/app/InfoPages.tsx", *sorted((site / "src/app/seo").glob("*.ts"))]
+for f in sources:
+    paths |= set(re.findall(r'"(/assets/[^"]+\.jpe?g)"', f.read_text()))
 made = 0
 for p in sorted(paths):
     jpg = site / "public" / p.lstrip("/")

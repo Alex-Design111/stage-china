@@ -1,13 +1,20 @@
 import { useState, useEffect } from "react";
 import { C, type Page } from "./content";
 import { IMGS, VIDEOS } from "./images";
-import { VideoBg, SectionHeading, CaseCard, EndingSection, Placeholder, FitText, Picture, SocialButtons } from "./ui";
+import { VideoBg, SectionHeading, CaseCard, EndingSection, Placeholder, FitText, Picture, SocialButtons, WeChatLink, Accordion, TitleRow } from "./ui";
 import { Play, X } from "lucide-react";
 import { NavBar } from "./NavBar";
 import { CasePage } from "./CasePage";
 import { TeamPage } from "./TeamPage";
+import { ServicesHubPage, ServicePage, CityPage, SupportPage, GuidesHubPage, GuidePage, ThanksPage, type NavProps } from "./InfoPages";
+import { SERVICES } from "./seo/services";
+import { CITIES } from "./seo/cities";
+import { trackPageView, trackContactClick } from "./analytics";
 import { animateScrollTo, useSectionPaging } from "./smoothScroll";
-import { parsePath, routePath, seoFor, casePath, SITE_ORIGIN, type Seo, type Route } from "./routes";
+import { parsePath, routePath, seoFor, jsonLdFor, casePath, servicePath, cityPath, SUPPORT_PATH, SITE_ORIGIN, type Seo, type Route } from "./routes";
+
+// Pages that show one item (its id sits in caseId)
+const DETAIL: Page[] = ["case", "service", "city", "guide"];
 
 
 // Which background sits under the top menu: "hero" (video), "dark" or "light"
@@ -41,8 +48,12 @@ function setMeta(attr: string, key: string, content: string) {
 }
 
 // Keep the head tags in step with the page shown (the build already ships them for every address)
-function applyHead(m: Seo) {
+function applyHead(m: Seo, ld: object[]) {
   const url = SITE_ORIGIN + m.path;
+  setMeta("name", "robots", m.noindex ? "noindex" : "index, follow");
+  let el = document.getElementById("page-jsonld");
+  if (!el) { el = document.createElement("script"); el.id = "page-jsonld"; el.setAttribute("type", "application/ld+json"); document.head.appendChild(el); }
+  el.textContent = JSON.stringify(ld);
   document.title = m.title;
   setMeta("name", "description", m.description);
   setMeta("property", "og:title", m.title);
@@ -75,12 +86,13 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
   // Address bar + head tags follow the page and the open case
   useEffect(() => {
-    const r: Route = { page, caseId: page === "case" ? caseId : null };
-    applyHead(seoFor(r));
+    const r: Route = { page, caseId: DETAIL.includes(page) ? caseId : null };
+    applyHead(seoFor(r), jsonLdFor(r));
     const path = routePath(r);
     if (window.location.pathname !== path) {
       try { history.pushState(r, "", path); } catch (_) {}
     }
+    trackPageView(path, document.title);
   }, [page, caseId]);
 
   // Coming in on /#services etc.: jump straight to that section once
@@ -130,11 +142,11 @@ export default function App({ initialPath }: { initialPath?: string }) {
   // Fade the page out, swap it, fade the new one in
   const switchPage = (p: Page, after?: () => void, nextCase: string | null = null) => {
     setMenuOpen(false);
-    if (p === page && (p !== "case" || nextCase === caseId)) { after?.(); return; }
+    if (p === page && (!DETAIL.includes(p) || nextCase === caseId)) { after?.(); return; }
     setFading(true);
     window.setTimeout(() => {
       setPage(p);
-      setCaseId(p === "case" ? nextCase : null);
+      setCaseId(DETAIL.includes(p) ? nextCase : null);
       requestAnimationFrame(() => requestAnimationFrame(() => { setFading(false); after?.(); }));
     }, 260);
   };
@@ -161,6 +173,41 @@ export default function App({ initialPath }: { initialPath?: string }) {
     if (page !== "home") switchPage("home", () => scroll(true));
     else { setMenuOpen(false); scroll(); }
   };
+
+  // Open any address inside the app: "/services/gala-dinners", "/#services", "/thank-you"…
+  const go = (path: string) => {
+    const [pathname, hash] = path.split("#");
+    if (!pathname || pathname === "/") { if (hash) { goto(hash); return; } goPage("home"); return; }
+    const r = parsePath(pathname);
+    switchPage(r.page, undefined, r.caseId);
+  };
+  const toContact = () => {
+    const el = document.getElementById("contact");
+    if (el) animateScrollTo(el.getBoundingClientRect().top + window.scrollY);
+  };
+  const nav: NavProps = { c, go, linkClick, toContact };
+
+  // The brief form sends people to /thank-you after a successful send (counted as a conversion)
+  useEffect(() => {
+    const onNav = (e: Event) => go((e as CustomEvent<string>).detail);
+    window.addEventListener("stagency:navigate", onNav);
+    return () => window.removeEventListener("stagency:navigate", onNav);
+  });
+
+  // Count clicks on email, phone, WhatsApp, Telegram and WeChat as contact conversions
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest?.("a, button") as HTMLElement | null;
+      if (!el) return;
+      const href = el.getAttribute("href") ?? "";
+      const method = href.startsWith("mailto:") ? "email" : href.startsWith("tel:") ? "phone"
+        : href.includes("wa.me") ? "whatsapp" : href.includes("t.me") ? "telegram"
+        : el.dataset.contact === "wechat" ? "wechat" : null;
+      if (method) trackContactClick(method);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
   const visibleCases = c.cases.items;
 
@@ -192,8 +239,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
         <main id="main-content">
           <section data-bg="dark" className="bg-black text-white pt-28 lg:pt-32 pb-8 lg:pb-10 px-6 lg:px-20" style={{ scrollSnapAlign: "start end" }}>
             <div className="max-w-[1360px] mx-auto">
-              <h1 className="display" style={{ fontSize: "clamp(2.2rem, 4.4vw, 4.2rem)" }}>{c.portfolioPage.headline}</h1>
-              <p className="mt-4 text-[15px] text-white/70 max-w-[52ch]">{c.portfolioPage.sub}</p>
+              <TitleRow as="h1" title={c.portfolioPage.headline} size="clamp(2.2rem, 4.4vw, 4.2rem)" intro={c.portfolioPage.sub} dark />
             </div>
           </section>
           <section data-bg="light" data-step data-free className="px-6 lg:px-20 pt-6 lg:pt-8 pb-4" style={{ scrollSnapAlign: "start end" }} aria-label="Projects">
@@ -212,9 +258,18 @@ export default function App({ initialPath }: { initialPath?: string }) {
       {/* ── TEAM PAGE ──────────────────────────────────── */}
       {page === "team" && <TeamPage c={c} />}
 
+      {/* ── SERVICES, CITIES, EVENT SUPPORT, GUIDES ────── */}
+      {page === "services" && <ServicesHubPage nav={nav} />}
+      {page === "service" && caseId && <ServicePage key={caseId} id={caseId} nav={nav} />}
+      {page === "city" && caseId && <CityPage key={caseId} id={caseId} nav={nav} />}
+      {page === "support" && <SupportPage nav={nav} />}
+      {page === "guides" && <GuidesHubPage nav={nav} />}
+      {page === "guide" && caseId && <GuidePage key={caseId} id={caseId} nav={nav} />}
+      {page === "thanks" && <ThanksPage nav={nav} />}
+
       {/* ── CASE PAGE ──────────────────────────────────── */}
       {page === "case" && caseId && (
-        <CasePage key={caseId} c={c} id={caseId} openCase={openCase} openCases={openCases} goto={goto} linkClick={linkClick} />
+        <CasePage key={caseId} c={c} id={caseId} openCase={openCase} openCases={openCases} go={go} linkClick={linkClick} />
       )}
 
       {/* ── HOME PAGE ──────────────────────────────────── */}
@@ -253,7 +308,8 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
             <div className="absolute bottom-0 inset-x-0 z-10 px-6 lg:px-20 hero-in d-5">
               <div className="max-w-[1360px] mx-auto border-t border-white/25 py-5 text-center">
-                <h1 className="text-white/90 text-[12px] sm:text-[13px] lg:text-[14px] font-bold leading-snug text-balance m-0">{c.whatWeDo.heroLine}</h1>
+                <h1 className="text-white text-[12px] sm:text-[13px] lg:text-[14px] font-bold leading-snug text-balance m-0">{c.homeSeo.h1}</h1>
+                <p className="mt-1 text-white/70 text-[11px] sm:text-[12px] lg:text-[13px] leading-snug text-balance m-0">{c.whatWeDo.heroLine}</p>
               </div>
             </div>
           </section>
@@ -295,7 +351,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
                 {c.whoWeAre.advantages.map((a, i) => (
                   <div key={a.title} className="pt-3 lg:pt-5 relative">
                     <div className={`absolute top-0 left-0 right-0 h-[2px] ${i === 0 ? "bg-brand" : "bg-black/20"}`} />
-                    <h3 className="text-[13px] sm:text-[15px] lg:text-[18px] font-bold leading-tight mb-1 lg:mb-2">{a.title}</h3>
+                    <h3 className="text-[13px] sm:text-[15px] lg:text-[18px] font-bold leading-tight">{a.title}</h3>
                     <p className="text-[11px] sm:text-[13px] leading-relaxed text-black/60">{a.short}</p>
                   </div>
                 ))}
@@ -303,19 +359,6 @@ export default function App({ initialPath }: { initialPath?: string }) {
             </div>
           </section>
 
-          {/* Proof strip (placeholder) */}
-          <Placeholder ready={c.stats.ready} label="key numbers">
-            <section className="px-6 lg:px-20 pt-16 lg:pt-20 pb-4" aria-label="Stagency in numbers">
-              <dl className="max-w-[1360px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
-                {c.stats.items.map((st) => (
-                  <div key={st.label} className="border-t-[3px] border-black pt-5">
-                    <dd className="display" style={{ fontSize: "clamp(2.8rem, 5.5vw, 5rem)" }}>{st.value}</dd>
-                    <dt className="mt-3 text-[14px] font-bold text-[color:var(--steel)]">{st.label}</dt>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          </Placeholder>
 
           {/* What we do */}
           <section data-bg="dark" id="what-we-do" className="slide slide-anim bg-black text-white px-6 lg:px-20" aria-labelledby="wwd-heading">
@@ -325,7 +368,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5 lg:gap-8">
                 {c.whatWeDo.items.map((item) => (
                   <article key={item.title}>
-                    <a href="/portfolio" onClick={linkClick(openCases)} aria-label={`${item.title}: see our cases`}
+                    <a href={servicePath(item.service)} onClick={linkClick(() => go(servicePath(item.service)))} aria-label={`${item.title}: our ${item.title.toLowerCase()} service`}
                       className="group block relative overflow-hidden bg-zinc-800 cut-md h-[clamp(90px,calc((100svh-370px)/3),260px)] md:h-[clamp(200px,calc(100svh-400px),520px)]">
                       <Picture src={item.image} alt={item.alt} sizes="(min-width: 768px) 33vw, 100vw" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
                       {/* even shade so the centred title reads on any photo */}
@@ -352,7 +395,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
             <div className="max-w-[1360px] mx-auto">
               <div className="flex flex-row items-end justify-between gap-4 mb-[clamp(1rem,4svh,3.5rem)]">
                 <SectionHeading><span id="cases-heading">{c.cases.headline}</span></SectionHeading>
-                <a href="/portfolio" onClick={linkClick(openCases)} className="btn btn-brand cut-sm shrink-0 !py-3 lg:!py-3.5 !text-[12px] lg:!text-[13px] mb-1 lg:mb-2">
+                <a href="/portfolio" onClick={linkClick(openCases)} className="btn btn-brand cut-sm shrink-0 !py-3 lg:!py-3.5 !text-[12px] lg:!text-[13px]">
                   {c.cases.cta}
                 </a>
               </div>
@@ -370,7 +413,10 @@ export default function App({ initialPath }: { initialPath?: string }) {
           {/* Services */}
           <section data-bg="dark" id="services" className="slide slide-anim bg-black text-white px-6 lg:px-20" aria-labelledby="svc-heading">
             <div className="max-w-[1360px] mx-auto">
-              <SectionHeading light className="mb-[clamp(1rem,4svh,3.5rem)]"><span id="svc-heading">{c.services.headline}</span></SectionHeading>
+              <div className="flex flex-row items-end justify-between gap-3 sm:gap-4 mb-[clamp(1rem,4svh,3.5rem)]">
+                <SectionHeading light className="min-w-0"><span id="svc-heading">{c.services.headline}</span></SectionHeading>
+                <a href="/services" onClick={linkClick(() => go("/services"))} className="btn btn-brand cut-sm shrink-0 !py-3 lg:!py-3.5 !text-[12px] lg:!text-[13px] max-sm:!px-4">{c.services.cta}</a>
+              </div>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 sm:gap-x-10 gap-y-3 lg:gap-y-12">
                 {c.services.groups.map((g) => (
                   <div key={g.title} className="border-t-2 border-white/40 pt-2 lg:pt-6">
@@ -413,6 +459,59 @@ export default function App({ initialPath }: { initialPath?: string }) {
           </Placeholder>
 
 
+          {/* Event production in China: intro, event support for agencies, cities */}
+          <section data-bg="light" id="event-support" className="slide slide-anim bg-white text-black px-6 lg:px-20" aria-labelledby="intro-heading">
+            <div className="max-w-[1360px] mx-auto">
+              <div className="grid lg:grid-cols-4 gap-x-10 gap-y-6">
+                <div className="lg:col-span-2">
+                  <h2 id="intro-heading" className="display trim-cap" style={{ fontSize: "clamp(1.6rem, 3vw, 2.8rem)" }}>{c.homeSeo.introTitle}</h2>
+                  <p className="mt-5 lg:mt-7 text-[13px] lg:text-[16px] leading-relaxed text-black/75">{c.homeSeo.intro}</p>
+                </div>
+                <div className="lg:col-span-2 bg-black text-white cut-md p-6 lg:p-10 flex flex-col">
+                  <h3 className="font-bold leading-tight" style={{ fontSize: "clamp(1.15rem, 1.8vw, 1.6rem)" }}>{c.homeSeo.support.title}</h3>
+                  <p className="mt-3 text-[13px] lg:text-[15px] leading-relaxed text-white/75">{c.homeSeo.support.body}</p>
+                  <div className="mt-5 lg:mt-auto lg:pt-6 self-end">
+                    <a href={SUPPORT_PATH} onClick={linkClick(() => go(SUPPORT_PATH))} className="btn btn-brand cut-sm !py-3 !text-[12px] lg:!text-[13px]">{c.homeSeo.support.cta}</a>
+                  </div>
+                </div>
+              </div>
+              <h3 className="mt-8 lg:mt-14 text-[12px] lg:text-[13px] font-bold text-black/55">{c.homeSeo.citiesTitle}</h3>
+              <ul className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 lg:gap-x-10">
+                {CITIES.map((city) => (
+                  <li key={city.id}>
+                    <a href={cityPath(city.id)} onClick={linkClick(() => go(cityPath(city.id)))}
+                      className="group flex items-center justify-between border-t-2 border-black pt-3 pb-1 font-bold hover:text-[color:var(--signal)] transition-colors"
+                      style={{ fontSize: "clamp(1rem, 1.6vw, 1.4rem)" }}>
+                      <span>Event production in {city.name}</span>
+                      <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {/* Numbers and questions */}
+          <section data-bg="dark" id="faq" className="slide slide-anim slide-top bg-black text-white px-6 lg:px-20" aria-labelledby="faq-heading">
+            <div className="max-w-[1360px] mx-auto">
+              <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 lg:gap-x-10 gap-y-4">
+                {c.stats.items.map((st, i) => (
+                  <div key={st.label} className="relative pt-3 lg:pt-5">
+                    <div className={`absolute top-0 left-0 right-0 h-[2px] ${i === 0 ? "bg-brand" : "bg-white/25"}`} />
+                    <dd className="display m-0" style={{ fontSize: "clamp(1.8rem, 4vw, 3.6rem)" }}>{st.value}</dd>
+                    <dt className="mt-1 lg:mt-2 text-[12px] lg:text-[14px] font-bold text-white/60">{st.label}</dt>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-8 lg:mt-14 grid lg:grid-cols-4 gap-x-10 gap-y-4">
+                <h2 id="faq-heading" className="display trim-cap lg:col-span-2" style={{ fontSize: "clamp(1.6rem, 3vw, 2.8rem)" }}>{c.homeSeo.faqTitle}</h2>
+                <div className="lg:col-span-2">
+                  <Accordion items={c.homeSeo.faq} dark />
+                </div>
+              </div>
+            </div>
+          </section>
+
           <EndingSection c={c} />
         </main>
       )}
@@ -420,7 +519,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
       {/* ── FOOTER ─────────────────────────────────────── */}
       <footer data-bg="dark" className="snap-end bg-black text-white border-t border-white/15 px-6 lg:px-20 pt-16 lg:pt-20 pb-10">
         <div className="max-w-[1360px] mx-auto">
-          <div className="grid gap-12 md:grid-cols-[1.6fr_0.8fr_1fr]">
+          <div className="grid gap-10 md:gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.9fr_1fr]">
             <div>
               {/* logo and slogan share one width */}
               <div className="w-[260px] lg:w-[300px]">
@@ -444,6 +543,22 @@ export default function App({ initialPath }: { initialPath?: string }) {
                   </li>
                 ))}
                 <li><a href="/portfolio" onClick={linkClick(openCases)} className="text-[14px] font-bold text-white/85 hover:text-[color:var(--signal)] transition-colors">All cases</a></li>
+                <li><a href="/guides" onClick={linkClick(() => go("/guides"))} className="text-[14px] font-bold text-white/85 hover:text-[color:var(--signal)] transition-colors">Guides</a></li>
+              </ul>
+            </nav>
+            <nav aria-label="Services and cities">
+              <h2 className="text-[12px] font-bold text-white/50 mb-4">Services</h2>
+              <ul className="space-y-2.5">
+                {SERVICES.map((sv) => (
+                  <li key={sv.id}><a href={servicePath(sv.id)} onClick={linkClick(() => go(servicePath(sv.id)))} className="text-[14px] font-bold text-white/85 hover:text-[color:var(--signal)] transition-colors">{sv.name}</a></li>
+                ))}
+                <li><a href={SUPPORT_PATH} onClick={linkClick(() => go(SUPPORT_PATH))} className="text-[14px] font-bold text-white/85 hover:text-[color:var(--signal)] transition-colors">Event support</a></li>
+              </ul>
+              <h2 className="text-[12px] font-bold text-white/50 mt-8 mb-4">Cities</h2>
+              <ul className="space-y-2.5">
+                {CITIES.map((ct) => (
+                  <li key={ct.id}><a href={cityPath(ct.id)} onClick={linkClick(() => go(cityPath(ct.id)))} className="text-[14px] font-bold text-white/85 hover:text-[color:var(--signal)] transition-colors">{ct.name}</a></li>
+                ))}
               </ul>
             </nav>
             <div>
@@ -452,6 +567,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
                 {c.ending.contacts.filter((x) => x.href).map((x) => (
                   <li key={x.label}><a href={x.href} className="text-white/85 hover:text-[color:var(--signal)] transition-colors break-words">{x.value}</a></li>
                 ))}
+                <li><WeChatLink m={c.footer.messengers} className="text-white/85 hover:text-[color:var(--signal)] transition-colors font-bold">WeChat: scan our QR code</WeChatLink></li>
               </ul>
               <p className="mt-4 text-[12px] text-white/50 leading-relaxed max-w-[34ch]">{c.ending.contacts.find((x) => x.label === "Office")?.value}</p>
             </div>

@@ -1,4 +1,4 @@
-export type Page = "home" | "portfolio" | "case" | "team";
+export type Page = "home" | "portfolio" | "case" | "team" | "services" | "service" | "city" | "support" | "guides" | "guide" | "thanks";
 
 export type CaseItem = {
   id: string;
@@ -28,14 +28,14 @@ export const C = {
     reel: { ready: true, label: "Watch promo", url: "/assets/stagency-showreel.mp4", poster: "/assets/stagency-showreel.jpg" },
   },
 
-  // PLACEHOLDER — replace with real figures, then set ready: true
+  // Figures from the Stagency China Credentials 2026 deck
   stats: {
-    ready: false,
+    ready: true,
     items: [
-      { value: "000+", label: "Events delivered" },
-      { value: "00,000+", label: "Guests hosted" },
-      { value: "00", label: "Cities across China" },
+      { value: "100+", label: "Events delivered" },
+      { value: "4", label: "Offices in China" },
       { value: "4", label: "Working languages" },
+      { value: "1,000", label: "Guests at our largest event" },
     ],
   },
 
@@ -47,18 +47,21 @@ export const C = {
     items: [
       {
         title: "Conferences",
+        service: "conferences",
         body: "Partner summits and corporate conferences for 50 to 1,000 delegates. Stage, AV, interpretation and delegate logistics in one plan.",
         image: "/assets/projects/conference-400-shanghai-1.jpg",
         alt: "Conference audience under a domed steel roof with blue stage lighting",
       },
       {
         title: "Gala dinners",
+        service: "gala-dinners",
         body: "From a table on the Great Wall to a ballroom for 1,000. Décor, show programme, catering and the whole night produced end to end.",
         image: "/assets/projects/gala-400-shanghai-2.jpg",
         alt: "Long candlelit gala tables in a colonnaded hall",
       },
       {
         title: "Events",
+        service: "events",
         body: "Team activities, cultural experiences, outdoor dinners and brand activations in places your guests won't expect.",
         image: "/assets/projects/wild-dining-yangshuo-6.jpg",
         alt: "Outdoor dinner tables under chandelier arches set among the karst peaks of Yangshuo",
@@ -140,6 +143,7 @@ export const C = {
 
   services: {
     headline: "Our services",
+    cta: "All services",
     intro: "Everything a live event in China needs, from the first sketch to the last cue.",
     extra: {
       title: "Need something that isn't on the list? We'll find a way.",
@@ -208,6 +212,27 @@ export const C = {
   // Each case can get an optional story shown in its gallery:
   //   story: { brief: "...", idea: "...", result: "...", guests: "250" }
   // Until a case has one, the gallery shows a placeholder in dev mode only.
+  // Search-facing text on the home page (SEO plan, 1 Dec 2026)
+  homeSeo: {
+    h1: "Event production and on-site event support in China",
+    introTitle: "Event production and management in China",
+    intro: "Stagency China is an event production and event management company for international businesses in China. We plan, design, build and run gala dinners, conferences, launches, incentive events and exhibition stands in Shanghai, Beijing, Shenzhen, Hong Kong and across the country, with full DMC support from New Imagination DMC Group China for hotels, transport and programmes.",
+    support: {
+      title: "Event support for agencies and planners",
+      body: "Planning an event in China from abroad? We're your production team on the ground: venues, suppliers, permits, staging, AV and on-site crew, reporting to you in English, Russian or Italian, and working as part of your agency team.",
+      cta: "Event support in China",
+    },
+    citiesTitle: "Where we work",
+    faqTitle: "Questions",
+    faq: [
+      { q: "What does Stagency China do?", a: "We produce events in China for international companies: gala dinners, conferences, launches, incentive events and exhibition stands. One team handles planning, design, build, AV, shows and on-site crew." },
+      { q: "Which cities do you work in?", a: "Our teams are based in Shanghai, Beijing, Shenzhen and Hong Kong, and we produce events wherever your programme goes in China, from Yangshuo to the Great Wall." },
+      { q: "Can you work with our agency or DMC?", a: "Yes. Many projects come from agencies and planners abroad. We can produce your design, work as part of your agency team and report to you in your language." },
+      { q: "What size of events do you handle?", a: "From private dinners for 40 guests to galas and conferences for 1,000." },
+      { q: "Which languages do you speak?", a: "English, Russian, Italian and Chinese, directly with the producers running your event." },
+    ],
+  },
+
   cases: {
     headline: "Our cases",
     cta: "All cases",
@@ -335,6 +360,7 @@ export const C = {
       submit: "Send brief",
       sending: "Sending…",
       sentTitle: "Thank you, your brief is with us.",
+      required: "* required",
       sentBody: "We'll contact you soon. If it's urgent, email us at stagency@newimaginationdmc.com.",
       error: "Something went wrong and the brief wasn't sent. Please email us instead:",
       close: "Close",

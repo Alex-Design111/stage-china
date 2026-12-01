@@ -3,7 +3,11 @@ import { useState } from "react";
 import type { ContentType } from "./content";
 import { IMGS } from "./images";
 import { CASE_STORIES } from "./caseStories";
-import { casePath } from "./routes";
+import { casePath, servicePath, cityPath } from "./routes";
+import { CASE_META } from "./seo/cases";
+import { serviceById } from "./seo/services";
+import { cityById } from "./seo/cities";
+import { Breadcrumbs } from "./InfoPages";
 import { CaseCard, EndingSection, ImageGallery, Picture } from "./ui";
 import { Play } from "lucide-react";
 
@@ -24,14 +28,17 @@ function tileSpan(n: number, total: number): string {
   return cls.join(" ");
 }
 
-export function CasePage({ c, id, openCase, openCases, goto, linkClick }: {
-  c: ContentType; id: string; openCase: (id: string) => void; openCases: () => void; goto: (id: string) => void; linkClick: Click;
+export function CasePage({ c, id, openCase, openCases, go, linkClick }: {
+  c: ContentType; id: string; openCase: (id: string) => void; openCases: () => void; go: (path: string) => void; linkClick: Click;
 }) {
   const items = c.cases.items;
   const i = items.findIndex((x) => x.id === id);
   const item = items[i];
   const project = IMGS.getProject(id);
   const story = CASE_STORIES[id];
+  const meta = CASE_META[id];
+  const service = meta ? serviceById(meta.service) : undefined;
+  const city = meta?.city ? cityById(meta.city) : undefined;
   const [lightbox, setLightbox] = useState<number | null>(null);
   if (!item || !project) return null;
 
@@ -64,10 +71,8 @@ export function CasePage({ c, id, openCase, openCases, goto, linkClick }: {
       {/* Title + main video or photo */}
       <section data-bg="dark" className="slide slide-anim bg-black text-white px-6 lg:px-20">
         <div className="max-w-[1360px] mx-auto">
-          <a href="/portfolio" onClick={linkClick(openCases)} className="inline-flex items-center gap-2 text-[13px] font-bold text-white/70 hover:text-[color:var(--signal)] transition-colors">
-            <span aria-hidden="true">←</span> All cases
-          </a>
-          <h1 className="display mt-4 lg:mt-6 max-w-[22ch]" style={{ fontSize: "clamp(1.9rem, 4.2vw, 4rem)" }}>{item.title}</h1>
+          <Breadcrumbs route={{ page: "case", caseId: id }} go={go} linkClick={linkClick} />
+          <h1 className="display max-w-[24ch]" style={{ fontSize: "clamp(1.7rem, 3.6vw, 3.4rem)" }}>{meta?.title ?? item.title}</h1>
           <dl className="mt-5 lg:mt-8 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-3 lg:gap-y-5 max-w-[880px]">
             {facts.map((f) => (
               <div key={f.label} className="border-t border-white/25 pt-2 lg:pt-3">
@@ -84,7 +89,7 @@ export function CasePage({ c, id, openCase, openCases, goto, linkClick }: {
               <video src={project.video} poster={project.poster ?? project.preview} playsInline muted preload="metadata" tabIndex={-1}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" aria-hidden="true" />
             ) : (
-              <Picture src={project.preview} alt={`${item.title}, ${item.sub}`} loading="eager" sizes="(min-width: 1440px) 1360px, 100vw"
+              <Picture src={project.preview} alt={`${meta?.title ?? item.title}: ${story?.overview[0] ?? item.sub}`} loading="eager" sizes="(min-width: 1440px) 1360px, 100vw"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
             )}
             {project.video && (
@@ -100,16 +105,26 @@ export function CasePage({ c, id, openCase, openCases, goto, linkClick }: {
 
       {/* About the project */}
       {story && (
-        <section data-bg="light" className="slide slide-anim bg-white px-6 lg:px-20">
+        <section data-bg="light" {...(story.brief ? { "data-free": "" } : {})} className={`slide bg-white px-6 lg:px-20 ${story.brief ? "" : "slide-anim"}`}>
           <div className="max-w-[1360px] mx-auto grid lg:grid-cols-[1.25fr_1fr] gap-8 lg:gap-24">
             <div>
-              <h2 className="display" style={{ fontSize: "clamp(1.7rem, 3vw, 2.8rem)" }}>The project</h2>
+              <h2 className="display trim-cap" style={{ fontSize: "clamp(1.7rem, 3vw, 2.8rem)" }}>The project</h2>
               {story.overview.map((p) => (
                 <p key={p.slice(0, 24)} className="mt-4 lg:mt-6 text-[14px] lg:text-[18px] leading-relaxed text-black/80 max-w-[52ch]">{p}</p>
               ))}
+              {story.brief && (
+                <div className="mt-8 lg:mt-12 space-y-7 lg:space-y-10 max-w-[60ch]">
+                  {[{ h: "The brief", p: [story.brief] }, { h: "The challenge", p: [story.challenge ?? ""] }, { h: "What we built", p: story.built ?? [] }].map((b) => (
+                    <div key={b.h}>
+                      <h3 className="font-bold leading-tight" style={{ fontSize: "clamp(1.1rem, 1.6vw, 1.4rem)" }}>{b.h}</h3>
+                      {b.p.filter(Boolean).map((t) => <p key={t.slice(0, 24)} className="mt-2.5 lg:mt-3 text-[14px] lg:text-[16px] leading-relaxed text-black/75">{t}</p>)}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
             <div>
-              <h2 className="display" style={{ fontSize: "clamp(1.7rem, 3vw, 2.8rem)" }}>What we delivered</h2>
+              <h2 className="display trim-cap" style={{ fontSize: "clamp(1.7rem, 3vw, 2.8rem)" }}>What we delivered</h2>
               <ul className="mt-6">
                 {story.scope.map((s) => (
                   <li key={s} className="border-t-2 border-black py-2 lg:py-3 text-[13px] lg:text-[16px] font-bold">{s}</li>
@@ -118,12 +133,24 @@ export function CasePage({ c, id, openCase, openCases, goto, linkClick }: {
               <p className="mt-5 lg:mt-8 text-[12px] font-bold text-black/55">Services used</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {story.services.map((s) => (
-                  <li key={s}>
-                    <a href="/#services" onClick={linkClick(() => goto("services"))}
-                      className="inline-block px-3 py-1.5 text-[12px] font-bold bg-black text-white hover:bg-[color:var(--signal)] hover:text-black transition-colors">{s}</a>
-                  </li>
+                  <li key={s} className="inline-block px-3 py-1.5 text-[12px] font-bold border-2 border-black">{s}</li>
                 ))}
               </ul>
+              {(service || city) && (
+                <>
+                  <p className="mt-5 lg:mt-8 text-[12px] font-bold text-black/55">See also</p>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {service && (
+                      <li><a href={servicePath(service.id)} onClick={linkClick(() => go(servicePath(service.id)))}
+                        className="inline-block px-3 py-1.5 text-[12px] font-bold bg-black text-white hover:bg-[color:var(--signal)] hover:text-black transition-colors">{service.h1}</a></li>
+                    )}
+                    {city && (
+                      <li><a href={cityPath(city.id)} onClick={linkClick(() => go(cityPath(city.id)))}
+                        className="inline-block px-3 py-1.5 text-[12px] font-bold bg-black text-white hover:bg-[color:var(--signal)] hover:text-black transition-colors">{city.h1}</a></li>
+                    )}
+                  </ul>
+                </>
+              )}
             </div>
           </div>
         </section>
@@ -138,7 +165,7 @@ export function CasePage({ c, id, openCase, openCases, goto, linkClick }: {
               <button key={src} type="button" onClick={() => setLightbox(n + offset)}
                 className={`group relative overflow-hidden bg-zinc-900 cursor-zoom-in ${tileSpan(n, photos.length)}`}
                 aria-label={`Open photo ${n + 1} of ${photos.length} full size`}>
-                <Picture src={src} alt={`${item.title}, ${parts[0]}: photo ${n + 1}`} sizes={n === 0 ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, 50vw"}
+                <Picture src={src} alt={`${meta?.title ?? item.title}: ${story?.format.toLowerCase() ?? "event"} photo ${n + 1} of ${photos.length}`} sizes={n === 0 ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, 50vw"}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
               </button>
             ))}
@@ -151,7 +178,7 @@ export function CasePage({ c, id, openCase, openCases, goto, linkClick }: {
         <section data-bg="light" className="slide slide-anim bg-white px-6 lg:px-20" aria-labelledby="more-heading">
           <div className="max-w-[1360px] mx-auto">
             <div className="flex items-end justify-between gap-4">
-              <h2 id="more-heading" className="display" style={{ fontSize: "clamp(1.7rem, 3vw, 2.8rem)" }}>More cases</h2>
+              <h2 id="more-heading" className="display trim-cap" style={{ fontSize: "clamp(1.7rem, 3vw, 2.8rem)" }}>More cases</h2>
               <a href="/portfolio" onClick={linkClick(openCases)} className="btn btn-brand cut-sm shrink-0 !py-3 !text-[12px] lg:!text-[13px]">All cases</a>
             </div>
             <div className="mt-5 lg:mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3 lg:gap-4">

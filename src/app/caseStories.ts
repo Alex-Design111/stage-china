@@ -5,6 +5,10 @@ export type CaseStory = {
   overview: string[];
   scope: string[];
   services: string[];
+  // longer case-study parts (industry only, no client names; no invented results or quotes)
+  brief?: string;
+  challenge?: string;
+  built?: string[];
 };
 
 export const CASE_STORIES: Record<string, CaseStory> = {
@@ -22,6 +26,13 @@ export const CASE_STORIES: Record<string, CaseStory> = {
       "Dragon dance, cultural shows and MC",
     ],
     services: ["Permits and approvals", "Scenography and stage design", "Sound, lighting and video", "Cultural shows and performances"],
+    brief: "The closing gala of a multi-day incentive programme in Beijing for 250 top performers of an Italian telecommunications company, in October 2026. The client wanted one evening that would feel unmistakably Chinese and could only happen in Beijing.",
+    challenge: "A heritage site is not an event venue. There was no hall, kitchen or power at the foot of the gate tower, and every element of the build had to respect the site's rules on structures, noise and timing. The show programme itself had to be submitted for approval by the authorities, and October nights by the Wall get cold, so 250 guests needed shelter without losing the view.",
+    built: [
+      "We designed the evening around the gate tower itself. A clear-roof marquee faced the tower so guests could see the lit Wall from every table, with catering, power and back-of-house set up behind the scenes.",
+      "The stage carried a wide LED screen framed by an LED surround shaped like the eaves of a Chinese roof, linking the technology to the architecture behind it. Lanterns, dragons and red-and-gold table design carried the theme through the room.",
+      "The programme opened with a dragon dance and moved through cultural performances between courses, with an MC guiding the evening. Our team handled the site approvals, the performance approval, coach logistics from the hotel and the full technical production on the night.",
+    ],
   },
   "wild-dining-yangshuo": {
     format: "Outdoor gala dinner",
@@ -37,6 +48,13 @@ export const CASE_STORIES: Record<string, CaseStory> = {
       "Catering coordination and on-site staff",
     ],
     services: ["Destination and venue consulting", "Venue setup and décor", "Table setup and floral design", "Cultural shows and performances"],
+    brief: "A gala dinner for an incentive group visiting Guilin and Yangshuo in 2025, held outdoors among the karst mountains rather than in a hotel. The goal: a dinner guests would remember as the highlight of the trip.",
+    challenge: "An open lawn has nothing an event needs: no power, lighting, kitchen, shelter or toilets, and the group had to be brought in and out by coach. Weather in the region can turn quickly, so the whole set-up needed a back-up plan.",
+    built: [
+      "We built a complete venue from scratch: long tables running across the lawn, chandelier arches overhead and floral styling that brought the landscape to the table.",
+      "Generators powered lighting designed for the moment the sun went down behind the peaks, along with sound for the programme. Local performers in traditional costume welcomed guests and performed during dinner.",
+      "We coordinated catering for an outdoor kitchen, on-site staff, transport for the group and a weather plan agreed in advance with the venue and local partners.",
+    ],
   },
   "gala-40-hongkong": {
     format: "Private gala dinner",
@@ -67,6 +85,13 @@ export const CASE_STORIES: Record<string, CaseStory> = {
       "Technical crew on site",
     ],
     services: ["Event concept and theming", "Scenography and stage design", "LED screens and projection", "Show control and direction"],
+    brief: "A themed gala dinner for 1,000 guests in a Beijing hotel ballroom, part of a large corporate programme in 2026. The evening needed to entertain a full ballroom and keep a tight schedule of speeches, dinner service and show.",
+    challenge: "At this scale, the risk is that the back of the room sees nothing and feels nothing. Every table needed a clear view of the stage and screens, the show had to fit around service for 1,000 guests, and the décor had to fill a vast ballroom without blocking sightlines.",
+    built: [
+      "We designed a wide stage with LED screens sized for the depth of the room, so guests at the far tables saw the same show as those at the front. Lighting and screen content changed through the evening, from welcome to dinner to party.",
+      "Red lanterns and giant fans gave the ballroom a strong Chinese theme, placed high and along the walls to keep sightlines open. Table design followed the same palette.",
+      "A show caller ran the programme from a written cue list, timing performances, speeches and videos around the kitchen's service, with our technical crew on site from build to load-out.",
+    ],
   },
   "conference-250-beijing": {
     format: "Conference",
@@ -127,6 +152,13 @@ export const CASE_STORIES: Record<string, CaseStory> = {
       "Guest registration and staff",
     ],
     services: ["Scenography and stage design", "LED screens and projection", "Show control and direction", "Guest registration system"],
+    brief: "A full-day corporate conference for 1,000 delegates in Beijing in 2026, with plenary sessions on a single main stage.",
+    challenge: "A room of 1,000 people needs the stage, screens and sound to work equally well from the front row to the back wall, for an entire day. Sessions had to start on time with quick speaker changeovers, and registration had to move 1,000 delegates into the hall smoothly.",
+    built: [
+      "We designed and built a wide stage with large LED screens and broadcast-style lighting, so speakers looked sharp on screen and in the room.",
+      "Our technical team ran sound, playback and show control through every session, with a show caller managing speakers, videos and transitions to the minute.",
+      "Event branding, signage, registration and staff guided delegates from arrival to their seats, and kept breaks and returns to the hall on schedule.",
+    ],
   },
   "event-80th-floor-beijing": {
     format: "Evening event",
@@ -172,6 +204,13 @@ export const CASE_STORIES: Record<string, CaseStory> = {
       "Technical crew on site",
     ],
     services: ["Venue sourcing and booking", "Scenography and stage design", "Sound, lighting and video", "On-site technical support"],
+    brief: "A conference for 400 delegates in Shanghai in 2025. The venue was chosen for its character, and the sessions still needed the technical quality of a purpose-built hall.",
+    challenge: "1933 Shanghai, a former municipal abattoir built in 1933, is an Art Deco landmark of concrete ramps, bridges and a central dome. As a heritage building it limits what can be fixed to its structure, and its concrete spaces needed careful sound and lighting design to work for a full day of presentations.",
+    built: [
+      "We made the building part of the stage design: architectural lighting picked out the dome and steel structure, so the venue itself became the backdrop.",
+      "Screens, sound and staging were fitted into the historic space within the building's rules, and the seating plan and delegate flow worked around the building's ramps and levels.",
+      "Our technical crew ran the conference on site, from rehearsals to the last session.",
+    ],
   },
   "conference-100-shanghai": {
     format: "Partner conference",
@@ -196,6 +235,13 @@ export const CASE_STORIES: Record<string, CaseStory> = {
     ],
     scope: ["Stand concept and layout", "3D visualisation", "Screen and lighting design", "Meeting and demo areas"],
     services: ["Exhibition stands", "3D visualisation", "Scenography and stage design", "Event branding and signage"],
+    brief: "A 260 m² pavilion design for a medical AI company exhibiting in Shanghai in 2024. The company needed to demonstrate its technology to visitors and hold meetings on the stand.",
+    challenge: "Software is hard to show on a busy show floor. The design had to explain the product from the aisle in seconds, give demos room without crowding, and separate quiet meeting areas from the open, public side of the stand.",
+    built: [
+      "We designed an open, technology-led pavilion with integrated screens that carried the product story from the aisle, and demo stations where visitors could try the software.",
+      "Meeting zones sat apart from the demo areas, so conversations could continue away from the traffic.",
+      "We developed the concept, layout, lighting and screen design and presented the pavilion in 3D for approval.",
+    ],
   },
   "tech-lounge": {
     format: "Exhibition stand",

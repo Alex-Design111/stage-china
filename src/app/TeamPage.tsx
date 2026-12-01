@@ -1,6 +1,6 @@
 // Team page: /team — leadership, then one screen per office
 import type { ContentType } from "./content";
-import { EndingSection, Picture } from "./ui";
+import { EndingSection, Picture, TitleRow } from "./ui";
 
 type Office = ContentType["team"]["offices"][number];
 
@@ -13,13 +13,8 @@ function OfficeSection({ office, dark }: { office: Office; dark: boolean }) {
       className={`slide slide-anim px-6 lg:px-20 ${dark ? "bg-black text-white" : "bg-white text-black"}`}
       aria-labelledby={`${office.id}-heading`}>
       <div className="max-w-[1360px] mx-auto">
-        <div className="grid lg:grid-cols-[1fr_1fr] gap-3 lg:gap-24 items-end">
-          <div>
-            <span className={`inline-block text-[11px] lg:text-[12px] font-bold px-2.5 py-1 mb-3 lg:mb-4 ${dark ? "bg-white text-black" : "bg-black text-white"}`}>{office.tag}</span>
-            <h2 id={`${office.id}-heading`} className="display" style={{ fontSize: "clamp(1.9rem, 4vw, 3.6rem)" }}>{office.title}</h2>
-          </div>
-          <p className={`text-[13px] lg:text-[16px] leading-relaxed max-w-[52ch] lg:justify-self-end lg:text-right ${dark ? "text-white/70" : "text-black/70"}`}>{office.intro}</p>
-        </div>
+        <span className={`inline-block text-[11px] lg:text-[12px] font-bold px-2.5 py-1 mb-3 lg:mb-4 ${dark ? "bg-white text-black" : "bg-black text-white"}`}>{office.tag}</span>
+        <TitleRow id={`${office.id}-heading`} title={office.title} size="clamp(1.9rem, 4vw, 3.6rem)" intro={office.intro} dark={dark} />
         <ul className={`mt-6 lg:mt-12 grid grid-cols-3 ${cols} gap-x-3 gap-y-5 lg:gap-x-4`}>
           {office.people.map((p) => (
             <li key={p.name}>
@@ -44,10 +39,7 @@ export function TeamPage({ c }: { c: ContentType }) {
       {/* Title + leadership */}
       <section data-bg="dark" className="slide slide-anim bg-black text-white px-6 lg:px-20" aria-labelledby="team-heading">
         <div className="max-w-[1360px] mx-auto">
-          <div className="grid lg:grid-cols-[1fr_1fr] gap-3 lg:gap-24 items-end">
-            <h1 id="team-heading" className="display" style={{ fontSize: "clamp(2.2rem, 4.8vw, 4.6rem)" }}>{t.headline}</h1>
-            <p className="text-[13px] lg:text-[16px] leading-relaxed text-white/70 max-w-[52ch] lg:justify-self-end lg:text-right">{t.intro}</p>
-          </div>
+          <TitleRow as="h1" id="team-heading" title={t.headline} size="clamp(2.2rem, 4.8vw, 4.6rem)" intro={t.intro} dark />
           <h2 className="mt-7 lg:mt-10 text-[12px] lg:text-[13px] font-bold text-white/50">{t.leadershipLabel}</h2>
           <div className="mt-3 lg:mt-5 grid lg:grid-cols-2 gap-5 lg:gap-10">
             {t.leaders.map((l) => (

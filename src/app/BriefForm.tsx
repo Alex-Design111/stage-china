@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import type { ContentType } from "./content";
+import { trackLead } from "./analytics";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -28,7 +29,11 @@ export function BriefForm({ c, onClose }: { c: ContentType; onClose: () => void 
     try {
       const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() });
       if (!res.ok) throw new Error(String(res.status));
+      trackLead(String(data.get("format") ?? ""));
       setStatus("sent");
+      // the thank-you page is the conversion page in analytics
+      onClose();
+      window.dispatchEvent(new CustomEvent("stagency:navigate", { detail: "/thank-you" }));
     } catch {
       setStatus("error");
     }
@@ -55,7 +60,7 @@ export function BriefForm({ c, onClose }: { c: ContentType; onClose: () => void 
             <h2 id="brief-title" className="display pr-12" style={{ fontSize: "clamp(1.8rem, 4vw, 2.6rem)" }}>{f.title}</h2>
             <p className="mt-4 text-[14px] leading-relaxed text-black/70 max-w-[46ch]">{f.intro}</p>
 
-            <form name="brief" method="POST" data-netlify="true" netlify-honeypot="company-website" onSubmit={submit} className="mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-5">
+            <form name="brief" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="company-website" onSubmit={submit} className="mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-5">
               <input type="hidden" name="form-name" value="brief" />
               {/* spam trap: people never see or fill this */}
               <p className="hidden"><label>Leave empty <input name="company-website" tabIndex={-1} autoComplete="off" /></label></p>
@@ -64,9 +69,9 @@ export function BriefForm({ c, onClose }: { c: ContentType; onClose: () => void 
               <div><label className={label} htmlFor="b-email">{f.fields.email} *</label><input id="b-email" name="email" type="email" required autoComplete="email" className={input} /></div>
               <div><label className={label} htmlFor="b-company">{f.fields.company}</label><input id="b-company" name="company" autoComplete="organization" className={input} /></div>
               <div><label className={label} htmlFor="b-phone">{f.fields.phone}</label><input id="b-phone" name="phone" autoComplete="tel" className={input} /></div>
-              <div><label className={label} htmlFor="b-city">{f.fields.city}</label><input id="b-city" name="city" placeholder="Shanghai, Beijing…" className={input} /></div>
-              <div><label className={label} htmlFor="b-dates">{f.fields.dates}</label><input id="b-dates" name="dates" placeholder="e.g. May 2027" className={input} /></div>
-              <div><label className={label} htmlFor="b-guests">{f.fields.guests}</label><input id="b-guests" name="guests" inputMode="numeric" placeholder="e.g. 250" className={input} /></div>
+              <div><label className={label} htmlFor="b-city">{f.fields.city} *</label><input id="b-city" name="city" required placeholder="Shanghai, Beijing…" className={input} /></div>
+              <div><label className={label} htmlFor="b-dates">{f.fields.dates} *</label><input id="b-dates" name="dates" required placeholder="e.g. May 2027" className={input} /></div>
+              <div><label className={label} htmlFor="b-guests">{f.fields.guests} *</label><input id="b-guests" name="guests" required inputMode="numeric" placeholder="e.g. 250" className={input} /></div>
               <div>
                 <label className={label} htmlFor="b-format">{f.fields.format}</label>
                 <select id="b-format" name="format" defaultValue="" className={input}>
@@ -91,7 +96,8 @@ export function BriefForm({ c, onClose }: { c: ContentType; onClose: () => void 
                   {f.error} <a className="underline font-bold" href={c.ending.mailto}>{c.ending.cta}</a>
                 </p>
               )}
-              <div className="sm:col-span-2 pt-2">
+              <p className="sm:col-span-2 -mt-1 text-[12px] text-black/55">{f.required}</p>
+              <div className="sm:col-span-2 pt-1">
                 <button type="submit" disabled={status === "sending"} className="btn btn-brand cut-sm disabled:opacity-60">
                   {status === "sending" ? f.sending : f.submit}
                 </button>

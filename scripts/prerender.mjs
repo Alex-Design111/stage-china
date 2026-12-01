@@ -7,12 +7,15 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const ssrDir = path.join(root, "dist-ssr");
-const { render, ALL_ROUTES, routePath, seoFor, SITE_ORIGIN } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
+const { render, ALL_ROUTES, routePath, seoFor, jsonLdFor, ga4HeadSnippet, SITE_ORIGIN } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
 
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-function withHead(html, seo) {
+// JSON-LD is written as-is; "</" is escaped so text can never close the script tag
+const ldScript = (ld) => ld.length ? `<script type="application/ld+json" id="page-jsonld">${JSON.stringify(ld).replace(/<\//g, "<\\/")}</script>` : "";
+
+function withHead(html, seo, ld = []) {
   const url = SITE_ORIGIN + seo.path;
   const t = esc(seo.title), d = esc(seo.description), img = esc(seo.image);
   return html
@@ -25,7 +28,9 @@ function withHead(html, seo) {
     .replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${img}$2`)
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${t}$2`)
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${d}$2`)
-    .replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${img}$2`);
+    .replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${img}$2`)
+    .replace('<meta name="robots" content="index, follow" />', seo.noindex ? '<meta name="robots" content="noindex" />' : '<meta name="robots" content="index, follow" />')
+    .replace("<!--head-extra-->", [ldScript(ld), ga4HeadSnippet()].filter(Boolean).join("\n    "));
 }
 
 const written = [];
@@ -33,12 +38,12 @@ for (const r of ALL_ROUTES) {
   const p = routePath(r);
   const seo = seoFor(r);
   const app = render(p);
-  const html = withHead(template, seo).replace('<div id="root"></div>', `<div id="root">${app}</div>`);
+  const html = withHead(template, seo, jsonLdFor(r)).replace('<div id="root"></div>', `<div id="root">${app}</div>`);
   // "/portfolio" -> dist/portfolio.html (Netlify serves it at /portfolio without a trailing slash)
   const file = p === "/" ? path.join(dist, "index.html") : path.join(dist, `${p.slice(1)}.html`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
-  written.push(p);
+  written.push({ path: p, updated: seo.updated, noindex: !!seo.noindex });
 }
 
 // Real "not found" page: Netlify serves it with a 404 status for unknown addresses
@@ -53,10 +58,10 @@ const notFound = withHead(template, { title: "Page not found | Stagency China", 
   </main></div>`);
 fs.writeFileSync(path.join(dist, "404.html"), notFound);
 
-// Sitemap with every page
-const today = new Date().toISOString().slice(0, 10);
-const urls = written.map((p) => `  <url><loc>${SITE_ORIGIN}${p}</loc><lastmod>${today}</lastmod><priority>${p === "/" ? "1.0" : p === "/portfolio" ? "0.8" : "0.6"}</priority></url>`).join("\n");
+// Sitemap: every indexable page with the date it last really changed (not the build date)
+const priority = (p) => p === "/" ? "1.0" : ["/portfolio", "/services", "/event-support-china"].includes(p) || p.startsWith("/event-production-") ? "0.8" : p.startsWith("/services/") ? "0.8" : "0.6";
+const urls = written.filter((w) => !w.noindex).map((w) => `  <url><loc>${SITE_ORIGIN}${w.path}</loc><lastmod>${w.updated}</lastmod><priority>${priority(w.path)}</priority></url>`).join("\n");
 fs.writeFileSync(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 
 fs.rmSync(ssrDir, { recursive: true, force: true });
-console.log(`prerendered ${written.length} pages + 404.html + sitemap.xml`);
+console.log(`prerendered ${written.length} pages (${written.filter((w) => !w.noindex).length} in sitemap) + 404.html + sitemap.xml`);

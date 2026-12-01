@@ -14,6 +14,72 @@
   to = "/"
   status = 301
 
+# Case pages moved to descriptive addresses (1 Dec 2026): permanent redirects keep links and rankings
+[[redirects]]
+  from = "/cases/great-wall-gala-beijing"
+  to = "/cases/great-wall-gala-dinner-beijing"
+  status = 301
+
+[[redirects]]
+  from = "/cases/wild-dining-yangshuo"
+  to = "/cases/outdoor-gala-dinner-yangshuo"
+  status = 301
+
+[[redirects]]
+  from = "/cases/gala-40-hongkong"
+  to = "/cases/rooftop-gala-dinner-hong-kong"
+  status = 301
+
+[[redirects]]
+  from = "/cases/gala-1000-beijing"
+  to = "/cases/gala-dinner-1000-guests-beijing"
+  status = 301
+
+[[redirects]]
+  from = "/cases/conference-1000-beijing"
+  to = "/cases/conference-1000-delegates-beijing"
+  status = 301
+
+[[redirects]]
+  from = "/cases/conference-250-beijing"
+  to = "/cases/conference-laser-show-beijing"
+  status = 301
+
+[[redirects]]
+  from = "/cases/dinner-200-beijing"
+  to = "/cases/themed-dinner-beijing"
+  status = 301
+
+[[redirects]]
+  from = "/cases/gala-400-shanghai"
+  to = "/cases/gala-dinner-shanghai-convention-center"
+  status = 301
+
+[[redirects]]
+  from = "/cases/conference-400-shanghai"
+  to = "/cases/conference-1933-shanghai"
+  status = 301
+
+[[redirects]]
+  from = "/cases/conference-100-shanghai"
+  to = "/cases/partner-conference-shanghai"
+  status = 301
+
+[[redirects]]
+  from = "/cases/tech-pavilion"
+  to = "/cases/medical-ai-exhibition-pavilion-shanghai"
+  status = 301
+
+[[redirects]]
+  from = "/cases/tech-lounge"
+  to = "/cases/tech-lounge-exhibition-stand-beijing"
+  status = 301
+
+[[redirects]]
+  from = "/cases/timber-booth"
+  to = "/cases/machinery-exhibition-booth-shanghai"
+  status = 301
+
 # No catch-all: every real page exists as its own HTML file, and unknown
 # addresses get dist/404.html with a proper 404 status.
 

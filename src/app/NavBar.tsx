@@ -30,7 +30,7 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, goto, goPage }: NavBarP
           <a href="/" onClick={click(() => goPage("home"))} className="shrink-0 flex items-center"
             aria-label="Stagency China, home">
             <img src="/assets/stagency-logo-nav.png" alt="Stagency China by New Imagination DMC Group China"
-              className="h-10 lg:h-12 w-auto" />
+              width={360} height={160} {...{ fetchpriority: "high" }} className="h-10 lg:h-12 w-auto" />
           </a>
 
           <div className="hidden lg:flex items-center gap-6 xl:gap-9">
