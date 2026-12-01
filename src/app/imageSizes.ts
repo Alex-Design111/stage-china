@@ -104,4 +104,5 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
   "/assets/team/veronica.jpg": [600, 800],
   "/assets/team/wendy.jpg": [600, 800],
   "/assets/team/wyatt.jpg": [600, 800],
+  "/assets/who-we-are-team.jpg": [1920, 1280],
 };

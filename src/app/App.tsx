@@ -258,6 +258,51 @@ export default function App({ initialPath }: { initialPath?: string }) {
             </div>
           </section>
 
+          {/* Who we are: right after the welcome video, white, with the team photo */}
+          <section data-bg="light" id="who-we-are" className="slide slide-anim bg-white text-black px-6 lg:px-20" aria-labelledby="wwa-heading">
+            <div className="max-w-[1360px] mx-auto">
+              {/* one 4-column grid for the whole section: the photo takes columns 1–2, the text 3–4,
+                  so the text lines up with the third advantage below. Slogan top = photo top,
+                  button bottom = photo bottom, on the right like the other sections' buttons */}
+              <div className="grid lg:grid-cols-4 gap-x-10 gap-y-5">
+                <div className="lg:col-span-2 relative cut-lg overflow-hidden bg-zinc-900 h-[clamp(150px,22svh,320px)] lg:h-auto lg:min-h-[clamp(260px,calc(100svh-430px),560px)]">
+                  <Picture src={c.whoWeAre.image} alt={c.whoWeAre.imageAlt} sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "50% 62%" }} />
+                </div>
+                <div className="lg:col-span-2 flex flex-col">
+                  {/* two lines from tablet up, sized from the column width (longer line ≈ 14.7 × the font size);
+                      the small negative margin puts the tops of the capitals level with the photo's top edge */}
+                  <div style={{ containerType: "inline-size" }}>
+                    <h2 id="wwa-heading" className="display whitespace-pre-line sm:whitespace-pre lg:-mt-[0.13em] text-[clamp(1.6rem,7vw,2.4rem)] sm:text-[length:min(3.5rem,6.7cqw)]">
+                      {c.whoWeAre.headline}
+                    </h2>
+                  </div>
+                  <p className="mt-3 lg:mt-6 xl:mt-7 text-[13px] lg:text-[15px] xl:text-[17px] leading-relaxed text-black/75">
+                    {c.whoWeAre.lead.split(c.whoWeAre.leadLink)[0]}
+                    <a href={c.newImaginationUrl} target="_blank" rel="noopener noreferrer"
+                      className="text-black underline decoration-[color:var(--signal)] decoration-2 underline-offset-4 hover:text-[color:var(--signal)] transition-colors">
+                      {c.whoWeAre.leadLink}
+                    </a>
+                    {c.whoWeAre.lead.split(c.whoWeAre.leadLink)[1]}
+                  </p>
+                  <div className="self-end mt-4 lg:mt-auto lg:pt-6">
+                    <a href="/team" onClick={linkClick(() => goPage("team"))}
+                      className="btn btn-brand cut-sm !py-2.5 lg:!py-3.5 !text-[12px] lg:!text-[13px]">{c.team.meetLabel}</a>
+                  </div>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 lg:gap-x-10 gap-y-4 lg:gap-y-10 mt-[clamp(1.25rem,6svh,4.5rem)]">
+                {c.whoWeAre.advantages.map((a, i) => (
+                  <div key={a.title} className="pt-3 lg:pt-5 relative">
+                    <div className={`absolute top-0 left-0 right-0 h-[2px] ${i === 0 ? "bg-brand" : "bg-black/20"}`} />
+                    <h3 className="text-[13px] sm:text-[15px] lg:text-[18px] font-bold leading-tight mb-1 lg:mb-2">{a.title}</h3>
+                    <p className="text-[11px] sm:text-[13px] leading-relaxed text-black/60">{a.short}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
           {/* Proof strip (placeholder) */}
           <Placeholder ready={c.stats.ready} label="key numbers">
             <section className="px-6 lg:px-20 pt-16 lg:pt-20 pb-4" aria-label="Stagency in numbers">
@@ -273,9 +318,9 @@ export default function App({ initialPath }: { initialPath?: string }) {
           </Placeholder>
 
           {/* What we do */}
-          <section data-bg="light" id="what-we-do" className="slide slide-anim px-6 lg:px-20" aria-labelledby="wwd-heading">
+          <section data-bg="dark" id="what-we-do" className="slide slide-anim bg-black text-white px-6 lg:px-20" aria-labelledby="wwd-heading">
             <div className="max-w-[1360px] mx-auto">
-              <SectionHeading className="mb-[clamp(1rem,4svh,3.5rem)]"><span id="wwd-heading">{c.whatWeDo.headline}</span></SectionHeading>
+              <SectionHeading light className="mb-[clamp(1rem,4svh,3.5rem)]"><span id="wwd-heading">{c.whatWeDo.headline}</span></SectionHeading>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5 lg:gap-8">
                 {c.whatWeDo.items.map((item) => (
@@ -303,10 +348,10 @@ export default function App({ initialPath }: { initialPath?: string }) {
           </section>
 
           {/* Cases */}
-          <section data-bg="dark" id="cases" className="slide slide-anim bg-black text-white px-6 lg:px-20" aria-labelledby="cases-heading">
+          <section data-bg="light" id="cases" className="slide slide-anim bg-white text-black px-6 lg:px-20" aria-labelledby="cases-heading">
             <div className="max-w-[1360px] mx-auto">
               <div className="flex flex-row items-end justify-between gap-4 mb-[clamp(1rem,4svh,3.5rem)]">
-                <SectionHeading light><span id="cases-heading">{c.cases.headline}</span></SectionHeading>
+                <SectionHeading><span id="cases-heading">{c.cases.headline}</span></SectionHeading>
                 <a href="/portfolio" onClick={linkClick(openCases)} className="btn btn-brand cut-sm shrink-0 !py-3 lg:!py-3.5 !text-[12px] lg:!text-[13px] mb-1 lg:mb-2">
                   {c.cases.cta}
                 </a>
@@ -323,56 +368,28 @@ export default function App({ initialPath }: { initialPath?: string }) {
           </section>
 
           {/* Services */}
-          <section data-bg="light" id="services" className="slide slide-anim bg-white px-6 lg:px-20" aria-labelledby="svc-heading">
+          <section data-bg="dark" id="services" className="slide slide-anim bg-black text-white px-6 lg:px-20" aria-labelledby="svc-heading">
             <div className="max-w-[1360px] mx-auto">
-              <SectionHeading className="mb-[clamp(1rem,4svh,3.5rem)]"><span id="svc-heading">{c.services.headline}</span></SectionHeading>
+              <SectionHeading light className="mb-[clamp(1rem,4svh,3.5rem)]"><span id="svc-heading">{c.services.headline}</span></SectionHeading>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 sm:gap-x-10 gap-y-3 lg:gap-y-12">
                 {c.services.groups.map((g) => (
-                  <div key={g.title} className="border-t-2 border-black pt-2 lg:pt-6">
+                  <div key={g.title} className="border-t-2 border-white/40 pt-2 lg:pt-6">
                     <h3 className="font-bold leading-tight mb-1 lg:mb-5 min-h-[2.5em]" style={{ fontSize: "clamp(0.9rem, 1.6vw, 1.6rem)", letterSpacing: "-0.008em" }}>
                       {g.title}
                     </h3>
                     <ul>
                       {g.items.map((it) => (
-                        <li key={it.name} className="py-[1.5px] lg:py-1.5 text-[10.5px] sm:text-[13px] lg:text-[14px] leading-tight lg:leading-snug text-black/80">{it.name}</li>
+                        <li key={it.name} className="py-[1.5px] lg:py-1.5 text-[10.5px] sm:text-[13px] lg:text-[14px] leading-tight lg:leading-snug text-white/75">{it.name}</li>
                       ))}
                     </ul>
                   </div>
                 ))}
               </div>
-            </div>
-          </section>
 
-          {/* Who we are */}
-          <section data-bg="dark" id="who-we-are" className="slide slide-anim bg-black text-white px-6 lg:px-20" aria-labelledby="wwa-heading">
-            <div className="max-w-[1360px] mx-auto">
-              <div className="grid lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-24 items-start">
-                {/* two lines from tablet up, sized from the column width (longer line ≈ 14.7 × the font size) */}
-                <div style={{ containerType: "inline-size" }}>
-                  <h2 id="wwa-heading" className="display whitespace-pre-line sm:whitespace-pre text-[clamp(1.9rem,8vw,2.4rem)] sm:text-[length:min(3.5rem,6.7cqw)]">
-                    {c.whoWeAre.headline}
-                  </h2>
-                </div>
-                <p className="text-[13px] lg:text-[17px] leading-relaxed text-white/75 max-w-[44ch] lg:pt-2">
-                  {c.whoWeAre.lead.split(c.whoWeAre.leadLink)[0]}
-                  <a href={c.newImaginationUrl} target="_blank" rel="noopener noreferrer"
-                    className="text-white underline decoration-[color:var(--signal)] decoration-2 underline-offset-4 hover:text-[color:var(--signal)] transition-colors">
-                    {c.whoWeAre.leadLink}
-                  </a>
-                  {c.whoWeAre.lead.split(c.whoWeAre.leadLink)[1]}
-                  <span className="block mt-4 lg:mt-6">
-                    <a href="/team" onClick={linkClick(() => goPage("team"))} className="btn btn-brand cut-sm !py-2.5 lg:!py-3 !text-[12px] lg:!text-[13px]">{c.team.meetLabel}</a>
-                  </span>
-                </p>
-              </div>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 lg:gap-x-10 gap-y-5 lg:gap-y-10 mt-[clamp(1rem,6svh,6rem)]">
-                {c.whoWeAre.advantages.map((a, i) => (
-                  <div key={a.title} className="pt-3 lg:pt-5 relative">
-                    <div className={`absolute top-0 left-0 right-0 h-[2px] ${i === 0 ? "bg-brand" : "bg-white/25"}`} />
-                    <h3 className="text-[13px] sm:text-[15px] lg:text-[18px] font-bold leading-tight mb-1 lg:mb-2">{a.title}</h3>
-                    <p className="text-[11px] sm:text-[13px] leading-relaxed text-white/60">{a.short}</p>
-                  </div>
-                ))}
+              {/* for requests the list doesn't cover: same row as under What we do */}
+              <div className="mt-5 lg:mt-[clamp(0.75rem,3svh,3.5rem)] lg:[@media(max-height:760px)]:mt-3 flex flex-row items-center justify-between gap-4 sm:gap-5">
+                <p className="text-[13px] sm:text-[17px] lg:text-[18px] font-bold leading-snug" style={{ letterSpacing: "-0.01em" }}>{c.services.extra.title}</p>
+                <a href="/#contact" onClick={linkClick(() => goto("contact"))} className="btn btn-brand cut-sm shrink-0 max-sm:!px-4 max-sm:!py-3 max-sm:!text-[12px] [@media(max-height:760px)]:!py-3">{c.services.extra.cta}</a>
               </div>
             </div>
           </section>

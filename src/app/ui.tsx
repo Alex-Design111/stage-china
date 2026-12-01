@@ -1,6 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback, type ReactNode, type CSSProperties } from "react";
 import { BriefForm } from "./BriefForm";
 import { IMAGE_SIZES } from "./imageSizes";
+import { BRAND_ICONS } from "./brandIcons";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import type { ContentType, CaseItem } from "./content";
 
@@ -119,7 +120,12 @@ export function SocialButtons({ socials, m }: {
   socials: ContentType["footer"]["socials"]["links"]; m: ContentType["footer"]["messengers"];
 }) {
   const [qrOpen, setQrOpen] = useState(false);
-  const pill = "inline-block px-2.5 py-2 text-[11px] 2xl:px-3 2xl:text-[12px] font-bold bg-white text-black hover:bg-[color:var(--signal)] transition-colors whitespace-nowrap";
+  // white app icons spread across the logo's width (first icon under its left edge, last under its right);
+  // the padding/negative margin gives each a 40 px tap area without moving it
+  const icon = "flex items-center justify-center p-2 -m-2 text-white hover:text-[color:var(--signal)] transition-colors";
+  const Glyph = ({ name }: { name: string }) => (
+    <svg viewBox="0 0 24 24" className="w-6 h-6 lg:w-[26px] lg:h-[26px]" fill="currentColor" aria-hidden="true"><path d={BRAND_ICONS[name]} /></svg>
+  );
   useEffect(() => {
     if (!qrOpen) return;
     document.body.style.overflow = "hidden";
@@ -130,13 +136,13 @@ export function SocialButtons({ socials, m }: {
   const links = [...socials, { name: "WhatsApp", url: m.whatsapp }, { name: "Telegram", url: m.telegram }];
   return (
     <>
-      <ul className="flex flex-wrap gap-2">
+      <ul className="w-[260px] lg:w-[300px] flex items-center justify-between">
         {links.map((l) => (
           <li key={l.name}>
-            <a href={l.url} target="_blank" rel="noopener noreferrer" aria-label={`Stagency China on ${l.name}`} className={pill}>{l.name}</a>
+            <a href={l.url} target="_blank" rel="noopener noreferrer" aria-label={`Stagency China on ${l.name}`} title={l.name} className={icon}><Glyph name={l.name} /></a>
           </li>
         ))}
-        <li><button type="button" onClick={() => setQrOpen(true)} className={pill} aria-haspopup="dialog">WeChat</button></li>
+        <li><button type="button" onClick={() => setQrOpen(true)} className={icon} aria-haspopup="dialog" aria-label="Stagency China on WeChat" title="WeChat"><Glyph name="WeChat" /></button></li>
       </ul>
       {qrOpen && (
         <div className="reel-in fixed inset-0 z-[300] bg-black/80 flex items-center justify-center p-6" onClick={() => setQrOpen(false)}
@@ -162,8 +168,8 @@ export function SocialButtons({ socials, m }: {
 // ── Responsive photo ─────────────────────────────────────
 // Every JPG in /assets has WebP copies at 800 and 1600 px (made by scripts/make-webp.py);
 // browsers pick the smallest that fits, and the JPG stays as the fallback.
-export function Picture({ src, alt, sizes = "100vw", className, loading = "lazy", draggable }: {
-  src: string; alt: string; sizes?: string; className?: string; loading?: "lazy" | "eager"; draggable?: boolean;
+export function Picture({ src, alt, sizes = "100vw", className, loading = "lazy", draggable, style }: {
+  src: string; alt: string; sizes?: string; className?: string; loading?: "lazy" | "eager"; draggable?: boolean; style?: CSSProperties;
 }) {
   const responsive = /^\/assets\/.+\.jpe?g$/i.test(src);
   const base = src.replace(/\.jpe?g$/i, "");
@@ -171,7 +177,7 @@ export function Picture({ src, alt, sizes = "100vw", className, loading = "lazy"
   return (
     <picture className="contents">
       {responsive && <source type="image/webp" srcSet={`${base}-800.webp 800w, ${base}-1600.webp 1600w`} sizes={sizes} />}
-      <img src={src} alt={alt} loading={loading} decoding="async" draggable={draggable} className={className}
+      <img src={src} alt={alt} loading={loading} decoding="async" draggable={draggable} className={className} style={style}
         width={dim?.[0]} height={dim?.[1]} />
     </picture>
   );

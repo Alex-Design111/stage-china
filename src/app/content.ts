@@ -11,10 +11,10 @@ export type CaseItem = {
 export const C = {
   nav: {
     links: [
+      { id: "who-we-are", label: "Who we are" },
       { id: "what-we-do", label: "What we do" },
       { id: "cases", label: "Cases" },
       { id: "services", label: "Services" },
-      { id: "who-we-are", label: "Who we are" },
       { id: "team", label: "Team", page: "team" as Page },
       { id: "contact", label: "Contact" },
     ],
@@ -74,6 +74,8 @@ export const C = {
   },
 
   whoWeAre: {
+    image: "/assets/who-we-are-team.jpg",
+    imageAlt: "The Stagency China team on stage at the Great Wall gala dinner in Beijing",
     headline: "Event production\nwith a DMC behind it",
     body: [
       "Stagency China is the event production team of New Imagination DMC Group China, a destination management company based in Shanghai.",
@@ -140,9 +142,9 @@ export const C = {
     headline: "Our services",
     intro: "Everything a live event in China needs, from the first sketch to the last cue.",
     extra: {
-      title: "Need something that isn't on the list?",
+      title: "Need something that isn't on the list? We'll find a way.",
       body: "If it can be built, booked or brought to China, we'll find a way.",
-      cta: "Ask us",
+      cta: "Tell us your idea",
     },
     groups: [
       {
