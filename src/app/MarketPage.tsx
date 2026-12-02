@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Play } from "lucide-react";
 import type { ContentType } from "./content";
 import { IMGS, VIDEOS } from "./images";
-import { Accordion, CaseCard, FitText, Picture, Placeholder, TitleRow, VideoBg, PointGrid } from "./ui";
+import { Accordion, CaseCard, FitText, Picture, Placeholder, TitleRow, VideoBg, PointGrid, withPartnerLink } from "./ui";
 import { LocalEnding } from "./LocalPage";
 import { casePath } from "./routes";
 import { localPath, pageByKey, type Market } from "./seo/markets";
@@ -99,7 +99,7 @@ export function MarketPage({ c, m, onPromo, linkClick, go, openCases }: {
 
       {/* About: photo left, four reasons right */}
       <Slide dark={false} id="about" label={m.about.title}>
-        <TitleRow title={m.about.title} size={H2} intro={m.about.intro} dark={false} />
+        <TitleRow title={m.about.title} size={H2} intro={withPartnerLink(m.about.intro)} dark={false} />
         <div className="mt-6 lg:mt-10 grid lg:grid-cols-2 gap-x-20 gap-y-6 items-start">
           <div className="relative overflow-hidden cut-lg bg-zinc-800 h-[clamp(160px,calc(100svh-560px),360px)]">
             <Picture src={c.whoWeAre.image} alt={m.about.imageAlt} sizes="(min-width: 1024px) 50vw, 100vw" className="absolute inset-0 w-full h-full object-cover" />

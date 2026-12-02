@@ -119,6 +119,15 @@ export function SectionHeading({ children, light = false, className = "" }: {
 // Alignment rule for every page: the tops of the title's capitals line up with the first line
 // of the description, and the button (or the last line of text) sits on the title's baseline
 // whenever the title is tall enough. With only a button, button bottom = title baseline.
+// Turns the first mention of the parent company in a text into a link to its site
+const PARTNER = /New Imagination DMC(?: Group)?(?: China)?/;
+export function withPartnerLink(text: string): ReactNode {
+  const m = PARTNER.exec(text);
+  if (!m) return text;
+  return (<>{text.slice(0, m.index)}<a href="https://www.newimaginationdmc.com" target="_blank" rel="noopener"
+    className="text-current underline decoration-[color:var(--signal)] decoration-2 underline-offset-4 hover:text-[color:var(--signal)] transition-colors">{m[0]}</a>{text.slice(m.index + m[0].length)}</>);
+}
+
 export function TitleRow({ title, as: Tag = "h2", id, size, intro, note, action, dark = true, cols = "lg:grid-cols-2", className = "", titleClassName = "" }: {
   title: ReactNode; as?: "h1" | "h2"; id?: string; size: string; intro?: ReactNode; note?: ReactNode; action?: ReactNode;
   dark?: boolean; cols?: string; className?: string; titleClassName?: string;
@@ -155,7 +164,7 @@ export function PointGrid({ items, dark, cols }: { items: { h: string; p: string
         <div key={n.h} className="relative row-span-2 grid grid-rows-subgrid gap-y-1.5 lg:gap-y-2 pt-3 lg:pt-5">
           <div className={`absolute top-0 left-0 right-0 h-[2px] ${i === 0 ? "bg-brand" : dark ? "bg-white/25" : "bg-black/20"}`} />
           <h3 className="text-[15px] lg:text-[18px] font-bold leading-tight">{n.h}</h3>
-          <p className={`text-[12px] lg:text-[14px] leading-relaxed ${dark ? "text-white/65" : "text-black/65"}`}>{n.p}</p>
+          <p className={`text-[12px] lg:text-[14px] leading-relaxed ${dark ? "text-white/65" : "text-black/65"}`}>{withPartnerLink(n.p)}</p>
         </div>
       ))}
     </div>
@@ -192,7 +201,7 @@ export function Accordion({ items, dark = false }: { items: { q: string; a: stri
               style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
               <div className="overflow-hidden">
                 <p className={`pb-4 lg:pb-5 pr-8 text-[13px] lg:text-[15px] leading-relaxed max-w-[68ch] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${dark ? "text-white/70" : "text-black/70"}`}
-                  style={{ opacity: isOpen ? 1 : 0, transform: isOpen ? "none" : "translateY(-6px)" }}>{f.a}</p>
+                  style={{ opacity: isOpen ? 1 : 0, transform: isOpen ? "none" : "translateY(-6px)" }}>{withPartnerLink(f.a)}</p>
               </div>
             </div>
           </div>

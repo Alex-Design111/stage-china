@@ -4,7 +4,7 @@
 import { useState, type ReactNode } from "react";
 import type { ContentType } from "./content";
 import { IMGS } from "./images";
-import { Accordion, CaseCard, EndingSection, ImageGallery, Picture, TitleRow, WeChatLink } from "./ui";
+import { Accordion, CaseCard, EndingSection, ImageGallery, Picture, TitleRow, WeChatLink, withPartnerLink } from "./ui";
 import { casePath } from "./routes";
 import { localPath, pageByKey, type Market } from "./seo/markets";
 import type { LocalPage } from "./seo/local-types";
@@ -35,13 +35,13 @@ function Columns({ blocks, dark, cols }: { blocks: { h: string; p: string[]; lis
           <div className={`absolute top-0 left-0 right-0 h-[2px] ${i === 0 ? "bg-brand" : dark ? "bg-white/25" : "bg-black/20"}`} />
           <h3 className="text-[15px] lg:text-[19px] font-bold leading-tight">{b.h}</h3>
           {b.p.filter(Boolean).map((t) => (
-            <p key={t.slice(0, 32)} className={`mt-2 lg:mt-3 text-[13px] lg:text-[14px] xl:text-[15px] [@media(max-height:760px)]:!text-[13px] leading-relaxed ${muted}`}>{t}</p>
+            <p key={t.slice(0, 32)} className={`mt-2 lg:mt-3 text-[13px] lg:text-[14px] xl:text-[15px] [@media(max-height:760px)]:!text-[13px] leading-relaxed ${muted}`}>{withPartnerLink(t)}</p>
           ))}
           {b.list && (
             <ul className="mt-3 space-y-1.5">
               {b.list.map((li) => (
                 <li key={li} className={`relative pl-4 text-[13px] lg:text-[14px] [@media(max-height:760px)]:!text-[12px] leading-relaxed ${muted}`}>
-                  <span className="absolute left-0 top-[0.6em] w-1.5 h-1.5 bg-brand" aria-hidden="true" />{li}
+                  <span className="absolute left-0 top-[0.6em] w-1.5 h-1.5 bg-brand" aria-hidden="true" />{withPartnerLink(li)}
                 </li>
               ))}
             </ul>

@@ -92,7 +92,7 @@ export const RU: Market = {
   },
   cases: {
     title: "Наши кейсы",
-    intro: "Несколько проектов последних лет. Названия клиентов не раскрываем, только отрасли и форматы.",
+    intro: "Несколько проектов последних лет: гала-ужины, конференции, мероприятия и выставочные стенды по всему Китаю.",
     all: "Все кейсы",
     tag: "Событие",
     standTag: "Стенд",
@@ -223,7 +223,7 @@ export const IT: Market = {
   },
   cases: {
     title: "I nostri progetti",
-    intro: "Alcuni progetti recenti. Non citiamo i clienti, solo settori e formati.",
+    intro: "Alcuni progetti recenti: cene di gala, conferenze, eventi e stand fieristici in tutta la Cina.",
     all: "Tutti i progetti",
     tag: "Evento",
     standTag: "Stand",
