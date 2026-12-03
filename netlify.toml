@@ -60,7 +60,12 @@
 
 [[redirects]]
   from = "/cases/gala-400-shanghai"
-  to = "/cases/gala-dinner-shanghai-convention-center"
+  to = "/cases/gala-dinner-shanghai-exhibition-center"
+  status = 301
+
+[[redirects]]
+  from = "/cases/gala-dinner-shanghai-convention-center"
+  to = "/cases/gala-dinner-shanghai-exhibition-center"
   status = 301
 
 [[redirects]]

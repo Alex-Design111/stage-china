@@ -18,7 +18,7 @@ export const CASE_META: Record<string, CaseMeta> = {
   "skyline-party-beijing": { slug: "skyline-party-beijing", title: "Rooftop Party with Skyline Views, Beijing", service: "events", city: "beijing", updated: "2026-12-01" },
   "event-80th-floor-beijing": { slug: "event-80th-floor-beijing", title: "Party for 200 on the 80th Floor, Beijing", service: "events", city: "beijing", updated: "2026-12-01" },
   "dinner-200-beijing": { slug: "themed-dinner-beijing", title: "Themed Corporate Dinner for 200 Guests, Beijing", service: "gala-dinners", city: "beijing", updated: "2026-12-01" },
-  "gala-400-shanghai": { slug: "gala-dinner-shanghai-convention-center", title: "Gala Dinner for 400 at Shanghai Exhibition Center", service: "gala-dinners", city: "shanghai", updated: "2026-12-01" },
+  "gala-400-shanghai": { slug: "gala-dinner-shanghai-exhibition-center", title: "Gala Dinner for 400 at Shanghai Exhibition Center", service: "gala-dinners", city: "shanghai", updated: "2026-12-01" },
   "conference-400-shanghai": { slug: "conference-1933-shanghai", title: "400-Delegate Conference at 1933 Shanghai", service: "conferences", city: "shanghai", updated: "2026-12-01" },
   "conference-100-shanghai": { slug: "partner-conference-shanghai", title: "Partner Conference for 100 Delegates, Shanghai", service: "conferences", city: "shanghai", updated: "2026-12-01" },
   "tech-pavilion": { slug: "medical-ai-exhibition-pavilion-shanghai", title: "260 m² Medical AI Exhibition Pavilion, Shanghai", service: "exhibition-stands", city: "shanghai", updated: "2026-12-01" },
