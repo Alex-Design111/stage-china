@@ -56,7 +56,7 @@ export const VENUE_CITIES: VenueCity[] = [
         intro: "A former hangar, fuel tanks and an arched glass hall that suit launches, shows and art-led dinners.",
         venues: [
           { name: "TANK Shanghai", photo: "/assets/venues/shanghai-tank.jpg", photoAlt: "Aerial view of the white TANK Shanghai fuel tanks on the West Bund with the city skyline behind", area: "West Bund", kind: "Former aviation fuel tanks", size: "U Tank 1,760 m²; 28 m round hall; 300 m² viewing platform", about: "Round, industrial tanks turned art centre by the river." },
-          { name: "Yuz Museum", photo: "/assets/venues/shanghai-yuz-museum.jpg", photoAlt: "Yuz Museum seen across the water", area: "West Bund", kind: "Museum in a former aircraft hangar", about: "An old aircraft hangar reworked by Sou Fujimoto, mixing old and new architecture, with views over the Huangpu." },
+          { name: "Yuz Museum", photo: "/assets/venues/shanghai-yuz-museum.jpg", photoAlt: "Steel-truss hall of the former aircraft hangar at Yuz Museum, with large art installations", area: "West Bund", kind: "Museum in a former aircraft hangar", about: "An old aircraft hangar reworked by Sou Fujimoto, mixing old and new architecture, with views over the Huangpu." },
           { name: "The Hangar", photo: "/assets/venues/shanghai-the-hangar.jpg", photoAlt: "Arched glass roof over the empty main hall of The Hangar", area: "Huaihai Road, Huangpu", kind: "Art community", size: "2,108 m² indoor, about 1,000 m² terrace", about: "A soaring arched glass roof, panoramic windows and a big terrace on Huaihai Road, next to Xintiandi." },
         ],
       },

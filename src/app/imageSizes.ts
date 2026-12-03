@@ -128,6 +128,6 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
   "/assets/venues/shanghai-w-bund-ballroom.jpg": [1920, 1080],
   "/assets/venues/shanghai-yan-garden.jpg": [1024, 683],
   "/assets/venues/shanghai-yard-200.jpg": [2000, 1500],
-  "/assets/venues/shanghai-yuz-museum.jpg": [961, 379],
+  "/assets/venues/shanghai-yuz-museum.jpg": [1440, 600],
   "/assets/who-we-are-team.jpg": [1920, 1280],
 };
