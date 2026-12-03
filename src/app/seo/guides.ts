@@ -79,12 +79,12 @@ export const GUIDES: Guide[] = [
   },
   {
     id: "event-venues-shanghai",
-    title: "Event venues in Shanghai for corporate groups",
+    title: "How to choose an event venue in Shanghai",
     published: "2026-12-01",
-    updated: "2026-12-01",
-    metaTitle: "Event Venues in Shanghai for Corporate Groups | Stagency",
+    updated: "2026-12-03",
+    metaTitle: "How to Choose an Event Venue in Shanghai | Stagency",
     metaDescription: "Where to hold a corporate gala, conference or reception in Shanghai: heritage buildings, art spaces, hotels, river cruises and convention centres.",
-    h1: "Event venues in Shanghai for corporate groups",
+    h1: "How to choose an event venue in Shanghai",
     intro: "Shanghai has venues for every kind of corporate event, from 1930s landmarks to riverside art spaces and vast convention centres. Here is how we think about choosing one, with venue types and examples we know well.",
     image: IMG + "conference-400-shanghai-2.jpg",
     imageAlt: "Conference set-up inside 1933 Shanghai with stage lighting on the concrete structure",
@@ -112,7 +112,7 @@ export const GUIDES: Guide[] = [
       {
         h: "Hotels and convention centres",
         p: [
-          "Five-star hotel ballrooms in Puxi and Pudong are the easiest choice for large galas and plenary sessions: weather-proof, with kitchens, rigging and staff on site. For several hundred guests, convention venues such as the Shanghai Convention Center offer larger halls; we produced a gala dinner for 400 there. The National Exhibition and Convention Center in Qingpu hosts the city's biggest trade fairs.",
+          "Five-star hotel ballrooms in Puxi and Pudong are the easiest choice for large galas and plenary sessions: weather-proof, with kitchens, rigging and staff on site. For several hundred guests, landmark halls such as the Shanghai Exhibition Center offer more space and character; we produced a gala dinner for 400 there. The National Exhibition and Convention Center in Qingpu hosts the city's biggest trade fairs.",
         ],
       },
       {
@@ -134,15 +134,16 @@ export const GUIDES: Guide[] = [
     services: ["conferences", "gala-dinners", "events"],
     cities: ["shanghai"],
     cases: ["conference-400-shanghai", "gala-400-shanghai", "conference-100-shanghai"],
+    venues: ["shanghai"],
   },
   {
     id: "unique-event-venues-beijing",
-    title: "Unique event venues in Beijing, from rooftops to the Great Wall",
+    title: "Planning an event at Beijing's unique venues",
     published: "2026-12-01",
-    updated: "2026-12-01",
-    metaTitle: "Unique Event Venues in Beijing | Stagency China",
-    metaDescription: "Unusual venues for corporate events in Beijing: the Great Wall, skyline rooftops, art districts, courtyards and Olympic venues, and what each involves.",
-    h1: "Unique event venues in Beijing, from rooftops to the Great Wall",
+    updated: "2026-12-03",
+    metaTitle: "Planning Events at Unique Beijing Venues | Stagency",
+    metaDescription: "Unusual venues for corporate events in Beijing: the Great Wall, skyline rooftops, art districts, courtyards and large-scale sites, and what each involves.",
+    h1: "Planning an event at Beijing's unique venues, from rooftops to the Great Wall",
     intro: "Beijing can host events no other city can match, from a gala at the Great Wall to a party 80 floors above the CBD. Here are the venue types we use for incentive and corporate groups, and what each one involves.",
     image: "/assets/content/great-wall-gala-setup-aerial.jpg",
     imageAlt: "Aerial view of gala tables and a dragon-themed stage being set up by a Great Wall gate tower",
@@ -173,9 +174,9 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
-        h: "Olympic and large-scale venues",
+        h: "Large-scale events",
         p: [
-          "For very large events, venues in the Olympic Park, such as the National Stadium and the National Aquatics Center, and the city's big hotel ballrooms host productions for thousands. We've produced a gala dinner for 1,000 guests and a conference for 1,000 delegates in Beijing.",
+          "Unique doesn't have to mean small: industrial sites such as Shougang Park, art districts and the city's big hotel ballrooms can take productions for thousands. We've produced a gala dinner for 1,000 guests and a conference for 1,000 delegates in Beijing.",
         ],
       },
       {
@@ -197,6 +198,7 @@ export const GUIDES: Guide[] = [
     services: ["gala-dinners", "events", "conferences"],
     cities: ["beijing"],
     cases: ["great-wall-gala-beijing", "event-80th-floor-beijing", "skyline-party-beijing"],
+    venues: ["beijing"],
   },
   {
     id: "event-permits-china",

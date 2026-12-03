@@ -44,7 +44,7 @@ export const SERVICES: ServicePage[] = [
   {
     id: "gala-dinners",
     name: "Gala dinners",
-    updated: "2026-12-01",
+    updated: "2026-12-03",
     metaTitle: "Corporate Gala Dinner Production in China | Stagency China",
     metaDescription: "Gala dinners of any size, up to 1,000+ guests, in Shanghai, Beijing, Shenzhen, Hong Kong and at the Great Wall: venue, staging, décor, shows and AV in one team.",
     h1: "Corporate gala dinners in China",
@@ -56,7 +56,7 @@ export const SERVICES: ServicePage[] = [
         h: "A gala that feels like China, produced to an international standard",
         p: [
           "A gala dinner is usually the moment guests remember from a trip to China. It has to look spectacular, run to the minute and work for every table in the room. We plan it as a show with dinner, not a dinner with a show: arrival, welcome drinks, opening, courses, performances and party, all timed around the speeches and the kitchen.",
-          "We've produced galas at the foot of a Great Wall gate tower, among the karst peaks of Yangshuo, in the Shanghai Convention Center and in Beijing hotel ballrooms. Each one started from the same question: what should guests feel when they walk in?",
+          "We've produced galas at the foot of a Great Wall gate tower, among the karst peaks of Yangshuo, at the Shanghai Exhibition Center and in Beijing hotel ballrooms. Each one started from the same question: what should guests feel when they walk in?",
         ],
       },
       {

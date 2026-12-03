@@ -1,4 +1,4 @@
-export type Page = "home" | "portfolio" | "case" | "team" | "services" | "service" | "city" | "support" | "guides" | "guide" | "thanks" | "market";
+export type Page = "home" | "portfolio" | "case" | "team" | "services" | "service" | "city" | "support" | "guides" | "guide" | "venues" | "venue" | "thanks" | "market";
 
 export type CaseItem = {
   id: string;
@@ -25,6 +25,7 @@ export const C = {
       { label: "Cases", path: "/portfolio" },
       { label: "Team", path: "/team" },
       { label: "Guides", path: "/guides" },
+      { label: "Venues", path: "/venues" },
       { label: "Contact", path: "/#contact" },
     ],
     cta: "Start a project",
@@ -249,12 +250,12 @@ export const C = {
     cta: "All cases",
     items: [
       { id: "great-wall-gala-beijing", title: "Great Wall Gala Dinner", sub: "Beijing, 250 guests, 2026", tag: "Event" },
-      { id: "wild-dining-yangshuo", title: "Wild Gala Dinner", sub: "Yangshuo, 2025", tag: "Event" },
+      { id: "wild-dining-yangshuo", title: "Wild Gala Dinner", sub: "Yangshuo, 40 guests, 2025", tag: "Event" },
       { id: "gala-40-hongkong", title: "High-End Gala Dinner with Hong Kong Skyline", sub: "Hong Kong, 40 guests, 2026", tag: "Event" },
       { id: "gala-1000-beijing", title: "Gala Dinner for 1,000", sub: "Beijing, 2026", tag: "Event" },
       { id: "conference-250-beijing", title: "Conference with Laser Show", sub: "Beijing, 250 delegates, 2026", tag: "Event" },
       { id: "skyline-party-beijing", title: "Rooftop Party with Skyline Views", sub: "Beijing, 2026", tag: "Event" },
-      { id: "gala-400-shanghai", title: "Gala Dinner in Shanghai Convention Center", sub: "Shanghai, 400 guests, 2025", tag: "Event" },
+      { id: "gala-400-shanghai", title: "Gala Dinner at Shanghai Exhibition Center", sub: "Shanghai, 400 guests, 2025", tag: "Event" },
       { id: "conference-1000-beijing", title: "Conference for 1,000", sub: "Beijing, 2026", tag: "Event" },
       { id: "event-80th-floor-beijing", title: "Party on the 80th Floor", sub: "Beijing, 200 guests, 2026", tag: "Event" },
       { id: "dinner-200-beijing", title: "Themed Dinner", sub: "Beijing, 200 guests, 2026", tag: "Event" },

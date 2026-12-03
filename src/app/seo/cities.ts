@@ -7,13 +7,13 @@ export const CITIES: CityPage[] = [
   {
     id: "shanghai",
     name: "Shanghai",
-    updated: "2026-12-01",
+    updated: "2026-12-03",
     metaTitle: "Shanghai Event Production & Management | Stagency China",
     metaDescription: "Event production in Shanghai for international companies: venues, staging, AV, décor and on-site crew, run by our Jing'an office.",
     h1: "Event production in Shanghai",
     intro: "Event production and management in Shanghai for international companies: galas, conferences, launches and stands, run by our main office in Jing'an. One team handles the venue, the stage, the technology, the show and the crew.",
     image: IMG + "gala-400-shanghai-3.jpg",
-    imageAlt: "Historic Shanghai building with its arches lit in red for a 400-guest gala evening",
+    imageAlt: "Shanghai Exhibition Center lit in red for a 400-guest gala evening",
     officeId: "shanghai",
     blocks: [
       {
@@ -26,13 +26,13 @@ export const CITIES: CityPage[] = [
       {
         h: "What we produce in Shanghai",
         p: [
-          "Our Shanghai cases include a conference for 400 delegates at 1933 Shanghai, where we lit the venue's concrete dome as part of the stage design, a gala dinner for 400 guests at the Shanghai Convention Center and a fully branded partner conference for 100 delegates. We also design exhibition stands for the city's trade fairs.",
+          "Our Shanghai cases include a conference for 400 delegates at 1933 Shanghai, where we lit the venue's concrete dome as part of the stage design, a gala dinner for 400 guests at the Shanghai Exhibition Center and a fully branded partner conference for 100 delegates. We also design exhibition stands for the city's trade fairs.",
         ],
       },
     ],
     venues: [
       { name: "1933 Shanghai", note: "A 1930s Art Deco landmark with a concrete atrium and dome; striking for conferences and launches." },
-      { name: "Shanghai Convention Center", note: "Large halls for galas and conferences of several hundred guests." },
+      { name: "Shanghai Exhibition Center", note: "A grand landmark hall in Jing'an; we produced a 400-guest gala here." },
       { name: "The Bund and its heritage buildings", note: "Historic banks, hotels and rooftops facing the Pudong skyline." },
       { name: "West Bund art spaces", note: "Former industrial buildings and galleries along the river for launches and receptions." },
       { name: "Hotel ballrooms in Puxi and Pudong", note: "Weather-proof, flexible spaces for large galas and plenaries." },
@@ -56,7 +56,7 @@ export const CITIES: CityPage[] = [
   {
     id: "beijing",
     name: "Beijing",
-    updated: "2026-12-01",
+    updated: "2026-12-03",
     metaTitle: "Beijing Event Production & Management | Stagency China",
     metaDescription: "Event production in Beijing for international companies, from hotel ballrooms to the Great Wall: venues, permits, staging, AV and shows.",
     h1: "Event production in Beijing",
@@ -104,7 +104,7 @@ export const CITIES: CityPage[] = [
   {
     id: "shenzhen-hong-kong",
     name: "Shenzhen & Hong Kong",
-    updated: "2026-12-01",
+    updated: "2026-12-03",
     metaTitle: "Shenzhen & Hong Kong Event Production | Stagency China",
     metaDescription: "Event production in Shenzhen, Hong Kong and the Greater Bay Area: dinners, launches and conferences, run by our Shenzhen and Hong Kong team.",
     h1: "Event production in Shenzhen and Hong Kong",

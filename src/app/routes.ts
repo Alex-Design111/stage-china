@@ -8,6 +8,7 @@ import { SERVICES, SERVICES_HUB, serviceById, COMMON_FAQ } from "./seo/services"
 import { CITIES, cityById } from "./seo/cities";
 import { SUPPORT } from "./seo/support";
 import { GUIDES, GUIDES_HUB, guideById } from "./seo/guides";
+import { VENUE_CITIES, VENUES_HUB, venueCityById } from "./seo/venues";
 import { MARKETS, marketPage, localPath, pageByKey, type Market } from "./seo/markets";
 import type { LocalPage } from "./seo/local-types";
 import type { Faq } from "./seo/types";
@@ -22,6 +23,10 @@ export const servicePath = (id: string) => `/services/${id}`;
 export const cityPath = (id: string) => `/event-production-${id}`;
 export const guidePath = (id: string) => `/guides/${id}`;
 export const SUPPORT_PATH = "/event-support-china";
+export const VENUES_PATH = "/venues";
+export const venuePath = (id: string) => `/venues/${id}`;
+// "Event Venues in Shanghai: 17 Unique Spaces | Stagency"
+export const venueTitle = (id: string) => { const v = venueCityById(id)!; return `Unique event venues in ${v.city}`; };
 
 export function parsePath(pathname: string): Route {
   const p = pathname.replace(/\/+$/, "").replace(/\.html$/, "") || "/";
@@ -38,6 +43,9 @@ export function parsePath(pathname: string): Route {
   if (p === "/guides") return { page: "guides", caseId: null };
   m = p.match(/^\/guides\/([a-z0-9-]+)$/);
   if (m && guideById(m[1])) return { page: "guide", caseId: m[1] };
+  if (p === VENUES_PATH) return { page: "venues", caseId: null };
+  m = p.match(/^\/venues\/([a-z0-9-]+)$/);
+  if (m && venueCityById(m[1])) return { page: "venue", caseId: m[1] };
   if (p === "/thank-you") return { page: "thanks", caseId: null };
   m = p.match(/^\/(ru|it)(?:\/([a-z0-9-]+(?:\/[a-z0-9-]+)?))?$/);
   if (m) {
@@ -58,6 +66,8 @@ export function routePath(r: Route): string {
     case "support": return SUPPORT_PATH;
     case "guides": return "/guides";
     case "guide": return r.caseId ? guidePath(r.caseId) : "/guides";
+    case "venues": return VENUES_PATH;
+    case "venue": return r.caseId ? venuePath(r.caseId) : VENUES_PATH;
     case "thanks": return "/thank-you";
     case "market": return "/" + (r.caseId ?? "");
     default: return "/";
@@ -145,6 +155,8 @@ export function crumbsFor(r: Route): Crumb[] {
     case "support": return [{ name: "Event support in China", path: SUPPORT_PATH }];
     case "guides": return [{ name: "Guides", path: "/guides" }];
     case "guide": { const g = guideById(r.caseId!)!; return [{ name: "Guides", path: "/guides" }, { name: g.title, path: guidePath(g.id) }]; }
+    case "venues": return [{ name: "Venues", path: VENUES_PATH }];
+    case "venue": { const v = venueCityById(r.caseId!)!; return [{ name: "Venues", path: VENUES_PATH }, { name: `Event venues in ${v.city}`, path: venuePath(v.id) }]; }
     default: return [];
   }
 }
@@ -329,6 +341,27 @@ function seoForBase(r: Route): Seo {
         lang: mk.htmlLang, locale: mk.locale, alternates: LANG_VERSIONS, jsonLd: [webPage, faqPage(mk.faq)],
       };
     }
+    case "venues": {
+      const list = {
+        "@context": "https://schema.org", "@type": "CollectionPage", name: VENUES_HUB.h1, description: VENUES_HUB.metaDescription, url: SITE_ORIGIN + VENUES_PATH,
+        hasPart: VENUE_CITIES.map((v) => ({ "@type": "WebPage", name: `Event venues in ${v.city}`, url: SITE_ORIGIN + venuePath(v.id) })),
+      };
+      return { title: VENUES_HUB.metaTitle, description: VENUES_HUB.metaDescription, path: VENUES_PATH, image: abs(VENUES_HUB.image), updated: VENUES_HUB.updated, jsonLd: [list, ...bc] };
+    }
+    case "venue": {
+      const v = venueCityById(r.caseId!)!;
+      const all = v.groups.flatMap((g) => g.venues);
+      const country = v.city === "Hong Kong" ? "HK" : "CN";
+      const list = {
+        "@context": "https://schema.org", "@type": "ItemList", name: `Event venues in ${v.city}`, numberOfItems: all.length,
+        itemListElement: all.map((x, i) => ({
+          "@type": "ListItem", position: i + 1,
+          item: { "@type": "Place", name: x.name, ...(x.zh ? { alternateName: x.zh } : {}), description: x.about, ...(x.photo ? { image: abs(x.photo) } : {}),
+            address: { "@type": "PostalAddress", addressLocality: v.city, addressCountry: country } },
+        })),
+      };
+      return { title: `Event Venues in ${v.city}: Unique Event Spaces | Stagency`, description: v.metaDescription, path: venuePath(v.id), image: abs(v.image), updated: v.updated, jsonLd: [list, faqPage(v.faq), ...bc] };
+    }
     case "thanks":
       return {
         title: "Thank You | Stagency China", description: "Your brief is with us. We'll contact you soon.",
@@ -362,6 +395,8 @@ export const ALL_ROUTES: Route[] = [
   { page: "support", caseId: null },
   { page: "guides", caseId: null },
   ...GUIDES.map((g) => ({ page: "guide" as Page, caseId: g.id })),
+  { page: "venues", caseId: null },
+  ...VENUE_CITIES.map((v) => ({ page: "venue" as Page, caseId: v.id })),
   ...C.cases.items.map((i) => ({ page: "case" as Page, caseId: i.id })),
   ...MARKETS.flatMap((m) => [{ page: "market" as Page, caseId: m.lang }, ...m.pages.map((lp) => ({ page: "market" as Page, caseId: `${m.lang}/${lp.slug}` }))]),
   { page: "thanks", caseId: null },

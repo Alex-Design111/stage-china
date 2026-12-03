@@ -16,7 +16,7 @@ export const CASE_STORIES: Record<string, CaseStory> = {
     format: "Gala dinner",
     overview: [
       "A private gala dinner at the foot of a Great Wall gate tower, produced for an international corporate group visiting Beijing.",
-      "We turned the historic setting into a full show venue: a clear-roof marquee facing the tower, Chinese festive décor, a stage with LED screens and a programme of traditional performances through the night.",
+      "We turned the historic setting into a full show venue: a clear-roof marquee facing the tower, Chinese festive décor, a stage with LED screens and a programme of traditional performances through the night. Construction, set-up, rehearsals and catering were all completed, and the event itself held, within 24 hours.",
     ],
     scope: [
       "Venue sourcing and permits for a heritage site",
@@ -29,6 +29,7 @@ export const CASE_STORIES: Record<string, CaseStory> = {
     brief: "The closing gala of a multi-day incentive programme in Beijing for 250 top performers of an Italian telecommunications company, in October 2026. The client wanted one evening that would feel unmistakably Chinese and could only happen in Beijing.",
     challenge: "A heritage site is not an event venue. There was no hall, kitchen or power at the foot of the gate tower, and every element of the build had to respect the site's rules on structures, noise and timing. The show programme itself had to be submitted for approval by the authorities, and October nights by the Wall get cold, so 250 guests needed shelter without losing the view.",
     built: [
+      "We completed all works and held the event within 24 hours: marquee construction, set-up, technical rehearsals and catering, followed by the gala itself.",
       "We designed the evening around the gate tower itself. A clear-roof marquee faced the tower so guests could see the lit Wall from every table, with catering, power and back-of-house set up behind the scenes.",
       "The stage carried a wide LED screen framed by an LED surround shaped like the eaves of a Chinese roof, linking the technology to the architecture behind it. Lanterns, dragons and red-and-gold table design carried the theme through the room.",
       "The programme opened with a dragon dance and moved through cultural performances between courses, with an MC guiding the evening. Our team handled the site approvals, the performance approval, coach logistics from the hotel and the full technical production on the night.",
@@ -37,23 +38,23 @@ export const CASE_STORIES: Record<string, CaseStory> = {
   "wild-dining-yangshuo": {
     format: "Outdoor gala dinner",
     overview: [
-      "A long-table dinner on an open lawn among the karst peaks of Yangshuo, near Guilin.",
-      "We built the whole venue from scratch outdoors: chandelier arches over the tables, floral styling, power and lighting for the evening, and local performers in traditional costume.",
+      "A long-table dinner for 40 guests on an open lawn among the karst peaks of Yangshuo, near Guilin.",
+      "We built the whole venue from scratch outdoors: chandelier arches over the tables, floral styling, power and lighting for the evening, and local performers in traditional costume. Guests arrived by boat along a picturesque river, and the night ended with dancing around a bonfire surrounded by the iconic karst mountains.",
     ],
     scope: [
       "Outdoor venue sourcing and local approvals",
-      "Chandelier arches, long tables and floral design",
+      "Chandelier arches, long tables and floral design for 40 guests",
       "Power, lighting and sound for an open-air site",
-      "Local cultural performances",
-      "Catering coordination and on-site staff",
+      "National performances and a bonfire dance to close the night",
+      "Boat transfers, catering coordination and on-site staff",
     ],
     services: ["Destination and venue consulting", "Venue setup and décor", "Table setup and floral design", "Cultural shows and performances"],
-    brief: "A gala dinner for an incentive group visiting Guilin and Yangshuo in 2025, held outdoors among the karst mountains rather than in a hotel. The goal: a dinner guests would remember as the highlight of the trip.",
-    challenge: "An open lawn has nothing an event needs: no power, lighting, kitchen, shelter or toilets, and the group had to be brought in and out by coach. Weather in the region can turn quickly, so the whole set-up needed a back-up plan.",
+    brief: "A gala dinner for an incentive group of 40 guests visiting Guilin and Yangshuo in 2025, held outdoors among the karst mountains rather than in a hotel. The goal: a dinner guests would remember as the highlight of the trip.",
+    challenge: "An open lawn has nothing an event needs: no power, lighting, kitchen, shelter or toilets, and the group had to be brought to the site and back. Weather in the region can turn quickly, so the whole set-up needed a back-up plan.",
     built: [
       "We built a complete venue from scratch: long tables running across the lawn, chandelier arches overhead and floral styling that brought the landscape to the table.",
-      "Generators powered lighting designed for the moment the sun went down behind the peaks, along with sound for the programme. Local performers in traditional costume welcomed guests and performed during dinner.",
-      "We coordinated catering for an outdoor kitchen, on-site staff, transport for the group and a weather plan agreed in advance with the venue and local partners.",
+      "Generators powered lighting designed for the moment the sun went down behind the peaks, along with sound for the programme. Local performers in traditional costume welcomed guests and gave national performances during dinner. After dinner, the evening ended with guests dancing around a bonfire, surrounded by the iconic karst mountains.",
+      "We coordinated catering for an outdoor kitchen, on-site staff, boat transfers for the group along a picturesque river and a weather plan agreed in advance with the venue and local partners.",
     ],
   },
   "gala-40-hongkong": {
@@ -74,7 +75,7 @@ export const CASE_STORIES: Record<string, CaseStory> = {
   "gala-1000-beijing": {
     format: "Gala dinner",
     overview: [
-      "A themed gala dinner for 1,000 guests in a Beijing hotel ballroom.",
+      "A themed gala dinner for 1,000 guests in a Beijing hotel ballroom, held the day after a 1,000-delegate conference in the same venue.",
       "Red lanterns, giant fans and a wide LED stage set the scene for a full evening show, with stage, lighting and screens built to work for every table in the room.",
     ],
     scope: [
@@ -85,9 +86,10 @@ export const CASE_STORIES: Record<string, CaseStory> = {
       "Technical crew on site",
     ],
     services: ["Event concept and theming", "Scenography and stage design", "LED screens and projection", "Show control and direction"],
-    brief: "A themed gala dinner for 1,000 guests in a Beijing hotel ballroom, part of a large corporate programme in 2026. The evening needed to entertain a full ballroom and keep a tight schedule of speeches, dinner service and show.",
-    challenge: "At this scale, the risk is that the back of the room sees nothing and feels nothing. Every table needed a clear view of the stage and screens, the show had to fit around service for 1,000 guests, and the décor had to fill a vast ballroom without blocking sightlines.",
+    brief: "A themed gala dinner for 1,000 guests in a Beijing hotel ballroom, on the second day of a large corporate programme in 2026, in the same hotel venue that had hosted the 1,000-delegate conference the day before. The evening needed to entertain a full ballroom and keep a tight schedule of speeches, dinner service and show.",
+    challenge: "At this scale, the risk is that the back of the room sees nothing and feels nothing. Every table needed a clear view of the stage and screens, the show had to fit around service for 1,000 guests, and the décor had to fill a vast ballroom without blocking sightlines. And because the conference had used the same space the day before, the whole venue had to be turned around within 24 hours.",
     built: [
+      "Within 24 hours we completely reorganised the space, from the conference set-up of the day before to a full gala ballroom with stage, lighting, décor and table layout.",
       "We designed a wide stage with LED screens sized for the depth of the room, so guests at the far tables saw the same show as those at the front. Lighting and screen content changed through the evening, from welcome to dinner to party.",
       "Red lanterns and giant fans gave the ballroom a strong Chinese theme, placed high and along the walls to keep sightlines open. Table design followed the same palette.",
       "A show caller ran the programme from a written cue list, timing performances, speeches and videos around the kitchen's service, with our technical crew on site from build to load-out.",
@@ -126,7 +128,7 @@ export const CASE_STORIES: Record<string, CaseStory> = {
   "gala-400-shanghai": {
     format: "Gala dinner",
     overview: [
-      "A gala dinner for 400 guests at the Shanghai Convention Center.",
+      "A gala dinner for 400 guests at the iconic Shanghai Exhibition Center, part of a series of events that began with a conference at 1933 Shanghai and ended with a party with a breathtaking view of the Shanghai skyline.",
       "Long candlelit tables, chandeliers and warm architectural lighting gave the colonnaded hall a classic, elegant atmosphere for the evening programme.",
     ],
     scope: [
@@ -142,7 +144,7 @@ export const CASE_STORIES: Record<string, CaseStory> = {
     format: "Conference",
     overview: [
       "A large-scale corporate conference for 1,000 delegates in Beijing.",
-      "We delivered a wide stage with LED screens, broadcast-style lighting and a technical team running a full day of plenary sessions.",
+      "We delivered a wide stage with LED screens, broadcast-style lighting and a technical team running a full day of plenary sessions. The next day the same venue hosted the gala dinner, so we reorganised the whole space within 24 hours.",
     ],
     scope: [
       "Stage design and build for a 1,000-seat hall",
@@ -152,12 +154,13 @@ export const CASE_STORIES: Record<string, CaseStory> = {
       "Guest registration and staff",
     ],
     services: ["Scenography and stage design", "LED screens and projection", "Show control and direction", "Guest registration system"],
-    brief: "A full-day corporate conference for 1,000 delegates in Beijing in 2026, with plenary sessions on a single main stage.",
+    brief: "A full-day corporate conference for 1,000 delegates in Beijing in 2026, with plenary sessions on a single main stage. It was day one of a two-day programme: the gala dinner followed on day two in the same venue.",
     challenge: "A room of 1,000 people needs the stage, screens and sound to work equally well from the front row to the back wall, for an entire day. Sessions had to start on time with quick speaker changeovers, and registration had to move 1,000 delegates into the hall smoothly.",
     built: [
       "We designed and built a wide stage with large LED screens and broadcast-style lighting, so speakers looked sharp on screen and in the room.",
       "Our technical team ran sound, playback and show control through every session, with a show caller managing speakers, videos and transitions to the minute.",
       "Event branding, signage, registration and staff guided delegates from arrival to their seats, and kept breaks and returns to the hall on schedule.",
+      "After the last session, we reorganised the entire space for the next day's gala dinner within 24 hours.",
     ],
   },
   "event-80th-floor-beijing": {
@@ -193,7 +196,7 @@ export const CASE_STORIES: Record<string, CaseStory> = {
   "conference-400-shanghai": {
     format: "Conference",
     overview: [
-      "A conference for 400 delegates at 1933 Shanghai, a landmark Art Deco venue.",
+      "A conference for 400 delegates at 1933 Shanghai, a landmark Art Deco venue, opening a series of events that continued with a gala dinner at the iconic Shanghai Exhibition Center and a party with a breathtaking view of the Shanghai skyline.",
       "The venue's dome and steel structure were lit as part of the stage design, with screens, sound and staging fitted into a historic building.",
     ],
     scope: [
@@ -204,7 +207,7 @@ export const CASE_STORIES: Record<string, CaseStory> = {
       "Technical crew on site",
     ],
     services: ["Venue sourcing and booking", "Scenography and stage design", "Sound, lighting and video", "On-site technical support"],
-    brief: "A conference for 400 delegates in Shanghai in 2025. The venue was chosen for its character, and the sessions still needed the technical quality of a purpose-built hall.",
+    brief: "A conference for 400 delegates in Shanghai in 2025, the first of a series of events: the conference at 1933 Shanghai, a gala dinner at the Shanghai Exhibition Center and a party facing the Shanghai skyline. The venue was chosen for its character, and the sessions still needed the technical quality of a purpose-built hall.",
     challenge: "1933 Shanghai, a former municipal abattoir built in 1933, is an Art Deco landmark of concrete ramps, bridges and a central dome. As a heritage building it limits what can be fixed to its structure, and its concrete spaces needed careful sound and lighting design to work for a full day of presentations.",
     built: [
       "We made the building part of the stage design: architectural lighting picked out the dome and steel structure, so the venue itself became the backdrop.",

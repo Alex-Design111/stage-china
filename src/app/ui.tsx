@@ -284,6 +284,8 @@ const FOCUS: Record<string, string> = {
   "/assets/projects/great-wall-gala-beijing-1.jpg": "50% 60%",
   "/assets/projects/gala-40-hongkong-2.jpg": "50% 42%",
   "/assets/content/great-wall-gala-setup-aerial.jpg": "50% 50%",
+  "/assets/venues/shanghai-yan-garden.jpg": "50% 75%",
+  "/assets/venues/shanghai-amanyangyun.jpg": "50% 55%",
 };
 
 export function Picture({ src, alt, sizes = "100vw", className, loading = "lazy", draggable, style }: {

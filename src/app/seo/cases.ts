@@ -10,7 +10,7 @@ export type CaseMeta = {
 
 export const CASE_META: Record<string, CaseMeta> = {
   "great-wall-gala-beijing": { slug: "great-wall-gala-dinner-beijing", title: "Great Wall Gala Dinner for 250 Guests, Beijing", service: "gala-dinners", city: "beijing", updated: "2026-12-01" },
-  "wild-dining-yangshuo": { slug: "outdoor-gala-dinner-yangshuo", title: "Outdoor Gala Dinner Among Yangshuo's Karst Peaks", service: "gala-dinners", city: null, updated: "2026-12-01" },
+  "wild-dining-yangshuo": { slug: "outdoor-gala-dinner-yangshuo", title: "Outdoor Gala Dinner for 40 in Yangshuo's Karst Peaks", service: "gala-dinners", city: null, updated: "2026-12-01" },
   "gala-40-hongkong": { slug: "rooftop-gala-dinner-hong-kong", title: "Rooftop Gala Dinner for 40, Hong Kong Skyline", service: "gala-dinners", city: "shenzhen-hong-kong", updated: "2026-12-01" },
   "gala-1000-beijing": { slug: "gala-dinner-1000-guests-beijing", title: "Themed Gala Dinner for 1,000 Guests, Beijing", service: "gala-dinners", city: "beijing", updated: "2026-12-01" },
   "conference-1000-beijing": { slug: "conference-1000-delegates-beijing", title: "Corporate Conference for 1,000 Delegates, Beijing", service: "conferences", city: "beijing", updated: "2026-12-01" },
@@ -18,7 +18,7 @@ export const CASE_META: Record<string, CaseMeta> = {
   "skyline-party-beijing": { slug: "skyline-party-beijing", title: "Rooftop Party with Skyline Views, Beijing", service: "events", city: "beijing", updated: "2026-12-01" },
   "event-80th-floor-beijing": { slug: "event-80th-floor-beijing", title: "Party for 200 on the 80th Floor, Beijing", service: "events", city: "beijing", updated: "2026-12-01" },
   "dinner-200-beijing": { slug: "themed-dinner-beijing", title: "Themed Corporate Dinner for 200 Guests, Beijing", service: "gala-dinners", city: "beijing", updated: "2026-12-01" },
-  "gala-400-shanghai": { slug: "gala-dinner-shanghai-convention-center", title: "Gala Dinner for 400 at Shanghai Convention Center", service: "gala-dinners", city: "shanghai", updated: "2026-12-01" },
+  "gala-400-shanghai": { slug: "gala-dinner-shanghai-convention-center", title: "Gala Dinner for 400 at Shanghai Exhibition Center", service: "gala-dinners", city: "shanghai", updated: "2026-12-01" },
   "conference-400-shanghai": { slug: "conference-1933-shanghai", title: "400-Delegate Conference at 1933 Shanghai", service: "conferences", city: "shanghai", updated: "2026-12-01" },
   "conference-100-shanghai": { slug: "partner-conference-shanghai", title: "Partner Conference for 100 Delegates, Shanghai", service: "conferences", city: "shanghai", updated: "2026-12-01" },
   "tech-pavilion": { slug: "medical-ai-exhibition-pavilion-shanghai", title: "260 m² Medical AI Exhibition Pavilion, Shanghai", service: "exhibition-stands", city: "shanghai", updated: "2026-12-01" },

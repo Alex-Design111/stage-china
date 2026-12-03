@@ -6,12 +6,13 @@ import type { ReactNode } from "react";
 import type { ContentType } from "./content";
 import { IMGS } from "./images";
 import { Accordion, CaseCard, EndingSection, Picture, PointGrid, TitleRow } from "./ui";
-import { casePath, servicePath, cityPath, guidePath, SUPPORT_PATH, crumbsFor, type Route } from "./routes";
+import { casePath, servicePath, cityPath, guidePath, SUPPORT_PATH, VENUES_PATH, venuePath, venueTitle, crumbsFor, type Route } from "./routes";
 import { SERVICES, SERVICES_HUB, PROCESS, serviceById } from "./seo/services";
 import { CITIES, cityById } from "./seo/cities";
 import { SUPPORT } from "./seo/support";
 import { GUIDES, GUIDES_HUB, guideById } from "./seo/guides";
-import type { Faq, TextBlock } from "./seo/types";
+import { VENUE_CITIES, VENUES_HUB, venueCityById, venuesForCityPage } from "./seo/venues";
+import type { Faq, TextBlock, Venue } from "./seo/types";
 
 type Click = (fn: () => void) => (e: React.MouseEvent) => void;
 export type NavProps = { c: ContentType; go: (path: string) => void; linkClick: Click; toContact: () => void };
@@ -281,8 +282,12 @@ export function CityPage({ id, nav }: { id: string; nav: NavProps }) {
         <div className="mt-5 lg:mt-10"><BlockColumns dark={false} blocks={city.blocks} cols={2} /></div>
       </Slide>
       <Slide dark label="Venues">
-        <HeadRow dark title="Venues we use" intro={`The kinds of venues we work with in ${city.name}, and what each is best for.`} />
+        <HeadRow dark title="Venues we use" intro={`The kinds of venues we work with in ${city.name}, and what each is best for.`}
+          action={venuesForCityPage(city.id).length === 1
+            ? <a href={venuePath(venuesForCityPage(city.id)[0].id)} onClick={nav.linkClick(() => nav.go(venuePath(venuesForCityPage(city.id)[0].id)))} className={BTN}>See the venues</a>
+            : undefined} />
         <div className="mt-5 lg:mt-10"><PointGrid dark items={city.venues.map((v) => ({ h: v.name, p: v.note }))} /></div>
+        {venuesForCityPage(city.id).length > 1 && <LinkRow dark nav={nav} links={venuesForCityPage(city.id).map((v) => ({ label: `Event venues in ${v.city}`, path: venuePath(v.id) }))} />}
       </Slide>
       {office && (
         <Slide dark={false} label={`Our ${city.name} team`}>
@@ -365,6 +370,7 @@ export function GuidePage({ id, nav }: { id: string; nav: NavProps }) {
   const related = [
     ...g.services.map((sid) => ({ label: serviceById(sid)!.name, path: servicePath(sid) })),
     ...g.cities.map((cid) => ({ label: `Event production in ${cityById(cid)!.name}`, path: cityPath(cid) })),
+    ...(g.venues ?? []).map((vid) => ({ label: `Event venues in ${venueCityById(vid)!.city}`, path: venuePath(vid) })),
   ];
   // two blocks per screen, white and black in turn
   const pairs: TextBlock[][] = [];
@@ -397,6 +403,92 @@ export function GuidePage({ id, nav }: { id: string; nav: NavProps }) {
       </Slide>
       <CasesSection ids={g.cases} nav={nav} dark={!nextDark} title="From our cases" />
       <EndingSection c={nav.c} dark={nextDark} />
+    </main>
+  );
+}
+
+// ── Venues: /venues and /venues/<id> ─────────────────────
+// One card per venue: a photo (or a quiet name plate until one arrives), where, what it is, size when known,
+// why it stands out; a link when we've produced an event there
+function VenueGrid({ venues, dark, nav }: { venues: Venue[]; dark: boolean; nav: NavProps }) {
+  const wide = venues.length > 6;
+  const cols = wide ? "lg:grid-cols-4" : "lg:grid-cols-3";
+  const muted = dark ? "text-white/60" : "text-black/60";
+  const photoH = wide ? "h-[clamp(56px,calc((100svh-620px)/2),140px)]" : "h-[clamp(60px,calc((100svh-600px)/2),160px)]";
+  return (
+    <ul className={`grid grid-cols-1 sm:grid-cols-2 ${cols} gap-x-6 lg:gap-x-8 gap-y-5 lg:gap-y-6`}>
+      {venues.map((v) => (
+        <li key={v.name}>
+          <div className={`relative cut-sm overflow-hidden ${photoH} ${dark ? "bg-zinc-900" : "bg-[#F0EDE6]"}`}>
+            {v.photo
+              ? <Picture src={v.photo} alt={v.photoAlt ?? v.name} sizes={wide ? "(min-width: 1024px) 25vw, 50vw" : "(min-width: 1024px) 33vw, 50vw"} className="absolute inset-0 w-full h-full object-cover" />
+              : <span aria-hidden="true" className={`display absolute inset-0 flex items-end p-3 lg:p-4 leading-[0.95] ${dark ? "text-white/15" : "text-black/10"}`}
+                  style={{ fontSize: "clamp(1.1rem, 2vw, 1.9rem)" }}>{v.zh ?? v.name}</span>}
+          </div>
+          <div className="mt-2.5 lg:mt-3">
+            {v.area && <p className={`text-[11px] lg:text-[12px] font-bold ${muted}`}>{v.area}</p>}
+            <h3 className="mt-0.5 text-[15px] lg:text-[16px] font-bold leading-tight">
+              {v.name}{v.zh && <span lang="zh" className={`ml-1.5 text-[12px] font-normal ${muted}`}>{v.zh}</span>}
+            </h3>
+            <p className={`mt-1 text-[12px] lg:text-[13px] leading-snug ${muted}`}>{v.about}</p>
+            {v.size && <p className="mt-1 text-[11px] lg:text-[12px] font-bold" style={{ color: "var(--signal)" }}>{v.size}</p>}
+            {v.caseId && (
+              <a href={casePath(v.caseId)} onClick={nav.linkClick(() => nav.go(casePath(v.caseId!)))}
+                className="mt-1 inline-block text-[11px] lg:text-[12px] font-bold underline underline-offset-4 decoration-[color:var(--signal)] decoration-2 hover:text-[color:var(--signal)]">Our event here</a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function VenuesHubPage({ nav }: { nav: NavProps }) {
+  const route: Route = { page: "venues", caseId: null };
+  return (
+    <main id="main-content">
+      <PageHero route={route} nav={nav} h1={VENUES_HUB.h1} intro={VENUES_HUB.intro} image={VENUES_HUB.image} imageAlt={VENUES_HUB.imageAlt} />
+      <Slide dark={false} label="Choose a city">
+        <HeadRow dark={false} title="Choose a city" intro="Each list groups the venues by type, with sizes where we have them and links to the events we've produced there." />
+        <div className="mt-5 lg:mt-10"><Tiles nav={nav} cols={4} items={VENUE_CITIES.map((v) => ({ href: venuePath(v.id), title: v.city, image: v.image, alt: v.imageAlt }))} /></div>
+        <LinkRow dark={false} nav={nav} links={CITIES.map((c) => ({ label: `Event production in ${c.name}`, path: cityPath(c.id) }))} />
+      </Slide>
+      <EndingSection c={nav.c} dark />
+    </main>
+  );
+}
+
+export function VenueCityPage({ id, nav }: { id: string; nav: NavProps }) {
+  const v = venueCityById(id);
+  if (!v) return null;
+  const route: Route = { page: "venue", caseId: id };
+  const city = cityById(v.cityPage)!;
+  const n = v.groups.length; // sections after the hero: groups, notes, cases, questions, contact
+  const others = VENUE_CITIES.filter((x) => x.id !== id).map((x) => ({ label: `Event venues in ${x.city}`, path: venuePath(x.id) }));
+  const related = [
+    { label: `Event production in ${city.name}`, path: cityPath(city.id) },
+    ...(v.guide ? [{ label: guideById(v.guide)!.title, path: guidePath(v.guide) }] : []),
+    ...others,
+  ];
+  return (
+    <main id="main-content">
+      <PageHero route={route} nav={nav} h1={venueTitle(v.id)} intro={v.intro} image={v.image} imageAlt={v.imageAlt} />
+      {v.groups.map((g, i) => (
+        <Slide key={g.h} dark={i % 2 === 1} label={g.h}>
+          <HeadRow dark={i % 2 === 1} title={g.h} intro={g.intro} />
+          <div className="mt-5 lg:mt-10"><VenueGrid venues={g.venues} dark={i % 2 === 1} nav={nav} /></div>
+        </Slide>
+      ))}
+      <Slide dark={n % 2 === 1} label="Planning notes">
+        <HeadRow dark={n % 2 === 1} title={`Booking a venue in ${v.city}`}
+          intro="We are independent of these venues. We check dates and rules, book the space and produce the event in it."
+          action={<a href="#contact" onClick={nav.linkClick(nav.toContact)} className={BTN}>{nav.c.ending.briefCta}</a>} />
+        <div className="mt-5 lg:mt-10"><PointGrid dark={n % 2 === 1} items={v.notes} /></div>
+        <LinkRow dark={n % 2 === 1} nav={nav} links={related} />
+      </Slide>
+      <CasesSection ids={v.cases} nav={nav} dark={n % 2 === 0} title={`Our events in ${v.city === "Shenzhen" ? "Shenzhen and Hong Kong" : v.city}`} />
+      <FaqSection faq={v.faq} dark={n % 2 === 1} />
+      <EndingSection c={nav.c} dark={n % 2 === 0} />
     </main>
   );
 }

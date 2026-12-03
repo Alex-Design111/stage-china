@@ -30,12 +30,12 @@ const click = (fn: () => void) => (e: React.MouseEvent) => {
   e.preventDefault(); fn();
 };
 
-const CITY_LINKS = CITIES.map((ct) => ({ label: ct.name, path: cityPath(ct.id) }));
+const CITY_LINKS = [...CITIES.map((ct) => ({ label: ct.name, path: cityPath(ct.id) })), { label: "Event venues", path: "/venues" }];
 const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
 
 // Which menu item the current page belongs to
 function isCurrent(path: string, current: string) {
-  if (path === "cities") return current.startsWith("/event-production-");
+  if (path === "cities") return current.startsWith("/event-production-") || current.startsWith("/venues");
   if (path === "/portfolio") return current === "/portfolio" || current.startsWith("/cases/");
   if (path === "/services") return current === "/services" || current.startsWith("/services/");
   return current === path;

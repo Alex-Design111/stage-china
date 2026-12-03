@@ -98,7 +98,7 @@ export const RU: Market = {
     standTag: "Стенд",
     items: [
       { id: "great-wall-gala-beijing", title: "Гала-ужин у Великой стены", sub: "Пекин, 250 гостей, 2026" },
-      { id: "wild-dining-yangshuo", title: "Гала-ужин среди гор Яншо", sub: "Яншо, 2025" },
+      { id: "wild-dining-yangshuo", title: "Гала-ужин среди гор Яншо", sub: "Яншо, 40 гостей, 2025" },
       { id: "gala-1000-beijing", title: "Гала-ужин на 1 000 гостей", sub: "Пекин, 2026" },
       { id: "conference-1000-beijing", title: "Конференция на 1 000 делегатов", sub: "Пекин, 2026" },
       { id: "conference-400-shanghai", title: "Конференция в 1933 Shanghai", sub: "Шанхай, 400 делегатов, 2025" },
@@ -109,7 +109,7 @@ export const RU: Market = {
     title: "Где мы работаем",
     intro: "Офисы в Шанхае, Пекине, Шэньчжэне и Гонконге. Мероприятия по всему Китаю, от Яншо до Великой стены.",
     items: [
-      { h: "Шанхай", p: "Главный офис и креативный центр. Набережная Бунд, арт-пространства West Bund, залы отелей и выставочные центры.", image: IMG.shanghai, alt: "Историческое здание в Шанхае с арками в красной подсветке на гала-вечере", key: "city:shanghai" },
+      { h: "Шанхай", p: "Главный офис и креативный центр. Набережная Бунд, арт-пространства West Bund, залы отелей и выставочные центры.", image: IMG.shanghai, alt: "Шанхайский выставочный центр в красной подсветке на гала-вечере", key: "city:shanghai" },
       { h: "Пекин", p: "Великая стена, исторические площадки и большие залы для гала-ужинов и конференций на 1 000+ гостей.", image: IMG.beijing, alt: "Сцена с золотыми драконами у надвратной башни Великой стены", key: "city:beijing" },
       { h: "Шэньчжэнь и Гонконг", p: "Команда Южного Китая с местными сотрудниками, говорящими на кантонском: крыши и круизы в Гонконге, площадки и шоурумы в Шэньчжэне.", image: IMG.south, alt: "Столы у панорамных окон с видом на ночную гавань Виктория", key: "city:shenzhen-hong-kong" },
     ],
@@ -229,7 +229,7 @@ export const IT: Market = {
     standTag: "Stand",
     items: [
       { id: "great-wall-gala-beijing", title: "Cena di gala alla Grande Muraglia", sub: "Pechino, 250 ospiti, 2026" },
-      { id: "wild-dining-yangshuo", title: "Cena di gala tra i monti di Yangshuo", sub: "Yangshuo, 2025" },
+      { id: "wild-dining-yangshuo", title: "Cena di gala tra i monti di Yangshuo", sub: "Yangshuo, 40 ospiti, 2025" },
       { id: "gala-1000-beijing", title: "Cena di gala per 1.000 ospiti", sub: "Pechino, 2026" },
       { id: "conference-1000-beijing", title: "Conferenza per 1.000 delegati", sub: "Pechino, 2026" },
       { id: "conference-400-shanghai", title: "Conferenza al 1933 Shanghai", sub: "Shanghai, 400 delegati, 2025" },
@@ -240,7 +240,7 @@ export const IT: Market = {
     title: "Dove lavoriamo",
     intro: "Uffici a Shanghai, Pechino, Shenzhen e Hong Kong. Eventi in tutta la Cina, da Yangshuo alla Grande Muraglia.",
     items: [
-      { h: "Shanghai", p: "Sede principale e centro creativo. Il Bund, gli spazi d'arte del West Bund, le sale degli hotel e i centri espositivi.", image: IMG.shanghai, alt: "Edificio storico di Shanghai con le arcate illuminate di rosso per una gala", key: "city:shanghai" },
+      { h: "Shanghai", p: "Sede principale e centro creativo. Il Bund, gli spazi d'arte del West Bund, le sale degli hotel e i centri espositivi.", image: IMG.shanghai, alt: "Lo Shanghai Exhibition Center illuminato di rosso per una gala", key: "city:shanghai" },
       { h: "Pechino", p: "La Grande Muraglia, luoghi storici e grandi sale per gala e conferenze per oltre 1.000 ospiti.", image: IMG.beijing, alt: "Palco con draghi dorati davanti a una torre della Grande Muraglia", key: "city:beijing" },
       { h: "Shenzhen e Hong Kong", p: "Il team della Cina meridionale, con collaboratori locali che parlano cantonese: terrazze e crociere a Hong Kong, location e showroom a Shenzhen.", image: IMG.south, alt: "Tavoli davanti alle vetrate con vista notturna sul porto di Victoria", key: "city:shenzhen-hong-kong" },
     ],

@@ -9,7 +9,7 @@ import { MARKETS, marketPage } from "./seo/markets";
 import { LocalPageView } from "./LocalPage";
 import { CasePage } from "./CasePage";
 import { TeamPage } from "./TeamPage";
-import { ServicesHubPage, ServicePage, CityPage, SupportPage, GuidesHubPage, GuidePage, ThanksPage, type NavProps } from "./InfoPages";
+import { ServicesHubPage, ServicePage, CityPage, SupportPage, GuidesHubPage, GuidePage, VenuesHubPage, VenueCityPage, ThanksPage, type NavProps } from "./InfoPages";
 import { SERVICES } from "./seo/services";
 import { CITIES } from "./seo/cities";
 import { trackPageView, trackContactClick } from "./analytics";
@@ -17,7 +17,7 @@ import { animateScrollTo, useSectionPaging } from "./smoothScroll";
 import { parsePath, routePath, seoFor, jsonLdFor, casePath, servicePath, cityPath, SUPPORT_PATH, SITE_ORIGIN, type Seo, type Route } from "./routes";
 
 // Pages that show one item (its id sits in caseId)
-const DETAIL: Page[] = ["case", "service", "city", "guide", "market"];
+const DETAIL: Page[] = ["case", "service", "city", "guide", "venue", "market"];
 
 
 // Which background sits under the top menu: "hero" (video), "dark" or "light"
@@ -297,6 +297,8 @@ export default function App({ initialPath }: { initialPath?: string }) {
       {page === "support" && <SupportPage nav={nav} />}
       {page === "guides" && <GuidesHubPage nav={nav} />}
       {page === "guide" && caseId && <GuidePage key={caseId} id={caseId} nav={nav} />}
+      {page === "venues" && <VenuesHubPage nav={nav} />}
+      {page === "venue" && caseId && <VenueCityPage key={caseId} id={caseId} nav={nav} />}
       {page === "thanks" && <ThanksPage nav={nav} />}
 
       {/* ── RUSSIAN AND ITALIAN LANDING PAGES ──────────── */}
