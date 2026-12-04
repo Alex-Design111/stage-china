@@ -412,16 +412,17 @@ export function GuidePage({ id, nav }: { id: string; nav: NavProps }) {
 // why it stands out; a link when we've produced an event there
 function VenueGrid({ venues, dark, nav }: { venues: Venue[]; dark: boolean; nav: NavProps }) {
   const wide = venues.length > 6;
-  const cols = wide ? "lg:grid-cols-4" : "lg:grid-cols-3";
+  const four = wide || venues.length === 4;
+  const cols = four ? "lg:grid-cols-4" : "lg:grid-cols-3";
   const muted = dark ? "text-white/60" : "text-black/60";
-  const photoH = wide ? "h-[clamp(56px,calc((100svh-620px)/2),140px)]" : "h-[clamp(60px,calc((100svh-600px)/2),160px)]";
+  const photoH = wide ? "h-[clamp(52px,calc((100svh-632px)/2),140px)]" : "h-[clamp(60px,calc((100svh-600px)/2),160px)]";
   return (
     <ul className={`grid grid-cols-1 sm:grid-cols-2 ${cols} gap-x-6 lg:gap-x-8 gap-y-5 lg:gap-y-6`}>
       {venues.map((v) => (
         <li key={v.name}>
           <div className={`relative cut-sm overflow-hidden ${photoH} ${dark ? "bg-zinc-900" : "bg-[#F0EDE6]"}`}>
             {v.photo
-              ? <Picture src={v.photo} alt={v.photoAlt ?? v.name} sizes={wide ? "(min-width: 1024px) 25vw, 50vw" : "(min-width: 1024px) 33vw, 50vw"} className="absolute inset-0 w-full h-full object-cover" />
+              ? <Picture src={v.photo} alt={v.photoAlt ?? v.name} sizes={four ? "(min-width: 1024px) 25vw, 50vw" : "(min-width: 1024px) 33vw, 50vw"} className="absolute inset-0 w-full h-full object-cover" />
               : <span aria-hidden="true" className={`display absolute inset-0 flex items-end p-3 lg:p-4 leading-[0.95] ${dark ? "text-white/15" : "text-black/10"}`}
                   style={{ fontSize: "clamp(1.1rem, 2vw, 1.9rem)" }}>{v.zh ?? v.name}</span>}
           </div>
