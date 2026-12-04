@@ -3,7 +3,13 @@ import { useState } from "react";
 import type { ContentType } from "./content";
 import { IMGS } from "./images";
 import { CASE_STORIES } from "./caseStories";
-import { casePath, servicePath, cityPath } from "./routes";
+import { casePath, servicePath, cityPath, venuePath, guidePath } from "./routes";
+import { venuesForCityPage } from "./seo/venues";
+import { guideById } from "./seo/guides";
+
+// One planning guide per case: the city's venue guide for galas and events, otherwise the guide for the format
+const GUIDE_BY_SERVICE: Record<string, string> = { "gala-dinners": "chinese-cultural-performances-for-corporate-events", conferences: "how-to-plan-a-corporate-event-in-china", events: "product-launch-china", "exhibition-stands": "canton-fair-exhibition-stand", "av-technical": "event-permits-china", "shows-entertainment": "chinese-cultural-performances-for-corporate-events" };
+const VENUE_GUIDE: Record<string, string> = { shanghai: "event-venues-shanghai", beijing: "unique-event-venues-beijing" };
 import { CASE_META } from "./seo/cases";
 import { serviceById } from "./seo/services";
 import { cityById } from "./seo/cities";
@@ -39,6 +45,8 @@ export function CasePage({ c, id, openCase, openCases, go, linkClick }: {
   const meta = CASE_META[id];
   const service = meta ? serviceById(meta.service) : undefined;
   const city = meta?.city ? cityById(meta.city) : undefined;
+  const guideId = city && VENUE_GUIDE[city.id] && meta && ["gala-dinners", "events"].includes(meta.service) ? VENUE_GUIDE[city.id] : meta ? GUIDE_BY_SERVICE[meta.service] : undefined;
+  const guide = guideId ? guideById(guideId) : undefined;
   const [lightbox, setLightbox] = useState<number | null>(null);
   if (!item || !project) return null;
 
@@ -147,6 +155,14 @@ export function CasePage({ c, id, openCase, openCases, go, linkClick }: {
                     {city && (
                       <li><a href={cityPath(city.id)} onClick={linkClick(() => go(cityPath(city.id)))}
                         className="inline-block px-3 py-1.5 text-[12px] font-bold bg-black text-white hover:bg-[color:var(--signal)] hover:text-black transition-colors">{city.h1}</a></li>
+                    )}
+                    {city && venuesForCityPage(city.id).map((vc) => (
+                      <li key={vc.id}><a href={venuePath(vc.id)} onClick={linkClick(() => go(venuePath(vc.id)))}
+                        className="inline-block px-3 py-1.5 text-[12px] font-bold bg-black text-white hover:bg-[color:var(--signal)] hover:text-black transition-colors">Event venues in {vc.city}</a></li>
+                    ))}
+                    {guide && (
+                      <li><a href={guidePath(guide.id)} onClick={linkClick(() => go(guidePath(guide.id)))}
+                        className="inline-block px-3 py-1.5 text-[12px] font-bold bg-black text-white hover:bg-[color:var(--signal)] hover:text-black transition-colors">{guide.title}</a></li>
                     )}
                   </ul>
                 </>

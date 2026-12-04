@@ -82,7 +82,7 @@ export const C = {
       body: "A launch, a show or a night no one has done before. We'll build it.",
       cta: "Tell us your idea",
     },
-    secondary: "We also design exhibition stands for China's trade fairs.",
+    secondary: "We also design and build exhibition stands and pavilions for China's trade fairs.",
     secondaryLink: "See stand projects",
   },
 
@@ -147,8 +147,8 @@ export const C = {
     steps: [
       { title: "Brief", body: "We start with your people and your goals, not a template. A call, a brief and the right questions." },
       { title: "Concept", body: "Ideas, venues and a clear budget. You see the event before anything is built." },
-      { title: "Production", body: "Stage, AV, décor, artists, hotels and transfers, managed by one team with direct suppliers." },
-      { title: "Show day", body: "Our producers run the event on site, from load-in to the last guest leaving." },
+      { title: "Production", body: "Stage, AV, décor, artists, hotels and transfers, from suppliers we know and check before every job." },
+      { title: "Show day", body: "A technical rehearsal, a backup plan for weather and power, and our producers on site until the last guest leaves." },
       { title: "Wrap-up", body: "Photos, video and a final report. Then we're ready for the next one." },
     ],
   },
@@ -181,7 +181,7 @@ export const C = {
         items: [
           { name: "Event concept and theming" },
           { name: "Scenography and stage design" },
-          { name: "3D visualisation" },
+          { name: "3D visualisation on request" },
           { name: "Build and fabrication" },
           { name: "Venue setup and décor" },
           { name: "Photo zones and welcome areas" },
@@ -226,9 +226,9 @@ export const C = {
   // Until a case has one, the gallery shows a placeholder in dev mode only.
   // Search-facing text on the home page (SEO plan, 1 Dec 2026)
   homeSeo: {
-    h1: "Event production and on-site event support in China",
-    introTitle: "Event production and management in China",
-    intro: "Stagency China is an event production and event management company for international businesses in China. We plan, design, build and run gala dinners, conferences, launches, incentive events and exhibition stands in Shanghai, Beijing, Shenzhen, Hong Kong and across the country, with full DMC support from New Imagination DMC Group China for hotels, transport and programmes.",
+    h1: "Event agency in China: event production and on-site support",
+    introTitle: "Event agency in China for production and management",
+    intro: "Stagency China is an event agency in China for international businesses, handling event production and event management. We plan, design, build and run gala dinners, conferences, launches, incentive events and exhibition stands in Shanghai, Beijing, Shenzhen, Hong Kong and across the country, with full DMC support from New Imagination DMC Group China for hotels, transport and programmes.",
     support: {
       title: "Event support for agencies and planners",
       body: "Planning an event in China from abroad? We're your production partner in China: venues, suppliers, permits, staging, AV and on-site crew, with one producer reporting to you in English, Russian or Italian.",
@@ -239,7 +239,7 @@ export const C = {
     faq: [
       { q: "What does Stagency China do?", a: "We produce events in China for international companies: gala dinners, conferences, launches, incentive events and exhibition stands. One team handles planning, design, build, AV, shows and on-site crew." },
       { q: "Which cities do you work in?", a: "Our teams are based in Shanghai, Beijing, Shenzhen and Hong Kong, and we produce events wherever your programme goes in China, from Yangshuo to the Great Wall." },
-      { q: "Can you work with our agency or DMC?", a: "Yes. Many projects come from agencies and planners abroad. We produce your design or ours, report to you in your language, and never contact your client directly unless you ask us to." },
+      { q: "Can you work with our agency or DMC?", a: "Yes. Many projects come from agencies and planners abroad. We produce your design or ours, and report to you in your language at every step." },
       { q: "What size of events do you handle?", a: "We're not limited by scale: from private dinners to galas and conferences for 1,000 guests and more, with the same team and standards." },
       { q: "Which languages do you speak?", a: "Our team works in English, Russian, Italian and Chinese." },
     ],
@@ -323,7 +323,7 @@ export const C = {
         ],
       },
       {
-        id: "southern-china", title: "Southern China", tag: "Shenzhen & Hong Kong",
+        id: "southern-china", title: "Shenzhen & Hong Kong", tag: "Greater Bay Area",
         intro: "Based in Shenzhen and Hong Kong, covering the Greater Bay Area: Hong Kong, Macau, Shenzhen and Guangzhou. Local team members speak Cantonese. Project management, event design, production and logistics.",
         people: [
           { name: "Icey", full: "Icey Huang", role: "Vendor & Production Manager", photo: "/assets/team/icey.jpg" },
@@ -367,7 +367,7 @@ export const C = {
         budget: "Budget range",
         message: "About the event",
       },
-      formats: ["Gala dinner", "Conference", "Event or activity", "Exhibition stand", "Something else"],
+      formats: ["Gala dinner", "Conference", "Event or activity", "Exhibition stand", "Agency partnership", "Something else"],
       budgets: ["Under US$30,000", "US$30,000–100,000", "US$100,000–300,000", "Over US$300,000", "Not sure yet"],
       submit: "Send brief",
       sending: "Sending…",

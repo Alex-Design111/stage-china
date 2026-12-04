@@ -178,13 +178,13 @@ export function MarketPage({ c, m, onPromo, linkClick, go, openCases }: {
         <Slide dark id="guides" label={m.ui.guidesTitle}>
           <TitleRow title={m.ui.guidesTitle} size={H2} intro={m.ui.guidesIntro} dark />
           {/* a compact two-column list, so every guide fits on one screen */}
-          <ul className="mt-6 lg:mt-10 grid grid-cols-1 lg:grid-cols-2 gap-x-10">
+          <ul className={`mt-6 lg:mt-10 grid grid-cols-1 ${guides.length > 15 ? "sm:grid-cols-2 lg:grid-cols-4" : guides.length > 8 ? "sm:grid-cols-2 lg:grid-cols-3" : "lg:grid-cols-2"} gap-x-10`}>
             {guides.map((g) => (
               <li key={g.slug} className="border-t-2 border-white/30">
-                <a href={localPath(m, g)} onClick={linkClick(() => go(localPath(m, g)))} className="group flex items-start justify-between gap-6 py-3 lg:py-4">
+                <a href={localPath(m, g)} onClick={linkClick(() => go(localPath(m, g)))} className={`group flex items-start justify-between gap-6 py-3 ${guides.length > 15 ? "lg:py-2" : "lg:py-4"}`}>
                   <span className="min-w-0">
                     <span className="block text-[14px] lg:text-[17px] font-bold leading-tight group-hover:text-[color:var(--signal)] transition-colors">{g.nav}</span>
-                    <span className="mt-1 block text-[12px] lg:text-[13px] leading-relaxed text-white/60 line-clamp-1">{g.metaDescription}</span>
+                    {guides.length <= 8 && <span className="mt-1 block text-[12px] lg:text-[13px] leading-relaxed text-white/60 line-clamp-1">{g.metaDescription}</span>}
                   </span>
                   <span aria-hidden="true" className="shrink-0 mt-0.5 text-[16px] lg:text-[18px] transition-transform group-hover:translate-x-1">→</span>
                 </a>

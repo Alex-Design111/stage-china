@@ -114,7 +114,13 @@ const ORGANIZATION = {
   knowsLanguage: ["en", "ru", "it", "zh"],
   contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: "stagency@newimaginationdmc.com", telephone: "+8613074156537", availableLanguage: ["English", "Russian", "Italian", "Chinese"] }],
   parentOrganization: { "@type": "Organization", name: "New Imagination DMC Group China", url: "https://www.newimaginationdmc.com" },
-  sameAs: ["https://www.instagram.com/stagencychina/", "https://www.linkedin.com/company/stagencychina/"],
+  sameAs: [
+    "https://www.instagram.com/stagencychina/",
+    "https://www.linkedin.com/company/stagencychina/",
+    "https://clutch.co/profile/stagency-china",
+    "https://www.sortlist.com/agency/stagency-china",
+    "https://www.evintra.com/profile/22279/stagency-china-22279/33991/china",
+  ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Event production services in China",
@@ -173,7 +179,7 @@ function alternatesFor(key: string, en?: string): { lang: string; path: string }
 // Pages under /ru/… and /it/…
 function localSeo(mk: Market, lp: LocalPage): Seo {
   const path = localPath(mk, lp);
-  const section = { service: [mk.ui.services, "services"], city: [mk.ui.cities, "cities"], guide: [mk.ui.guides, "guides"], case: [mk.ui.cases, "cases"] }[lp.kind];
+  const section = { service: [mk.ui.services, "services"], city: [mk.ui.cities, "cities"], guide: [mk.ui.guides, "guides"], case: [mk.ui.cases, "cases"], venues: [mk.ui.cities, "cities"] }[lp.kind];
   const crumbs = {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [
@@ -204,6 +210,13 @@ function localSeo(mk: Market, lp: LocalPage): Seo {
     ld.push({
       "@context": "https://schema.org", "@type": "CreativeWork", name: lp.h1, description: lp.metaDescription, inLanguage: mk.lang,
       url: SITE_ORIGIN + path, creator: orgRef, image: (project?.gallery ?? [lp.image]).slice(0, 6).map(abs),
+    });
+  }
+  if (lp.kind === "venues" && lp.groups) {
+    const all = lp.groups.flatMap((g) => g.venues);
+    ld.push({
+      "@context": "https://schema.org", "@type": "ItemList", name: lp.h1, inLanguage: mk.lang, numberOfItems: all.length,
+      itemListElement: all.map((x, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Place", name: x.name, ...(x.zh ? { alternateName: x.zh } : {}), description: x.about, ...(x.photo ? { image: abs(x.photo) } : {}), address: { "@type": "PostalAddress", addressCountry: "CN" } } })),
     });
   }
   if (lp.faq?.length) ld.push(faqPage(lp.faq));
@@ -260,7 +273,7 @@ function seoForBase(r: Route): Seo {
       }
       return {
         title: `${meta.title} | Stagency`,
-        description: clip(lead),
+        description: meta.desc ?? clip(lead),
         path: casePath(id),
         image: project?.preview ? abs(project.preview) : DEFAULT_IMAGE,
         updated: meta.updated,
@@ -279,7 +292,7 @@ function seoForBase(r: Route): Seo {
         ...(l.name === "Dustin Chan" ? { affiliation: { "@type": "Organization", name: "New Imagination DMC China", url: "https://www.newimaginationdmc.com" } } : {}),
       }));
       return {
-        title: "Our Event Production Team in China | Stagency China",
+        title: "Our Event Agency Team in China | Stagency China",
         description: "Meet the Stagency China team: event producers, designers and project managers in Shanghai, Beijing, Shenzhen and Hong Kong, backed by New Imagination DMC.",
         path: "/team", image: DEFAULT_IMAGE, updated: "2026-12-01", jsonLd: [...people, ...bc],
       };
@@ -369,8 +382,8 @@ function seoForBase(r: Route): Seo {
       };
     default:
       return {
-        title: "Event Production & Management in China | Stagency China",
-        description: "Event production and management in China for international companies: galas, conferences and on-site support in Shanghai, Beijing, Shenzhen and Hong Kong.",
+        title: "Event Agency in China: Production & Management | Stagency China",
+        description: "Event agency in China for international companies: event production and management for galas, conferences and launches in Shanghai, Beijing, Shenzhen and Hong Kong.",
         path: "/", image: DEFAULT_IMAGE, updated: "2026-12-01", alternates: LANG_VERSIONS,
         jsonLd: [ORGANIZATION, WEBSITE, faqPage(C.homeSeo.faq)],
       };

@@ -256,7 +256,7 @@ export function ServicePage({ id, nav }: { id: string; nav: NavProps }) {
         <div className="mt-5 lg:mt-10"><RuledList dark items={s.handle} /></div>
       </Slide>
       <ProcessSection dark={false} />
-      <CasesSection ids={s.cases} nav={nav} dark title={`${s.name}: our cases`} links={cityLinks} />
+      <CasesSection ids={s.cases} nav={nav} dark title={`${s.name}: our cases`} links={[...cityLinks, ...(SERVICE_EXTRA[id] ?? [])]} />
       <FaqSection faq={s.faq} dark={false} />
       <Slide dark label="More services">
         <HeadRow dark title="More services"
@@ -267,6 +267,16 @@ export function ServicePage({ id, nav }: { id: string; nav: NavProps }) {
     </main>
   );
 }
+
+// Extra links from each service to the guides and venue pages that help plan it
+const SERVICE_EXTRA: Record<string, { label: string; path: string }[]> = {
+  "gala-dinners": [{ label: "Unique event venues", path: VENUES_PATH }, { label: "Chinese shows for gala dinners", path: guidePath("chinese-cultural-performances-for-corporate-events") }, { label: "Choosing a venue in Shanghai", path: guidePath("event-venues-shanghai") }],
+  conferences: [{ label: "Event venues in China", path: VENUES_PATH }, { label: "How to plan a corporate event in China", path: guidePath("how-to-plan-a-corporate-event-in-china") }, { label: "Event permits in China", path: guidePath("event-permits-china") }],
+  events: [{ label: "Unique event venues", path: VENUES_PATH }, { label: "How to organise a product launch", path: guidePath("product-launch-china") }, { label: "Best time for events in China", path: guidePath("best-time-for-events-in-china") }],
+  "av-technical": [{ label: "Event permits in China", path: guidePath("event-permits-china") }, { label: "Event support for agencies", path: SUPPORT_PATH }],
+  "shows-entertainment": [{ label: "Chinese cultural performances guide", path: guidePath("chinese-cultural-performances-for-corporate-events") }, { label: "Unique event venues", path: VENUES_PATH }],
+  "exhibition-stands": [{ label: "Stand at the Canton Fair", path: guidePath("canton-fair-exhibition-stand") }, { label: "Stand at CIIE Shanghai", path: guidePath("ciie-exhibition-stand") }, { label: "Event permits in China", path: guidePath("event-permits-china") }],
+};
 
 // ── City: /event-production-<id> ─────────────────────────
 export function CityPage({ id, nav }: { id: string; nav: NavProps }) {
@@ -339,7 +349,7 @@ export function SupportPage({ nav }: { nav: NavProps }) {
       </Slide>
       <ProcessSection dark title="How a project runs" />
       <CasesSection ids={SUPPORT.cases} nav={nav} dark={false} title="Events we've produced"
-        links={SERVICES.map((s) => ({ label: s.name, path: servicePath(s.id) }))} />
+        links={[...SERVICES.map((s) => ({ label: s.name, path: servicePath(s.id) })), { label: "Event venues", path: VENUES_PATH }, { label: "Event permits in China", path: guidePath("event-permits-china") }, { label: "How to plan an event in China", path: guidePath("how-to-plan-a-corporate-event-in-china") }]} />
       <FaqSection faq={SUPPORT.faq} dark />
       <EndingSection c={nav.c} />
     </main>
@@ -347,16 +357,22 @@ export function SupportPage({ nav }: { nav: NavProps }) {
 }
 
 // ── Guides hub: /guides ──────────────────────────────────
+const LAUNCH_FAIR_GUIDES = ["product-launch-china", "canton-fair-exhibition-stand", "ciie-exhibition-stand"];
 export function GuidesHubPage({ nav }: { nav: NavProps }) {
   const route: Route = { page: "guides", caseId: null };
   return (
     <main id="main-content">
       <PageHero route={route} nav={nav} h1={GUIDES_HUB.h1} intro={GUIDES_HUB.intro} image="/assets/content/themed-lantern-dinner.jpg" imageAlt="Long-table dinner under hanging lanterns in a themed Chinese restaurant" cta={false} />
-      <Slide dark={false} label="All guides">
-        <HeadRow dark={false} title="All guides" />
-        <div className="mt-5 lg:mt-10"><Tiles nav={nav} items={GUIDES.map((g) => ({ href: guidePath(g.id), title: g.title, image: g.image, alt: g.imageAlt }))} /></div>
+      <Slide dark={false} label="Planning guides">
+        <HeadRow dark={false} title="Planning guides" />
+        <div className="mt-5 lg:mt-10"><Tiles nav={nav} cols={4} items={GUIDES.filter((g) => !LAUNCH_FAIR_GUIDES.includes(g.id)).map((g) => ({ href: guidePath(g.id), title: g.title, image: g.image, alt: g.imageAlt }))} /></div>
+        <LinkRow dark={false} nav={nav} links={[{ label: "Unique event venues in China", path: VENUES_PATH }, ...VENUE_CITIES.map((x) => ({ label: `Event venues in ${x.city}`, path: venuePath(x.id) })), { label: "Event agency services", path: "/services" }]} />
       </Slide>
-      <EndingSection c={nav.c} dark />
+      <Slide dark label="Launches and trade fairs">
+        <HeadRow dark title="Launches and trade fairs" />
+        <div className="mt-5 lg:mt-10"><Tiles nav={nav} items={GUIDES.filter((g) => LAUNCH_FAIR_GUIDES.includes(g.id)).map((g) => ({ href: guidePath(g.id), title: g.title, image: g.image, alt: g.imageAlt }))} /></div>
+      </Slide>
+      <EndingSection c={nav.c} dark={false} />
     </main>
   );
 }
@@ -369,8 +385,10 @@ export function GuidePage({ id, nav }: { id: string; nav: NavProps }) {
   const date = new Date(g.updated + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const related = [
     ...g.services.map((sid) => ({ label: serviceById(sid)!.name, path: servicePath(sid) })),
-    ...g.cities.map((cid) => ({ label: `Event production in ${cityById(cid)!.name}`, path: cityPath(cid) })),
+    ...g.cities.map((cid) => ({ label: `Event agency in ${cityById(cid)!.name}`, path: cityPath(cid) })),
     ...(g.venues ?? []).map((vid) => ({ label: `Event venues in ${venueCityById(vid)!.city}`, path: venuePath(vid) })),
+    ...(g.venues?.length ? [] : [{ label: "Unique event venues in China", path: VENUES_PATH }]),
+    { label: "Event support for agencies", path: SUPPORT_PATH },
   ];
   // two blocks per screen, white and black in turn
   const pairs: TextBlock[][] = [];
@@ -390,9 +408,9 @@ export function GuidePage({ id, nav }: { id: string; nav: NavProps }) {
           <h2 className="display trim-cap" style={{ fontSize: H2_SIZE }}>Keep reading</h2>
           <div>
             <h3 className={`trim-cap text-[12px] lg:text-[13px] font-bold ${nextDark ? "text-white/55" : "text-black/55"}`}>More guides</h3>
-            <ul className="mt-4">
+            <ul className="mt-4 grid sm:grid-cols-2 gap-x-6">
               {GUIDES.filter((x) => x.id !== id).map((o) => (
-                <li key={o.id} className={`border-t-2 ${nextDark ? "border-white/40" : "border-black"} py-2 lg:py-2.5`}>
+                <li key={o.id} className={`border-t-2 ${nextDark ? "border-white/40" : "border-black"} py-1.5 lg:py-2`}>
                   <a href={guidePath(o.id)} onClick={nav.linkClick(() => nav.go(guidePath(o.id)))} className="text-[13px] lg:text-[15px] font-bold hover:text-[color:var(--signal)] transition-colors">{o.title}</a>
                 </li>
               ))}
@@ -410,7 +428,9 @@ export function GuidePage({ id, nav }: { id: string; nav: NavProps }) {
 // ── Venues: /venues and /venues/<id> ─────────────────────
 // One card per venue: a photo (or a quiet name plate until one arrives), where, what it is, size when known,
 // why it stands out; a link when we've produced an event there
-function VenueGrid({ venues, dark, nav }: { venues: Venue[]; dark: boolean; nav: NavProps }) {
+export function VenueGrid({ venues, dark, go, linkClick, caseHref = casePath, caseLabel = "Our event here" }: {
+  venues: Venue[]; dark: boolean; go: (p: string) => void; linkClick: Click; caseHref?: (id: string) => string; caseLabel?: string;
+}) {
   const wide = venues.length > 6;
   const four = wide || venues.length === 4;
   const cols = four ? "lg:grid-cols-4" : "lg:grid-cols-3";
@@ -434,8 +454,8 @@ function VenueGrid({ venues, dark, nav }: { venues: Venue[]; dark: boolean; nav:
             <p className={`mt-1 text-[12px] lg:text-[13px] leading-snug ${muted}`}>{v.about}</p>
             {v.size && <p className="mt-1 text-[11px] lg:text-[12px] font-bold" style={{ color: "var(--signal)" }}>{v.size}</p>}
             {v.caseId && (
-              <a href={casePath(v.caseId)} onClick={nav.linkClick(() => nav.go(casePath(v.caseId!)))}
-                className="mt-1 inline-block text-[11px] lg:text-[12px] font-bold underline underline-offset-4 decoration-[color:var(--signal)] decoration-2 hover:text-[color:var(--signal)]">Our event here</a>
+              <a href={caseHref(v.caseId)} onClick={linkClick(() => go(caseHref(v.caseId!)))}
+                className="mt-1 inline-block text-[11px] lg:text-[12px] font-bold underline underline-offset-4 decoration-[color:var(--signal)] decoration-2 hover:text-[color:var(--signal)]">{caseLabel}</a>
             )}
           </div>
         </li>
@@ -467,8 +487,11 @@ export function VenueCityPage({ id, nav }: { id: string; nav: NavProps }) {
   const n = v.groups.length; // sections after the hero: groups, notes, cases, questions, contact
   const others = VENUE_CITIES.filter((x) => x.id !== id).map((x) => ({ label: `Event venues in ${x.city}`, path: venuePath(x.id) }));
   const related = [
-    { label: `Event production in ${city.name}`, path: cityPath(city.id) },
+    { label: `Event agency in ${city.name}`, path: cityPath(city.id) },
     ...(v.guide ? [{ label: guideById(v.guide)!.title, path: guidePath(v.guide) }] : []),
+    { label: "Gala dinners", path: servicePath("gala-dinners") },
+    { label: "Corporate events", path: servicePath("events") },
+    { label: "Conferences", path: servicePath("conferences") },
     ...others,
   ];
   return (
@@ -477,7 +500,7 @@ export function VenueCityPage({ id, nav }: { id: string; nav: NavProps }) {
       {v.groups.map((g, i) => (
         <Slide key={g.h} dark={i % 2 === 1} label={g.h}>
           <HeadRow dark={i % 2 === 1} title={g.h} intro={g.intro} />
-          <div className="mt-5 lg:mt-10"><VenueGrid venues={g.venues} dark={i % 2 === 1} nav={nav} /></div>
+          <div className="mt-5 lg:mt-10"><VenueGrid venues={g.venues} dark={i % 2 === 1} go={nav.go} linkClick={nav.linkClick} /></div>
         </Slide>
       ))}
       <Slide dark={n % 2 === 1} label="Planning notes">

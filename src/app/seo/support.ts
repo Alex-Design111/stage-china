@@ -44,8 +44,8 @@ export const SUPPORT = {
       p: ["Itemised quotations and a production timeline with a tracked status for every item. We accept payments from abroad in different currencies."],
     },
     {
-      h: "Your client stays yours",
-      p: ["We work to your brief and never contact your client directly unless you ask us to."],
+      h: "Our own team on the ground",
+      p: ["Producers and technicians in Shanghai, Beijing, Shenzhen and Hong Kong, with interpreters and on-site technical support."],
     },
     {
       h: "Production plus DMC",
@@ -54,7 +54,7 @@ export const SUPPORT = {
   ] as TextBlock[],
   cases: ["great-wall-gala-beijing", "conference-1000-beijing", "gala-1000-beijing", "wild-dining-yangshuo"],
   faq: [
-    { q: "Do you work with agencies?", a: "Yes. Many of our projects come from agencies and planners abroad. We work to your brief, keep you informed at every step and never contact your client directly unless you ask us to." },
+    { q: "Do you work with agencies?", a: "Yes. Many of our projects come from agencies and planners abroad. We work to your brief, and keep you informed at every step." },
     { q: "Can you produce our creative design in China?", a: "Yes. Send us your designs and specifications; we source, build and run them locally, and flag anything that needs adapting to Chinese materials, venues or rules." },
     { q: "How do you price?", a: "Itemised quotations, line by line, so agencies can add their fee and present them to their client. We accept payments from abroad in different currencies." },
     { q: "Which languages do you work in?", a: "English, Russian, Italian and Chinese." },

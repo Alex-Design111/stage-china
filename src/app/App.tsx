@@ -288,7 +288,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
       )}
 
       {/* ── TEAM PAGE ──────────────────────────────────── */}
-      {page === "team" && <TeamPage c={c} />}
+      {page === "team" && <TeamPage c={c} nav={nav} />}
 
       {/* ── SERVICES, CITIES, EVENT SUPPORT, GUIDES ────── */}
       {page === "services" && <ServicesHubPage nav={nav} />}
@@ -572,7 +572,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
       )}
 
       {/* ── FOOTER ─────────────────────────────────────── */}
-      <footer data-bg="dark" className="snap-end bg-black text-white border-t border-white/15 px-6 lg:px-20 pt-16 lg:pt-20 pb-10">
+      <footer id="contacts" data-bg="dark" className="snap-end bg-black text-white border-t border-white/15 px-6 lg:px-20 pt-16 lg:pt-20 pb-10">
         <div className="max-w-[1360px] mx-auto">
           <div className="grid gap-10 md:gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.9fr_1fr]">
             <div>

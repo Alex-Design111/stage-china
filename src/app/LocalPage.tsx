@@ -6,14 +6,48 @@ import type { ContentType } from "./content";
 import { IMGS } from "./images";
 import { Accordion, CaseCard, EndingSection, ImageGallery, Picture, TitleRow, WeChatLink, withPartnerLink } from "./ui";
 import { casePath } from "./routes";
+import { VenueGrid } from "./InfoPages";
 import { localPath, pageByKey, type Market } from "./seo/markets";
 import type { LocalPage } from "./seo/local-types";
 
 type Click = (fn: () => void) => (e: React.MouseEvent) => void;
 const H2 = "clamp(1.7rem, 3.2vw, 3rem)";
 const BTN = "btn btn-brand cut-sm shrink-0 !py-3 !text-[12px] lg:!text-[13px]";
+const VENUE_CASE_LABEL: Record<string, string> = { ru: "Наше мероприятие здесь", it: "Il nostro evento qui" };
+const VENUE_NOTES_TITLE: Record<string, string> = { ru: "Как мы бронируем площадки", it: "Come prenotiamo le location" };
 const SVC_KEYS = ["svc:gala-dinners", "svc:conferences", "svc:events", "svc:av-technical", "svc:shows-entertainment", "svc:exhibition-stands"];
-const CITY_KEYS = ["city:shanghai", "city:beijing", "city:shenzhen-hong-kong"];
+const CITY_KEYS = ["city:shanghai", "city:beijing", "city:shenzhen-hong-kong", "city:guangzhou"];
+// Guides linked from each service and city page (keys shared by RU and IT; missing ones are skipped)
+const GUIDE_LINKS: Record<string, string[]> = {
+  "svc:gala-dinners": ["venues:shanghai", "venues:beijing", "guide:cultural-shows", "guide:chinese-new-year"],
+  "svc:conferences": ["guide:conferences-forums", "guide:planning", "guide:business-trip", "guide:permits"],
+  "svc:events": ["guide:team-building", "guide:product-launch", "guide:chinese-new-year", "guide:events-calendar-2027"],
+  "svc:av-technical": ["guide:product-launch", "guide:conferences-forums", "guide:permits"],
+  "svc:shows-entertainment": ["guide:cultural-shows", "guide:venues-shanghai"],
+  "svc:exhibition-stands": ["guide:trade-fair-steps", "guide:canton-fair-stand", "guide:ciie-stand", "guide:stand-shanghai", "guide:events-calendar-2027"],
+  "guide:trade-fair-steps": ["svc:exhibition-stands", "guide:canton-fair-stand", "guide:ciie-stand", "guide:events-calendar-2027"],
+  "guide:canton-fair-stand": ["svc:exhibition-stands", "guide:canton-fair", "city:guangzhou"],
+  "guide:ciie-stand": ["svc:exhibition-stands", "guide:stand-shanghai", "venues:shanghai"],
+  "guide:stand-shanghai": ["svc:exhibition-stands", "guide:ciie-stand", "city:shanghai", "venues:shanghai"],
+  "city:shanghai": ["venues:shanghai", "guide:venues-shanghai", "guide:events-calendar-2027", "guide:business-trip", "guide:choose-agency"],
+  "city:beijing": ["venues:beijing", "guide:venues-beijing", "guide:team-building", "guide:business-trip", "guide:choose-agency"],
+  "city:shenzhen-hong-kong": ["venues:shenzhen", "venues:hong-kong", "guide:canton-fair", "guide:business-trip", "guide:team-building", "guide:choose-agency"],
+  "city:guangzhou": ["guide:canton-fair", "guide:business-trip", "guide:events-calendar-2027"],
+  "venues:shanghai": ["city:shanghai", "guide:venues-shanghai", "venues:beijing", "guide:product-launch"],
+  "venues:shenzhen": ["city:shenzhen-hong-kong", "venues:hong-kong", "city:guangzhou", "guide:product-launch"],
+  "venues:hong-kong": ["city:shenzhen-hong-kong", "venues:shenzhen", "guide:canton-fair", "guide:team-building"],
+  "venues:beijing": ["city:beijing", "guide:venues-beijing", "venues:shanghai", "guide:team-building"],
+  "guide:venues-shanghai": ["venues:shanghai", "city:shanghai"],
+  "guide:venues-beijing": ["venues:beijing", "city:beijing"],
+  "guide:canton-fair": ["city:guangzhou", "guide:canton-fair-stand", "guide:business-trip", "svc:support"],
+  "guide:business-trip": ["guide:canton-fair", "svc:support", "venues:beijing"],
+  "guide:choose-agency": ["guide:agency-vs-dmc", "guide:event-brief", "svc:support", "venues:shanghai"],
+  "guide:agency-vs-dmc": ["guide:choose-agency", "guide:event-brief", "guide:business-trip", "svc:support"],
+  "guide:event-brief": ["guide:choose-agency", "guide:agency-vs-dmc", "guide:planning", "guide:events-calendar-2027"],
+  "guide:product-launch": ["venues:shanghai", "venues:beijing", "svc:av-technical"],
+  "guide:team-building": ["venues:beijing", "guide:business-trip"],
+  "svc:support": ["guide:choose-agency", "guide:agency-vs-dmc", "guide:event-brief", "guide:permits"],
+};
 
 function Slide({ dark, label, top = false, children }: { dark: boolean; label: string; top?: boolean; children: ReactNode }) {
   return (
@@ -98,7 +132,7 @@ function PageCards({ items, dark, go, linkClick, h }: {
 }
 
 export function Crumbs({ m, page, go, linkClick }: { m: Market; page: LocalPage; go: (p: string) => void; linkClick: Click }) {
-  const section = { service: [m.ui.services, "services"], city: [m.ui.cities, "cities"], guide: [m.ui.guides, "guides"], case: [m.ui.cases, "cases"] }[page.kind];
+  const section = { service: [m.ui.services, "services"], city: [m.ui.cities, "cities"], guide: [m.ui.guides, "guides"], case: [m.ui.cases, "cases"], venues: [m.ui.cities, "cities"] }[page.kind];
   const items = [{ name: m.ui.home, path: m.path }, { name: section[0], path: `${m.path}#${section[1]}` }];
   return (
     <nav aria-label="Breadcrumb" className="mb-4 lg:mb-6">
@@ -167,10 +201,11 @@ export function LocalPageView({ c, m, page, go, linkClick }: { c: ContentType; m
   const casesGrid = (ids: string[]) => (
     <div className="mt-6 lg:mt-10 grid grid-cols-1 sm:grid-cols-3 auto-rows-[clamp(140px,calc(100svh-420px),340px)] gap-3 lg:gap-5">{caseCards(ids.slice(0, 3))}</div>
   );
-  const serviceCards = SVC_KEYS.filter((k) => k !== page.key).map((k) => link(k)).filter(Boolean).map((x) => ({ path: x!.path, title: x!.page.nav, image: x!.page.image, alt: x!.page.imageAlt }));
+  const serviceCards = SVC_KEYS.filter((k) => k !== page.key).slice(0, 5).map((k) => link(k)).filter(Boolean).map((x) => ({ path: x!.path, title: x!.page.nav, image: x!.page.image, alt: x!.page.imageAlt }));
   const cityChips = CITY_KEYS.map((k) => link(k)).filter(Boolean).map((x) => ({ label: x!.page.nav, path: x!.path }));
   const serviceChips = SVC_KEYS.map((k) => link(k)).filter(Boolean).map((x) => ({ label: x!.page.nav, path: x!.path }));
   const guides = m.pages.filter((p) => p.kind === "guide" && p.key !== page.key);
+  const guideChips = (GUIDE_LINKS[page.key] ?? []).map((k) => link(k)).filter(Boolean).map((x) => ({ label: x!.page.nav, path: x!.path }));
   // guide text in slides of two sections (three in the first slide when the count is odd, so none stands alone)
   const groups: LocalPage["blocks"][] = [];
   { const b = page.blocks; let i = 0; if (b.length % 2 === 1 && b.length >= 3) { groups.push(b.slice(0, 3)); i = 3; } for (; i < b.length; i += 2) groups.push(b.slice(i, i + 2)); }
@@ -222,6 +257,33 @@ export function LocalPageView({ c, m, page, go, linkClick }: { c: ContentType; m
       )}
       {hero}
 
+      {page.kind === "venues" && page.groups && (
+        <>
+          {page.groups.map((g, i) => (
+            <Slide key={g.h} dark={i % 2 === 1} label={g.h}>
+              <TitleRow title={g.h} size={H2} intro={g.intro} dark={i % 2 === 1} />
+              <div className="mt-5 lg:mt-10">
+                <VenueGrid venues={g.venues} dark={i % 2 === 1} go={go} linkClick={linkClick}
+                  caseHref={(id) => link(`case:${id}`)?.path ?? casePath(id)} caseLabel={VENUE_CASE_LABEL[m.lang] ?? "Our event here"} />
+              </div>
+            </Slide>
+          ))}
+          <Slide dark={page.groups.length % 2 === 1} label={page.blocks[0]?.h ?? m.ui.more}>
+            <TitleRow title={VENUE_NOTES_TITLE[m.lang] ?? "Booking a venue"} size={H2} dark={page.groups.length % 2 === 1} action={brief} />
+            <div className="mt-5 lg:mt-10"><Columns blocks={page.blocks} dark={page.groups.length % 2 === 1} cols="lg:grid-cols-4" /></div>
+            <Chips links={[...guideChips, ...serviceChips.slice(0, 3)]} dark={page.groups.length % 2 === 1} go={go} linkClick={linkClick} />
+          </Slide>
+          {page.cases && (
+            <Slide dark={page.groups.length % 2 === 0} label={m.ui.related}>
+              <TitleRow title={m.ui.related} size={H2} dark={page.groups.length % 2 === 0} />
+              {casesGrid(page.cases)}
+            </Slide>
+          )}
+          {faq(page.groups.length % 2 === 1)}
+          <LocalEnding c={c} m={m} dark={page.groups.length % 2 === 0} />
+        </>
+      )}
+
       {page.kind === "service" && (
         <>
           <Slide dark={false} label={m.ui.expect}>
@@ -251,7 +313,7 @@ export function LocalPageView({ c, m, page, go, linkClick }: { c: ContentType; m
             <Slide dark label={m.ui.related}>
               <TitleRow title={m.ui.related} size={H2} dark />
               {casesGrid(page.cases)}
-              <Chips links={cityChips} dark go={go} linkClick={linkClick} />
+              <Chips links={[...cityChips, ...guideChips]} dark go={go} linkClick={linkClick} />
             </Slide>
           )}
           {faq(false)}
@@ -268,7 +330,7 @@ export function LocalPageView({ c, m, page, go, linkClick }: { c: ContentType; m
           <Slide dark={false} label={m.ui.aboutCity}>
             <TitleRow title={m.ui.aboutCity} size={H2} dark={false} />
             <div className="mt-5 lg:mt-10"><Columns blocks={page.blocks} dark={false} /></div>
-            <Chips links={serviceChips} dark={false} go={go} linkClick={linkClick} />
+            <Chips links={[...serviceChips, ...guideChips]} dark={false} go={go} linkClick={linkClick} />
           </Slide>
           {page.list && (
             <Slide dark label={page.list.title}>
@@ -311,6 +373,7 @@ export function LocalPageView({ c, m, page, go, linkClick }: { c: ContentType; m
                   ...["svc:gala-dinners", "svc:conferences"].map((k) => link(k)).filter(Boolean).map((x) => ({ path: x!.path, title: x!.page.nav, text: x!.page.intro, image: x!.page.image, alt: x!.page.imageAlt })),
                 ].slice(0, 3)} />
             </div>
+            <Chips links={guideChips} dark={afterGuide % 2 === 1} go={go} linkClick={linkClick} />
           </Slide>
           <LocalEnding c={c} m={m} dark={afterGuide % 2 === 0} />
         </>

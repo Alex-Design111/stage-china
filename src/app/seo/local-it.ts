@@ -1,7 +1,7 @@
 // Pagine italiane sotto /it/…: servizi, città, guide e progetti.
 // Regole di Alex: Hong Kong sempre insieme a Shenzhen; partner di produzione indipendente; nessun limite di scala;
 // nessuna promessa su interpreti o fusi orari; pagamenti solo come «accettiamo pagamenti dall'estero in diverse valute»;
-// gli stand li progettiamo (design), non li costruiamo; niente nomi di clienti né risultati inventati.
+// gli stand li progettiamo e costruiamo (dal 4.12.2026); niente nomi di clienti né risultati inventati.
 // Ingresso senza visto per i cittadini italiani verificato il 1 dicembre 2026: valido fino al 31 dicembre 2026.
 import type { LocalPage, LocalUi } from "./local-types";
 
@@ -31,11 +31,11 @@ export const IT_PAGES: LocalPage[] = [
     intro: "Cene di gala per aziende internazionali, dalla cena privata alla sala da ballo per oltre 1.000 ospiti. Curiamo tutta la serata: location, palco, décor, spettacolo, tecnica e staff.",
     image: "/assets/content/drum-show-gala-stage.jpg", imageAlt: "Percussionisti sul palco di una cena di gala davanti a uno schermo LED con lanterne",
     blocks: [
-      { h: "Una serata che sa di Cina", p: ["Il fascino cinese senza cliché: lanterne e draghi, spettacoli tradizionali e un palco moderno con schermi LED. Il concept lo mostriamo in 3D prima della firma del preventivo."] },
+      { h: "Una serata che sa di Cina", p: ["Il fascino cinese senza cliché: lanterne e draghi, spettacoli tradizionali e un palco moderno con schermi LED. Se serve, mostriamo il concept in 3D prima della firma del preventivo."] },
       { h: "Location che fanno la serata", p: ["Oltre alle sale degli hotel: luoghi storici, terrazze, spazi d'arte e location all'aperto. Per ognuna risolviamo in anticipo permessi, corrente, catering e trasporti."] },
       { h: "Spettacolo, décor e tecnica in un solo piano", p: ["Prenotiamo gli artisti direttamente e scriviamo una scaletta in cui show, cucina e interventi procedono al minuto."] },
     ],
-    list: { title: "Cosa comprende", items: ["Ricerca location e permessi", "Concept, tema e rendering 3D", "Palco, schermi LED, audio e luci", "Décor, mise en place e fiori", "Photo point e aree di benvenuto", "Spettacoli tradizionali, band, DJ e presentatori", "Menu, catering e bevande", "Scaletta, prove e staff in loco"] },
+    list: { title: "Cosa comprende", items: ["Ricerca location e permessi", "Concept e tema (3D su richiesta)", "Palco, schermi LED, audio e luci", "Décor, mise en place e fiori", "Photo point e aree di benvenuto", "Spettacoli tradizionali, band, DJ e presentatori", "Menu, catering e bevande", "Scaletta, prove e staff in loco"] },
     cases: ["great-wall-gala-beijing", "gala-1000-beijing", "wild-dining-yangshuo"],
     faq: [
       { q: "Quanto può essere grande una cena di gala?", a: "Non abbiamo limiti di scala: dalle cene private ai gala per 1.000 ospiti e oltre. I limiti li fissano la location e il budget." },
@@ -130,20 +130,21 @@ export const IT_PAGES: LocalPage[] = [
   },
   {
     kind: "service", slug: "stand-fieristici-in-cina", key: "svc:exhibition-stands", en: "/services/exhibition-stands", nav: "Stand fieristici",
-    metaTitle: "Progettazione di stand fieristici in Cina | Stagency",
-    metaDescription: "Concept e progettazione 3D di stand per aziende internazionali alle fiere in Cina: dallo stand di 50 m² al padiglione di 260 m².",
-    h1: "Progettazione di stand fieristici in Cina",
-    intro: "Concept e rendering 3D di stand per brand internazionali alle fiere in Cina, dallo stand prodotto di 50 m² al padiglione di 260 m². Progettiamo spazi che attirano i visitatori e lasciano al team lo spazio per gli incontri.",
+    metaTitle: "Progettazione e allestimento stand in Cina | Stagency",
+    metaDescription: "Progettazione e allestimento di stand e padiglioni alle fiere in Cina: costruzione e montaggio, spazio in fiera, consulenza, personale e 3D su richiesta.",
+    h1: "Progettazione e allestimento di stand fieristici in Cina",
+    intro: "Stand e padiglioni per brand internazionali alle fiere in Cina, dallo stand prodotto di 50 m² al padiglione di 260 m². Progettiamo, costruiamo e montiamo lo stand e vi aiutiamo con tutto il resto: spazio in fiera, consulenza, personale ed eventi.",
     image: "/assets/MF_1.jpg", imageAlt: "Rendering 3D di un padiglione di IA medica di 260 m²",
     blocks: [
       { h: "Un design che funziona in fiera", p: ["Uno stand ha pochi secondi per catturare lo sguardo dal corridoio e diversi giorni per lavorare per le vendite. Progettiamo per entrambe le cose."] },
-      { h: "Dal concept ai disegni approvati", p: ["Layout, luci, schermi, grafica e aree riunioni, tutto in 3D, così approvate lo stand prima della produzione."] },
-      { h: "Eventi attorno alla fiera", p: ["Ricevimenti, cene con i partner e presentazioni nei giorni di fiera li produciamo come eventi a sé."] },
+      { h: "Dal progetto allo stand finito", p: ["Se serve, vi mostriamo lo stand in 3D prima di ordinare i materiali. Prepariamo i disegni per l'approvazione dell'organizzatore, costruiamo lo stand, lo montiamo in fiera e lo smontiamo a fine manifestazione."] },
+      { h: "Tutto attorno allo stand", p: ["Vi aiutiamo a prenotare lo spazio nella fiera giusta, vi consigliamo su preparazione e regole dell'organizzatore e forniamo personale per lo stand e interpreti. Nei giorni di fiera organizziamo cene, ricevimenti e presentazioni."] },
     ],
-    list: { title: "Cosa comprende", items: ["Concept e layout", "Rendering 3D", "Design di luci e schermi", "Aree demo e riunioni", "Branding e grafica", "Eventi nei giorni di fiera"] },
+    list: { title: "Cosa comprende", items: ["Concept e layout (3D su richiesta)", "Costruzione di stand e padiglioni", "Montaggio e smontaggio", "Luci, schermi e grafica", "Disegni e approvazioni", "Spazio in fiera e consulenza", "Personale e interpreti", "Eventi nei giorni di fiera"] },
     cases: ["tech-pavilion", "conference-400-shanghai", "conference-1000-beijing"],
     faq: [
-      { q: "Costruite anche gli stand?", a: "Ci occupiamo del concept e della progettazione: layout, 3D, luci, schermi e grafica." },
+      { q: "Costruite anche gli stand?", a: "Sì. Progettiamo lo stand, lo costruiamo, lo montiamo in fiera e lo smontiamo dopo, occupandoci anche dei disegni e delle approvazioni richieste dall'organizzatore." },
+      { q: "Potete aiutarci a ottenere uno spazio in fiera?", a: "Sì. Vi aiutiamo a scegliere la fiera, prenotare lo spazio e preparare tutto ciò che chiede l'organizzatore. Forniamo anche personale per lo stand e interpreti." },
       { q: "In quali fiere lavorate?", a: "Nelle fiere di Shanghai, Pechino e di altre città cinesi." },
       { q: "Potete organizzare un ricevimento durante la fiera?", a: "Sì, è il nostro mestiere: cene, ricevimenti e presentazioni per gli ospiti della fiera." },
     ],
@@ -182,7 +183,7 @@ export const IT_PAGES: LocalPage[] = [
       { h: "Storia e grandi numeri", p: ["Pechino significa Grande Muraglia e luoghi storici per serate possibili solo qui, e grandi sale per gala e conferenze per oltre 1.000 ospiti."] },
       { h: "La nostra esperienza a Pechino", p: ["Una cena di gala per 250 ospiti ai piedi di una torre della Grande Muraglia, una cena a tema per 1.000 ospiti, una conferenza per 1.000 delegati, una festa all'80° piano."] },
     ],
-    list: { title: "Location", items: ["Grande Muraglia — tratti aperti agli eventi privati", "Cortili e ristoranti storici", "Sale degli hotel nel CBD", "Terrazze e lounge panoramiche", "Parco Olimpico e grandi sale"] },
+    list: { title: "Location", items: ["Grande Muraglia — tratti aperti agli eventi privati", "Cortili e ristoranti storici", "Sale degli hotel nel CBD", "Terrazze e lounge panoramiche", "Distretti d'arte e spazi industriali"] },
     cases: ["great-wall-gala-beijing", "gala-1000-beijing", "conference-1000-beijing"],
     faq: [
       { q: "Si può organizzare un evento privato alla Grande Muraglia?", a: "Sì, nei tratti e nelle location che lo consentono, con le autorizzazioni del sito e delle autorità. Abbiamo realizzato una cena per 250 ospiti ai piedi di una torre." },
@@ -194,9 +195,9 @@ export const IT_PAGES: LocalPage[] = [
   {
     kind: "city", slug: "eventi-a-shenzhen-e-hong-kong", key: "city:shenzhen-hong-kong", en: "/event-production-shenzhen-hong-kong", nav: "Shenzhen e Hong Kong",
     metaTitle: "Eventi a Shenzhen e Hong Kong | Stagency China",
-    metaDescription: "Organizzazione di eventi a Shenzhen e Hong Kong: cene in terrazza, crociere, conferenze e showroom. Il team Stagency China nella Cina meridionale.",
+    metaDescription: "Organizzazione di eventi a Shenzhen e Hong Kong: cene in terrazza, crociere, conferenze e showroom. Il team Stagency China di Shenzhen e Hong Kong.",
     h1: "Eventi a Shenzhen e Hong Kong",
-    intro: "Il nostro team della Cina meridionale ha base a Shenzhen e Hong Kong e segue eventi in tutta la Greater Bay Area con gli stessi standard di Shanghai e Pechino. Nel team ci sono collaboratori locali che parlano cantonese: la comunicazione con location e fornitori della regione è molto più efficiente.",
+    intro: "Il nostro team di Shenzhen e Hong Kong ha base in entrambe le città e segue eventi in tutta la Greater Bay Area con gli stessi standard di Shanghai e Pechino. Nel team ci sono collaboratori locali che parlano cantonese: la comunicazione con location e fornitori della regione è molto più efficiente.",
     image: "/assets/projects/gala-40-hongkong-2.jpg", imageAlt: "Tavoli apparecchiati davanti alle vetrate con vista notturna sul porto di Victoria",
     blocks: [
       { h: "Due città in un solo programma", p: ["Hong Kong per serate in terrazza, sale private dei ristoranti e crociere nel porto. Shenzhen per location moderne, showroom tecnologici, visite in fabbrica e grandi conferenze."] },
@@ -223,7 +224,7 @@ export const IT_PAGES: LocalPage[] = [
     image: "/assets/content/crew-building-gala-set.jpg", imageAlt: "Il team monta il palco e un ventaglio gigante per una cena di gala",
     blocks: [
       { h: "Sei mesi prima o più", p: ["Definite obiettivo, ospiti, budget e due o tre finestre di date, da verificare con le festività cinesi e le grandi fiere. Scegliete una o due città e coinvolgete subito un team di produzione locale: in un giorno vi dirà quali idee sono semplici, quali richiedono permessi e quali non funzionano."] },
-      { h: "Da quattro a sei mesi prima", p: ["Location e date si bloccano con contratto e acconto. In parallelo si sviluppa il concept, con rendering 3D, così tutti approvano la stessa immagine. Chiedete un preventivo dettagliato voce per voce. I permessi per luoghi storici, artisti stranieri, droni e fuochi d'artificio richiedono settimane."] },
+      { h: "Da quattro a sei mesi prima", p: ["Location e date si bloccano con contratto e acconto. In parallelo si sviluppa il concept, se serve con rendering 3D, così tutti approvano la stessa immagine. Chiedete un preventivo dettagliato voce per voce. I permessi per luoghi storici, artisti stranieri, droni e fuochi d'artificio richiedono settimane."] },
       { h: "Da due a tre mesi prima", p: ["Il cronoprogramma: ogni voce ha i suoi tempi di produzione e spedizione e una data di avvio limite. Si prenotano artisti, presentatori e tecnici, si definiscono i menu e la scaletta al minuto."] },
       { h: "L'ultimo mese e la settimana dell'evento", p: ["Numero definitivo di ospiti e tavoli, approvazione di grafica e contenuti per gli schermi. L'allestimento richiede di solito uno o due giorni, poi prova tecnica e prova generale con gli artisti. Durante l'evento lo show caller tiene i tempi."] },
       { h: "Ingresso in Cina", p: ["Fino al 31 dicembre 2026 i cittadini italiani possono entrare in Cina senza visto per soggiorni fino a 30 giorni per affari, turismo, visite a parenti e amici, scambi o transito. Per eventi nel 2027 verificate le regole aggiornate sul sito dell'Ambasciata della Repubblica Popolare Cinese. Hong Kong ha regole proprie."] },
@@ -283,7 +284,7 @@ export const IT_PAGES: LocalPage[] = [
   {
     kind: "guide", slug: "location-insolite-a-pechino", key: "guide:venues-beijing", en: "/guides/unique-event-venues-beijing", nav: "Location insolite a Pechino",
     metaTitle: "Location insolite per eventi a Pechino | Stagency China",
-    metaDescription: "Location per eventi aziendali a Pechino: la Grande Muraglia, terrazze panoramiche, distretti d'arte, cortili negli hutong e impianti olimpici.",
+    metaDescription: "Location per eventi aziendali a Pechino: la Grande Muraglia, terrazze panoramiche, distretti d'arte e cortili negli hutong.",
     h1: "Location insolite a Pechino, dalle terrazze alla Grande Muraglia",
     intro: "Pechino offre eventi che nessun'altra città può eguagliare, da una gala alla Grande Muraglia a una festa 80 piani sopra il CBD. Ecco le tipologie di location che usiamo per gruppi aziendali e incentive, e cosa comporta ciascuna.",
     image: "/assets/content/great-wall-gala-setup-aerial.jpg", imageAlt: "Vista aerea dell'allestimento di tavoli e palco con draghi accanto a una torre della Grande Muraglia",
@@ -292,7 +293,7 @@ export const IT_PAGES: LocalPage[] = [
       { h: "Terrazze e lounge dei grattacieli", p: ["Le torri del CBD hanno bar e lounge panoramiche, ideali per ricevimenti di benvenuto e feste fino a qualche centinaio di ospiti. Abbiamo realizzato una serata per 200 ospiti all'80° piano e una festa in terrazza con un'installazione luminosa cinetica. Verificate ascensori per ospiti e attrezzature e le regole su audio e allestimenti."] },
       { h: "Distretti d'arte", p: ["Il 798 Art District, in ex edifici industriali, ha gallerie e sale per lanci, mostre e serate creative. Come molte location industriali offre carattere e spazio, ma luci, arredi e catering vanno portati."] },
       { h: "Cortili e atmosfere tradizionali", p: ["Le case a corte restaurate negli hutong e i ristoranti tradizionali sono perfetti per cene intime e serate culturali per piccoli gruppi. Spesso si arriva a piedi o con piccoli mezzi lungo vicoli stretti: gli arrivi vanno pianificati."] },
-      { h: "Impianti olimpici e grandi location", p: ["Per eventi molto grandi ci sono gli impianti del Parco Olimpico, come lo Stadio nazionale e il Centro acquatico nazionale, e i grandi saloni degli hotel. A Pechino abbiamo realizzato una cena di gala per 1.000 ospiti e una conferenza per 1.000 delegati."] },
+      { h: "Grandi eventi", p: ["Una location insolita non è per forza piccola: spazi industriali come lo Shougang Park, i distretti d'arte e i grandi saloni degli hotel accolgono eventi per migliaia di ospiti. A Pechino abbiamo realizzato una cena di gala per 1.000 ospiti e una conferenza per 1.000 delegati."] },
       { h: "Da considerare a Pechino", p: [""], list: ["Durante i grandi eventi istituzionali la sicurezza aumenta: consegne, droni e autorizzazioni possono risentirne.", "Inverni freddi e secchi, primavere ventose e polverose: per gli esterni meglio maggio–giugno e settembre–ottobre.", "Evitate la Golden Week di inizio ottobre, con siti affollati e prezzi alti."] },
     ],
     faq: [

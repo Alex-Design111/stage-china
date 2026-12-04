@@ -2,10 +2,12 @@
 // One complete page each, written in the language (not machine-translated), following Alex's wording rules:
 // Hong Kong always with Shenzhen; a production partner (never "part of your team"); not limited by scale;
 // no interpreter or time-zone promises; payments only as "accepted from abroad in different currencies";
-// stands are designed, not built; industries only, no client names.
+// stands and pavilions: we design AND build (since 4 Dec 2026), plus space booking, consulting, staff; industries only, no client names.
 import type { Faq } from "./types";
 import type { LocalPage, LocalUi } from "./local-types";
 import { RU_PAGES, RU_UI } from "./local-ru";
+import { RU_GUIDES_DEC, RU_GUIDES_MORE, RU_PAGES_MORE, RU_STAND_PAGES } from "./local-ru-guides";
+import { RU_VENUE_PAGES } from "./local-ru-venues";
 import { IT_PAGES, IT_UI } from "./local-it";
 
 type Item = { h: string; p: string };
@@ -59,17 +61,17 @@ export const RU: Market = {
   path: "/ru",
   langName: "Русский",
   updated: "2026-12-01",
-  metaTitle: "Организация мероприятий в Китае | Stagency China",
+  metaTitle: "Организация мероприятий в Китае: ивент-агентство Stagency",
   metaDescription: "Продакшн и организация мероприятий в Китае: гала-ужины, конференции, шоу и техника в Шанхае, Пекине, Шэньчжэне и Гонконге. Общаемся на русском.",
   nav: { about: "О нас", services: "Услуги", cases: "Кейсы", cities: "Города", faq: "Вопросы", cta: "Обсудить проект" },
   hero: {
-    h1: "Организация и продакшн мероприятий в Китае",
+    h1: "Организация мероприятий в Китае: ивент-агентство с русскоязычной командой",
     sub: "Ведём проекты на русском языке, от идеи до последнего гостя",
     promo: "Смотреть промо",
   },
   about: {
     title: "Кто мы",
-    intro: "Stagency China — продакшн-команда New Imagination DMC Group China, DMC-компании из Шанхая. Мы организуем мероприятия в Китае для международных компаний, агентств и частных клиентов: от идеи и 3D-визуализации до техники, шоу и работы на площадке.",
+    intro: "Stagency China — продакшн-команда New Imagination DMC Group China, DMC-компании из Шанхая. Мы организуем мероприятия в Китае для международных компаний, агентств и частных клиентов: от идеи и концепции до техники, шоу и работы на площадке.",
     imageAlt: "Команда Stagency China на сцене гала-ужина у Великой стены в Пекине",
     points: [
       { h: "Продакшн и DMC вместе", p: "Сцена, техника и шоу, а также отели, трансферы и программа: один план и одна смета." },
@@ -87,7 +89,7 @@ export const RU: Market = {
       { h: "Корпоративные события", p: "Вечеринки, запуски продуктов, тимбилдинги и активации в необычных местах.", image: IMG.events, alt: "Кинетическая световая инсталляция над гостями вечеринки", key: "svc:events" },
       { h: "Техника и AV", p: "Звук, свет, LED, спецэффекты и шоу-контроль с репетициями до начала мероприятия.", image: IMG.av, alt: "Бальный зал отеля с фермой световых приборов, LED-сценой и боковыми экранами", key: "svc:av-technical" },
       { h: "Шоу и артисты", p: "Китайские традиционные шоу, акробаты, танец льва и дракона, группы, DJ и ведущие.", image: IMG.shows, alt: "Воздушная гимнастка на кольце перед красно-золотым LED-экраном", key: "svc:shows-entertainment" },
-      { h: "Выставочные стенды", p: "Концепция и 3D-дизайн стендов для выставок в Китае.", image: IMG.stands, alt: "3D-визуализация павильона медицинского ИИ площадью 260 м²", key: "svc:exhibition-stands" },
+      { h: "Выставочные стенды", p: "Дизайн и застройка стендов и павильонов, бронирование площади и персонал.", image: IMG.stands, alt: "3D-визуализация павильона медицинского ИИ площадью 260 м²", key: "svc:exhibition-stands" },
     ],
   },
   cases: {
@@ -111,7 +113,7 @@ export const RU: Market = {
     items: [
       { h: "Шанхай", p: "Главный офис и креативный центр. Набережная Бунд, арт-пространства West Bund, залы отелей и выставочные центры.", image: IMG.shanghai, alt: "Шанхайский выставочный центр в красной подсветке на гала-вечере", key: "city:shanghai" },
       { h: "Пекин", p: "Великая стена, исторические площадки и большие залы для гала-ужинов и конференций на 1 000+ гостей.", image: IMG.beijing, alt: "Сцена с золотыми драконами у надвратной башни Великой стены", key: "city:beijing" },
-      { h: "Шэньчжэнь и Гонконг", p: "Команда Южного Китая с местными сотрудниками, говорящими на кантонском: крыши и круизы в Гонконге, площадки и шоурумы в Шэньчжэне.", image: IMG.south, alt: "Столы у панорамных окон с видом на ночную гавань Виктория", key: "city:shenzhen-hong-kong" },
+      { h: "Шэньчжэнь и Гонконг", p: "Команда в Шэньчжэне и Гонконге с местными сотрудниками, говорящими на кантонском: крыши и круизы в Гонконге, площадки и шоурумы в Шэньчжэне.", image: IMG.south, alt: "Столы у панорамных окон с видом на ночную гавань Виктория", key: "city:shenzhen-hong-kong" },
     ],
   },
   process: {
@@ -119,10 +121,10 @@ export const RU: Market = {
     step: "Шаг",
     steps: [
       { h: "Бриф и звонок", p: "Вы рассказываете о цели, гостях, датах и бюджете. Мы задаём вопросы, которые влияют на стоимость." },
-      { h: "Концепция и 3D", p: "Предлагаем концепцию, варианты площадок и 3D-визуализацию сцены, зала и ключевых моментов." },
+      { h: "Концепция", p: "Предлагаем концепцию и варианты площадок, а при необходимости — 3D-визуализацию сцены и зала." },
       { h: "Подробная смета", p: "Каждая позиция отдельной строкой, от сцены до бейджей, с вариантами и альтернативами." },
       { h: "График производства", p: "У каждой позиции свои сроки, крайняя дата запуска и статус, который мы отслеживаем до площадки." },
-      { h: "Команда на площадке", p: "Продюсеры, техники и персонал ведут монтаж, репетиции и шоу и остаются до последнего гостя." },
+      { h: "Команда на площадке", p: "Техническая репетиция, запасной план на погоду и питание, продюсеры на площадке до последнего гостя." },
     ],
   },
   clients: {
@@ -135,7 +137,7 @@ export const RU: Market = {
       { h: "Частные клиенты", p: "Частные праздники и мероприятия в Китае с тем же уровнем продакшна." },
     ],
     points: [
-      { h: "Ваш клиент остаётся вашим", p: "Работаем по вашему брифу и не связываемся с вашим клиентом напрямую без вашей просьбы." },
+      { h: "Своя команда в Китае", p: "Продюсеры и техники в Шанхае, Пекине, Шэньчжэне и Гонконге, переводчики и техподдержка на русском." },
       { h: "Оплата из-за рубежа", p: "Принимаем оплату из-за рубежа в разных валютах." },
       { h: "Один продюсер", p: "Один контакт ведёт проект от первой сметы до демонтажа." },
       { h: "Продакшн и DMC", p: "Отели, трансферы и программа поездки — вместе с New Imagination DMC Group China." },
@@ -149,10 +151,10 @@ export const RU: Market = {
     { value: "1 000", label: "Гостей на самом крупном мероприятии" },
   ],
   faq: [
-    { q: "Чем занимается Stagency China?", a: "Мы организуем и продюсируем мероприятия в Китае: гала-ужины, конференции, корпоративные события и шоу, а также проектируем выставочные стенды. Одна команда отвечает за планирование, дизайн, технику, артистов и работу на площадке." },
+    { q: "Чем занимается Stagency China?", a: "Мы организуем и продюсируем мероприятия в Китае: гала-ужины, конференции, корпоративные события и шоу, а также проектируем и строим выставочные стенды. Одна команда отвечает за планирование, дизайн, технику, артистов и работу на площадке." },
     { q: "В каких городах вы работаете?", a: "Наши команды находятся в Шанхае, Пекине, Шэньчжэне и Гонконге, а мероприятия мы проводим по всему Китаю." },
     { q: "Какого масштаба мероприятия вы проводите?", a: "Мы не ограничены масштабом: от частных ужинов до гала-вечеров и конференций на 1 000 гостей и больше." },
-    { q: "Работаете ли вы с агентствами и частными клиентами?", a: "Да. Многие проекты приходят от агентств и DMC из-за рубежа: работаем по вашему брифу и не связываемся с вашим клиентом без вашей просьбы. Частные праздники делаем с тем же уровнем продакшна." },
+    { q: "Работаете ли вы с агентствами и частными клиентами?", a: "Да. Многие проекты приходят от агентств и DMC из-за рубежа: работаем по вашему брифу и стандартам и держим вас в курсе на каждом этапе. Частные праздники делаем с тем же уровнем продакшна." },
     { q: "На каком языке мы будем общаться?", a: "Наша команда работает на русском, английском, итальянском и китайском языках." },
     { q: "Можно ли оплатить из-за рубежа?", a: "Да. Мы принимаем оплату из-за рубежа в разных валютах по подробной смете." },
   ],
@@ -169,7 +171,7 @@ export const RU: Market = {
     title: "Расскажите о мероприятии",
     intro: "Достаточно нескольких деталей. Мы вернёмся с первыми идеями и диапазоном бюджета.",
     fields: { name: "Ваше имя", email: "Email", company: "Компания", phone: "WhatsApp, Telegram или телефон", city: "Город", dates: "Даты", guests: "Количество гостей", format: "Формат", budget: "Бюджет", message: "О мероприятии" },
-    formats: ["Гала-ужин", "Конференция", "Мероприятие или активность", "Выставочный стенд", "Другое"],
+    formats: ["Гала-ужин", "Конференция", "Мероприятие или активность", "Выставочный стенд", "Партнёрство для агентства", "Другое"],
     budgets: ["До US$30 000", "US$30 000–100 000", "US$100 000–300 000", "Более US$300 000", "Пока не знаю"],
     submit: "Отправить бриф",
     sending: "Отправляем…",
@@ -180,7 +182,7 @@ export const RU: Market = {
     close: "Закрыть",
   },
   ui: RU_UI,
-  pages: RU_PAGES,
+  pages: [...RU_PAGES, ...RU_PAGES_MORE, ...RU_VENUE_PAGES, ...RU_GUIDES_MORE, ...RU_STAND_PAGES, ...RU_GUIDES_DEC],
 };
 
 export const IT: Market = {
@@ -200,7 +202,7 @@ export const IT: Market = {
   },
   about: {
     title: "Chi siamo",
-    intro: "Stagency China è il team di produzione eventi di New Imagination DMC Group China, DMC con sede a Shanghai. Organizziamo eventi in Cina per aziende internazionali, agenzie e clienti privati: dall'idea e dai rendering 3D alla tecnica, agli show e al team in loco.",
+    intro: "Stagency China è il team di produzione eventi di New Imagination DMC Group China, DMC con sede a Shanghai. Organizziamo eventi in Cina per aziende internazionali, agenzie e clienti privati: dall'idea e dal concept alla tecnica, agli show e al team in loco.",
     imageAlt: "Il team di Stagency China sul palco della cena di gala alla Grande Muraglia, a Pechino",
     points: [
       { h: "Produzione e DMC insieme", p: "Palco, tecnica e show, ma anche hotel, transfer e programma: un solo piano e un solo preventivo." },
@@ -218,7 +220,7 @@ export const IT: Market = {
       { h: "Eventi aziendali", p: "Feste, lanci di prodotto, team building e attivazioni in luoghi inaspettati.", image: IMG.events, alt: "Installazione luminosa cinetica sopra gli ospiti di una festa", key: "svc:events" },
       { h: "Tecnica e AV", p: "Audio, luci, LED, effetti speciali e regia, con prove prima dell'apertura delle porte.", image: IMG.av, alt: "Sala di un hotel con americana di teste mobili, palco LED e schermi laterali", key: "svc:av-technical" },
       { h: "Show e intrattenimento", p: "Spettacoli tradizionali cinesi, acrobati, danza del leone e del drago, band, DJ e presentatori.", image: IMG.shows, alt: "Acrobata al cerchio aereo davanti a uno schermo LED rosso e oro", key: "svc:shows-entertainment" },
-      { h: "Stand fieristici", p: "Concept e progettazione 3D di stand per le fiere in Cina.", image: IMG.stands, alt: "Rendering 3D di un padiglione di IA medica di 260 m²", key: "svc:exhibition-stands" },
+      { h: "Stand fieristici", p: "Progettazione e allestimento di stand e padiglioni, spazio in fiera e personale.", image: IMG.stands, alt: "Rendering 3D di un padiglione di IA medica di 260 m²", key: "svc:exhibition-stands" },
     ],
   },
   cases: {
@@ -242,7 +244,7 @@ export const IT: Market = {
     items: [
       { h: "Shanghai", p: "Sede principale e centro creativo. Il Bund, gli spazi d'arte del West Bund, le sale degli hotel e i centri espositivi.", image: IMG.shanghai, alt: "Lo Shanghai Exhibition Center illuminato di rosso per una gala", key: "city:shanghai" },
       { h: "Pechino", p: "La Grande Muraglia, luoghi storici e grandi sale per gala e conferenze per oltre 1.000 ospiti.", image: IMG.beijing, alt: "Palco con draghi dorati davanti a una torre della Grande Muraglia", key: "city:beijing" },
-      { h: "Shenzhen e Hong Kong", p: "Il team della Cina meridionale, con collaboratori locali che parlano cantonese: terrazze e crociere a Hong Kong, location e showroom a Shenzhen.", image: IMG.south, alt: "Tavoli davanti alle vetrate con vista notturna sul porto di Victoria", key: "city:shenzhen-hong-kong" },
+      { h: "Shenzhen e Hong Kong", p: "Il team di Shenzhen e Hong Kong, con collaboratori locali che parlano cantonese: terrazze e crociere a Hong Kong, location e showroom a Shenzhen.", image: IMG.south, alt: "Tavoli davanti alle vetrate con vista notturna sul porto di Victoria", key: "city:shenzhen-hong-kong" },
     ],
   },
   process: {
@@ -250,10 +252,10 @@ export const IT: Market = {
     step: "Fase",
     steps: [
       { h: "Brief e call", p: "Ci raccontate obiettivo, ospiti, date e budget. Noi facciamo le domande che incidono sul prezzo." },
-      { h: "Concept e 3D", p: "Proponiamo un concept, le location possibili e rendering 3D del palco, della sala e dei momenti chiave." },
+      { h: "Concept", p: "Proponiamo un concept e le location possibili e, se serve, rendering 3D del palco e della sala." },
       { h: "Preventivo dettagliato", p: "Ogni voce su una riga separata, dal palco ai badge, con opzioni e alternative." },
       { h: "Cronoprogramma", p: "Ogni voce ha i suoi tempi, una data di avvio limite e uno stato che seguiamo fino alla consegna." },
-      { h: "Team in loco", p: "Producer, tecnici e staff gestiscono allestimento, prove e show, e restano fino all'ultimo ospite." },
+      { h: "Team in loco", p: "Prova tecnica, un piano B per meteo e corrente, e i nostri producer in loco fino all'ultimo ospite." },
     ],
   },
   clients: {
@@ -266,7 +268,7 @@ export const IT: Market = {
       { h: "Clienti privati", p: "Feste ed eventi privati in Cina con lo stesso livello di produzione." },
     ],
     points: [
-      { h: "Il vostro cliente resta vostro", p: "Lavoriamo sul vostro brief e non contattiamo mai il vostro cliente direttamente, salvo vostra richiesta." },
+      { h: "Il nostro team in Cina", p: "Producer e tecnici a Shanghai, Pechino, Shenzhen e Hong Kong, con interpreti e assistenza tecnica in loco." },
       { h: "Pagamenti dall'estero", p: "Accettiamo pagamenti dall'estero in diverse valute." },
       { h: "Un solo producer", p: "Un unico referente segue il progetto dal primo preventivo allo smontaggio." },
       { h: "Produzione e DMC", p: "Hotel, transfer e programma del viaggio insieme a New Imagination DMC Group China." },
@@ -280,10 +282,10 @@ export const IT: Market = {
     { value: "1.000", label: "Ospiti al nostro evento più grande" },
   ],
   faq: [
-    { q: "Di cosa si occupa Stagency China?", a: "Organizziamo e produciamo eventi in Cina: cene di gala, conferenze, eventi aziendali e show, e progettiamo stand fieristici. Un solo team si occupa di pianificazione, design, tecnica, artisti e gestione in loco." },
+    { q: "Di cosa si occupa Stagency China?", a: "Organizziamo e produciamo eventi in Cina: cene di gala, conferenze, eventi aziendali e show, e progettiamo e realizziamo stand fieristici. Un solo team si occupa di pianificazione, design, tecnica, artisti e gestione in loco." },
     { q: "In quali città lavorate?", a: "I nostri team sono a Shanghai, Pechino, Shenzhen e Hong Kong, e realizziamo eventi in tutta la Cina." },
     { q: "Che dimensioni hanno gli eventi che gestite?", a: "Non abbiamo limiti di scala: dalle cene private ai gala e alle conferenze per 1.000 ospiti e oltre." },
-    { q: "Lavorate con agenzie e clienti privati?", a: "Sì. Molti progetti arrivano da agenzie e DMC dall'estero: lavoriamo sul vostro brief e non contattiamo il vostro cliente senza una vostra richiesta. Per gli eventi privati offriamo lo stesso livello di produzione." },
+    { q: "Lavorate con agenzie e clienti privati?", a: "Sì. Molti progetti arrivano da agenzie e DMC dall'estero: lavoriamo sul vostro brief e sui vostri standard e vi aggiorniamo a ogni fase. Per gli eventi privati offriamo lo stesso livello di produzione." },
     { q: "In che lingua comunicheremo?", a: "Il nostro team lavora in italiano, inglese, russo e cinese." },
     { q: "Si può pagare dall'estero?", a: "Sì. Accettiamo pagamenti dall'estero in diverse valute, sulla base di un preventivo dettagliato." },
   ],
@@ -300,7 +302,7 @@ export const IT: Market = {
     title: "Raccontateci il vostro evento",
     intro: "Bastano pochi dettagli. Torneremo da voi con le prime idee e una stima del budget.",
     fields: { name: "Nome", email: "Email", company: "Azienda", phone: "WhatsApp, WeChat o telefono", city: "Città", dates: "Date", guests: "Numero di ospiti", format: "Formato", budget: "Budget", message: "L'evento in breve" },
-    formats: ["Cena di gala", "Conferenza", "Evento o attività", "Stand fieristico", "Altro"],
+    formats: ["Cena di gala", "Conferenza", "Evento o attività", "Stand fieristico", "Collaborazione per agenzie", "Altro"],
     budgets: ["Meno di US$30.000", "US$30.000–100.000", "US$100.000–300.000", "Oltre US$300.000", "Non ancora definito"],
     submit: "Invia il brief",
     sending: "Invio in corso…",

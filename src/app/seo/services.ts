@@ -4,9 +4,9 @@ import type { Faq, ServicePage } from "./types";
 
 export const SERVICES_HUB = {
   updated: "2026-12-01",
-  metaTitle: "Event Production Services in China | Stagency China",
+  metaTitle: "Event Agency Services in China | Stagency China",
   metaDescription: "Planning, design, build, AV and shows for events in China: everything an international company needs, from one production team.",
-  h1: "Event production services in China",
+  h1: "Event agency services in China",
   intro: "Everything an international company needs to run an event in China, from one production team: planning and permits, design and build, AV and show technology, performers and on-site crew. We work across Shanghai, Beijing, Shenzhen, Hong Kong and wherever your programme goes.",
   image: "/assets/content/great-wall-stage-show.jpg",
   imageAlt: "Show on an LED stage between golden dragons at a Great Wall gala dinner",
@@ -24,7 +24,7 @@ export const SERVICES_HUB = {
 // The five steps every project follows
 export const PROCESS = [
   { h: "Brief and call", p: "You tell us the goal, the guests, the dates and the budget. We ask the questions that change the price: venue type, timing, show and technical needs." },
-  { h: "Concept and 3D visuals", p: "We come back with a concept, venue options and 3D visuals of the stage, the room and the key moments, so everyone signs off on the same picture." },
+  { h: "Concept", p: "We come back with a concept and venue options, and 3D visuals of the stage and room if you need them, so everyone signs off on the same picture." },
   { h: "Itemised quotation", p: "Every line priced separately, from the stage to the badges, with clear options and alternatives. No lump sums you can't check." },
   { h: "Production timeline", p: "Each item gets a production and shipping time, a latest start date and a status we track until it's delivered on site." },
   { h: "On-site crew", p: "Our producers, technicians and staff run the set-up, rehearsals and show, and stay until the last guest leaves." },
@@ -76,7 +76,7 @@ export const SERVICES: ServicePage[] = [
     ],
     handle: [
       "Venue sourcing, site visits and booking",
-      "Concept, theme and 3D visualisation",
+      "Concept and theme (3D visuals on request)",
       "Stage, LED screens, sound and lighting",
       "Décor, table design and florals",
       "Photo zones and welcome areas",
@@ -108,7 +108,7 @@ export const SERVICES: ServicePage[] = [
       {
         h: "A stage built for your message",
         p: [
-          "A conference stage has one job: to make your speakers and content look clear and confident to every seat in the hall. We design the set, LED screens and lighting around your agenda, from a plenary for 1,000 to a branded room for 100 partners, and show it in 3D before anything is built.",
+          "A conference stage has one job: to make your speakers and content look clear and confident to every seat in the hall. We design the set, LED screens and lighting around your agenda, from a plenary for 1,000 to a branded room for 100 partners, and can show it in 3D before anything is built.",
           "Opening moments matter. We've started conferences with laser shows, video openers and live performances, and handed over smoothly to the first speaker.",
         ],
       },
@@ -128,7 +128,7 @@ export const SERVICES: ServicePage[] = [
     ],
     handle: [
       "Venue sourcing and floor plans",
-      "Stage design, set build and 3D visuals",
+      "Stage design and set build (3D on request)",
       "LED screens, projection, sound and lighting",
       "Show control, show caller and rehearsals",
       "Live streaming, recording and hybrid sessions",
@@ -299,42 +299,50 @@ export const SERVICES: ServicePage[] = [
   {
     id: "exhibition-stands",
     name: "Exhibition stands",
-    updated: "2026-12-01",
-    metaTitle: "Exhibition Stand Design in China | Stagency China",
-    metaDescription: "Exhibition stand design for China's trade fairs: concepts and 3D visuals for stands from 50 to 260 m² in Shanghai and Beijing.",
-    h1: "Exhibition stand design in China",
-    intro: "Stand concepts and 3D visuals for international brands at China's trade fairs, from a 50 m² product stand to a 260 m² pavilion. We design spaces that bring visitors in and give your team room to talk.",
+    updated: "2026-12-04",
+    metaTitle: "Exhibition Stand Design & Build in China | Stagency China",
+    metaDescription: "Exhibition stand and pavilion design and build in China: construction and installation, space booking, consulting, stand staff and 3D on request.",
+    h1: "Exhibition stand design and build in China",
+    intro: "Stands and pavilions for international brands at China's trade fairs, from a 50 m² product stand to a 260 m² pavilion. We design, build and install the stand, and help with everything around it: booking space, consulting, staff and events.",
     image: "/assets/MF_1.jpg",
     imageAlt: "3D visual of a 260 m² medical AI exhibition pavilion with demo areas and integrated screens",
     blocks: [
       {
         h: "Design that works on the show floor",
         p: [
-          "A trade-fair stand has seconds to catch a visitor's eye and hours to work for your sales team. We design around both: a clear brand message from the aisle, products where people can touch them, and meeting space that feels private in a busy hall.",
+          "A trade-fair stand has seconds to catch a visitor's eye and days to work for your sales team. We design around both: a clear brand message from the aisle, products where people can touch them, and meeting space that feels calm.",
           "Our recent designs include a 260 m² pavilion for a medical AI company in Shanghai, an 80 m² hospitality lounge for a technology company in Beijing and a compact 50 m² stand for a forestry machinery brand.",
         ],
       },
       {
-        h: "From concept to approved drawings",
+        h: "From design to a finished stand",
         p: [
-          "We start from your goals for the show, then develop the layout, materials, lighting and screens, and present the stand in 3D so you can walk through it before anything is ordered. We prepare the drawings organisers ask for and keep the design within the hall's rules on height, rigging and fire safety.",
-          "Around the stand, we can also produce the events that make a trade fair worthwhile: client dinners, launch receptions and evening parties.",
+          "If you need it, you can walk through the stand in 3D before anything is ordered. We prepare the drawings for organiser approval, build the stand, install it at the fair and take it down when the show closes.",
+        ],
+      },
+      {
+        h: "Everything around the stand",
+        p: [
+          "We help you book space at the right fair, advise on preparation and the organiser's rules, and provide stand staff and interpreters. Around the fair we produce client dinners, receptions and launch parties.",
         ],
       },
     ],
     handle: [
-      "Stand concept and layout",
-      "3D visualisation and walk-throughs",
-      "Lighting and screen design",
-      "Brand graphics",
-      "Meeting and demo areas",
-      "Drawings for organiser approval",
-      "Client dinners and receptions around the fair",
+      "Stand concept and layout (3D on request)",
+      "Stand and pavilion construction",
+      "Installation and dismantling",
+      "Lighting, screens and graphics",
+      "Drawings and organiser approvals",
+      "Booking space and consulting",
+      "Stand staff and interpreters",
+      "Dinners and receptions around the fair",
     ],
     cases: ["tech-pavilion", "tech-lounge", "timber-booth"],
     cities: ["shanghai", "beijing"],
     faq: [
-      { q: "Which trade fairs do you design for?", a: "Stands for exhibitions in Shanghai and Beijing so far, and anywhere in China on request." },
+      { q: "Do you also build the stand?", a: "Yes. We design the stand, build it, install it at the fair and take it down afterwards, and handle the drawings and approvals the organiser asks for." },
+      { q: "Can you help us get space at a trade fair?", a: "Yes. We help book stand space, advise on choosing the fair and prepare everything the organiser needs. We can also provide stand staff and interpreters." },
+      { q: "Which trade fairs do you work at?", a: "Shanghai and Beijing so far, and anywhere in China on request." },
       { q: "Can you also organise a client dinner during the fair?", a: "Yes. Receptions, client dinners and launch parties around trade fairs are a core part of our event work." },
       ...COMMON_FAQ,
     ],

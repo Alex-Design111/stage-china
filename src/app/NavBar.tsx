@@ -3,6 +3,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import type { Page, ContentType } from "./content";
 import { CITIES } from "./seo/cities";
 import { cityPath } from "./routes";
+import { animateScrollTo } from "./smoothScroll";
 
 interface NavBarProps {
   c: ContentType;
@@ -32,6 +33,9 @@ const click = (fn: () => void) => (e: React.MouseEvent) => {
 
 const CITY_LINKS = [...CITIES.map((ct) => ({ label: ct.name, path: cityPath(ct.id) })), { label: "Event venues", path: "/venues" }];
 const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
+// "Contact" in the top menu scrolls the page on screen down to the footer, which holds every contact
+const CONTACT_LABEL: Record<string, string> = { en: "Contact", ru: "Контакты", it: "Contatti" };
+const toFooter = () => animateScrollTo(document.documentElement.scrollHeight - window.innerHeight);
 
 // Which menu item the current page belongs to
 function isCurrent(path: string, current: string) {
@@ -127,7 +131,7 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, go, goto, goPage, curre
         className="fixed top-0 inset-x-0 z-50 transition-[background-color,color] duration-500 ease-out"
         style={{ backgroundColor: bar, color: ink }}>
         <div className="px-6 lg:px-20"><div className="max-w-[1360px] mx-auto flex items-center justify-between gap-6 h-[72px] lg:h-[84px]">
-          <a href="/" onClick={click(() => goPage("home"))} className="shrink-0 flex items-center"
+          <a href={local ? local.base : "/"} onClick={click(() => (local ? (current === local.base ? animateScrollTo(0) : go(local.base)) : goPage("home")))} className="shrink-0 flex items-center"
             aria-label="Stagency China, home">
             <img src="/assets/stagency-logo-nav.png" alt="Stagency China by New Imagination DMC Group China"
               width={360} height={160} {...{ fetchpriority: "high" }} className="h-10 lg:h-12 w-auto" />
@@ -146,6 +150,7 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, go, goto, goPage, curre
                   </li>
                 ))}
               </ul>
+              <a href="#contacts" onClick={click(toFooter)} className={LINK}>{CONTACT_LABEL[currentLang] ?? CONTACT_LABEL.en}</a>
               <a href="#contact" onClick={click(() => scrollTo("contact"))} className="btn btn-brand cut-sm !py-3 !text-[12px] whitespace-nowrap">
                 {local.cta}
               </a>
@@ -162,6 +167,7 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, go, goto, goPage, curre
                 <Current on={isCurrent(l.path, current)} />
               </a>
             ))}
+            <a href="#contacts" onClick={click(toFooter)} className={LINK}>{CONTACT_LABEL[currentLang] ?? CONTACT_LABEL.en}</a>
             <a href="/#contact" onClick={click(() => goto("contact"))} className="btn btn-brand cut-sm !py-3 !text-[12px] whitespace-nowrap">
               {c.nav.cta}
             </a>
@@ -226,6 +232,11 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, go, goto, goPage, curre
               {l.label}
             </a>
           ))}
+          <a href="#contacts" onClick={click(() => { setMenuOpen(false); setTimeout(toFooter, 50); })}
+            className="display text-left text-white hover:text-[color:var(--signal)] transition-colors"
+            style={{ fontSize: "clamp(1.9rem, 8.5vw, 2.8rem)" }}>
+            {CONTACT_LABEL[currentLang] ?? CONTACT_LABEL.en}
+          </a>
         </nav>
         <ul className="mt-auto pt-8 mb-4 flex gap-5 text-[14px] font-bold" aria-label="Languages">
           {langs.map((g) => (

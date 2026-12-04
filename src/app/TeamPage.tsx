@@ -1,10 +1,18 @@
 // Team page: /team — leadership, then one screen per office
 import type { ContentType } from "./content";
 import { EndingSection, Picture, TitleRow } from "./ui";
+import type { NavProps } from "./InfoPages";
+
+// Each office links to its city's events and venues
+const OFFICE_LINKS: Record<string, { label: string; path: string }[]> = {
+  shanghai: [{ label: "Our events in Shanghai", path: "/event-production-shanghai" }, { label: "Shanghai venues", path: "/venues/shanghai" }],
+  beijing: [{ label: "Our events in Beijing", path: "/event-production-beijing" }, { label: "Beijing venues", path: "/venues/beijing" }],
+  "southern-china": [{ label: "Our events in Shenzhen & Hong Kong", path: "/event-production-shenzhen-hong-kong" }, { label: "Shenzhen venues", path: "/venues/shenzhen" }, { label: "Hong Kong venues", path: "/venues/hong-kong" }],
+};
 
 type Office = ContentType["team"]["offices"][number];
 
-function OfficeSection({ office, dark }: { office: Office; dark: boolean }) {
+function OfficeSection({ office, dark, nav }: { office: Office; dark: boolean; nav: NavProps }) {
   const n = office.people.length;
   // one row on desktop (5 or 6 portraits), three across on phones and tablets
   const cols = n >= 6 ? "lg:grid-cols-6" : "lg:grid-cols-5";
@@ -13,7 +21,13 @@ function OfficeSection({ office, dark }: { office: Office; dark: boolean }) {
       className={`slide slide-anim px-6 lg:px-20 ${dark ? "bg-black text-white" : "bg-white text-black"}`}
       aria-labelledby={`${office.id}-heading`}>
       <div className="max-w-[1360px] mx-auto">
-        <span className={`inline-block text-[11px] lg:text-[12px] font-bold px-2.5 py-1 mb-3 lg:mb-4 ${dark ? "bg-white text-black" : "bg-black text-white"}`}>{office.tag}</span>
+        <div className="flex flex-wrap items-center gap-2 mb-3 lg:mb-4">
+          <span className={`inline-block text-[11px] lg:text-[12px] font-bold px-2.5 py-1 ${dark ? "bg-white text-black" : "bg-black text-white"}`}>{office.tag}</span>
+          {(OFFICE_LINKS[office.id] ?? []).map((l) => (
+            <a key={l.path} href={l.path} onClick={nav.linkClick(() => nav.go(l.path))}
+              className={`inline-block text-[11px] lg:text-[12px] font-bold px-2.5 py-1 underline underline-offset-4 decoration-[color:var(--signal)] hover:text-[color:var(--signal)] transition-colors`}>{l.label}</a>
+          ))}
+        </div>
         <TitleRow id={`${office.id}-heading`} title={office.title} size="clamp(1.9rem, 4vw, 3.6rem)" intro={office.intro} dark={dark} />
         <ul className={`mt-6 lg:mt-12 grid grid-cols-3 ${cols} gap-x-3 gap-y-5 lg:gap-x-4`}>
           {office.people.map((p) => (
@@ -32,7 +46,7 @@ function OfficeSection({ office, dark }: { office: Office; dark: boolean }) {
   );
 }
 
-export function TeamPage({ c }: { c: ContentType }) {
+export function TeamPage({ c, nav }: { c: ContentType; nav: NavProps }) {
   const t = c.team;
   return (
     <main id="main-content">
@@ -69,7 +83,7 @@ export function TeamPage({ c }: { c: ContentType }) {
         </div>
       </section>
 
-      {t.offices.map((o, i) => <OfficeSection key={o.id} office={o} dark={i % 2 === 1} />)}
+      {t.offices.map((o, i) => <OfficeSection key={o.id} office={o} dark={i % 2 === 1} nav={nav} />)}
 
       {/* sections alternate: title (dark), Shanghai (light), Beijing (dark), Southern China (light) */}
       <EndingSection c={c} dark />
