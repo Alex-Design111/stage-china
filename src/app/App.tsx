@@ -588,6 +588,13 @@ export default function App({ initialPath }: { initialPath?: string }) {
               <div className="mt-8 empty:hidden">
                 <SocialButtons socials={c.footer.socials.links} m={c.footer.messengers} />
               </div>
+              {/* EVINTRA member badge (backlink to our EVINTRA profile) */}
+              <a href="https://www.evintra.com/ref/1JQUE63W" target="_blank" rel="noopener"
+                className="inline-block mt-6 hover:opacity-70 transition-opacity">
+                {/* white version of the EVINTRA badge, to match the footer's white icons */}
+                <img src="/assets/evintra-member-white.png" alt="EVINTRA Member" width={213} height={64}
+                  loading="lazy" className="block h-7 w-auto border-0" />
+              </a>
             </div>
             <nav aria-label="Footer navigation">
               <h2 className="text-[12px] font-bold text-white/50 mb-4">Explore</h2>
