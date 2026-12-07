@@ -268,7 +268,7 @@ function seoForBase(r: Route): Seo {
           description: `Highlights of the ${story?.format?.toLowerCase() ?? "event"} produced by Stagency China: ${item.sub}.`,
           thumbnailUrl: abs(project.poster ?? project.preview),
           contentUrl: abs(project.video),
-          uploadDate: meta.updated,
+          uploadDate: `${meta.updated}T12:00:00+08:00`,
         };
       }
       return {
