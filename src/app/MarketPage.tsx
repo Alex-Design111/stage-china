@@ -57,7 +57,7 @@ export function MarketPage({ c, m, onPromo, linkClick, go, openCases }: {
   go: (path: string) => void; openCases: () => void;
 }) {
   const href = (key: string) => { const p = pageByKey(m, key); return p ? localPath(m, p) : undefined; };
-  const guides = m.pages.filter((p) => p.kind === "guide");
+  const guides = m.pages.filter((p) => p.kind === "guide" && p.key !== "page:about");
   const toContact = linkClick(() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }));
   const brief = <a href="#contact" onClick={toContact} className={BTN}>{m.nav.cta}</a>;
   return (
@@ -101,8 +101,11 @@ export function MarketPage({ c, m, onPromo, linkClick, go, openCases }: {
       <Slide dark={false} id="about" label={m.about.title}>
         <TitleRow title={m.about.title} size={H2} intro={withPartnerLink(m.about.intro)} dark={false} />
         <div className="mt-6 lg:mt-10 grid lg:grid-cols-2 gap-x-20 gap-y-6 items-start">
-          <div className="relative overflow-hidden cut-lg bg-zinc-800 h-[clamp(160px,calc(100svh-560px),360px)]">
-            <Picture src={c.whoWeAre.image} alt={m.about.imageAlt} sizes="(min-width: 1024px) 50vw, 100vw" className="absolute inset-0 w-full h-full object-cover" />
+          <div>
+          <div className="relative overflow-hidden cut-lg bg-zinc-800 h-[clamp(140px,calc(100svh-620px),340px)]">
+            <Picture src={c.whoWeAre.image} alt={m.about.imageAlt} sizes="(min-width: 1024px) 50vw, 100vw" className="absolute inset-0 w-full h-full object-cover object-[center_85%]" />
+          </div>
+          {href("page:about") && <a href={href("page:about")} onClick={linkClick(() => go(href("page:about")!))} className={`${BTN} mt-5 inline-flex`}>{m.lang === "ru" ? "Подробнее о компании" : "Chi siamo"}</a>}
           </div>
           <PointGrid items={m.about.points} dark={false} cols="lg:grid-cols-2" />
         </div>

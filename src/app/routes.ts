@@ -179,7 +179,7 @@ function alternatesFor(key: string, en?: string): { lang: string; path: string }
 // Pages under /ru/… and /it/…
 function localSeo(mk: Market, lp: LocalPage): Seo {
   const path = localPath(mk, lp);
-  const section = { service: [mk.ui.services, "services"], city: [mk.ui.cities, "cities"], guide: [mk.ui.guides, "guides"], case: [mk.ui.cases, "cases"], venues: [mk.ui.cities, "cities"] }[lp.kind];
+  const section = lp.key === "page:about" ? [mk.nav.about, "about"] : { service: [mk.ui.services, "services"], city: [mk.ui.cities, "cities"], guide: [mk.ui.guides, "guides"], case: [mk.ui.cases, "cases"], venues: [mk.ui.cities, "cities"] }[lp.kind];
   const crumbs = {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [
@@ -199,7 +199,9 @@ function localSeo(mk: Market, lp: LocalPage): Seo {
       provider: orgRef, image: abs(lp.image), areaServed: lp.kind === "city" ? { "@type": "City", name: lp.nav } : { "@type": "Country", name: "China" },
     });
   }
-  if (lp.kind === "guide") {
+  if (lp.key === "page:about") {
+    ld.push({ "@context": "https://schema.org", "@type": "AboutPage", name: lp.h1, description: lp.metaDescription, inLanguage: mk.lang, url: SITE_ORIGIN + path, mainEntity: orgRef });
+  } else if (lp.kind === "guide") {
     ld.push({
       "@context": "https://schema.org", "@type": "Article", headline: lp.h1, description: lp.metaDescription, inLanguage: mk.lang,
       image: [abs(lp.image)], datePublished: lp.updated, dateModified: lp.updated, author: orgRef, publisher: orgRef, mainEntityOfPage: SITE_ORIGIN + path,

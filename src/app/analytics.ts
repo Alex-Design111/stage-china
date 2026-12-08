@@ -8,7 +8,7 @@ export const GA4_ID = "G-H1N9F0B41X";
 //   YANDEX_METRICA_ID   – the counter number from metrika.yandex.ru (Yandex's analytics; Yandex also uses its
 //                         visitor data for ranking). Page views, leads and contact clicks are sent like GA4.
 //   YANDEX_VERIFICATION – the code from webmaster.yandex.ru → "Meta tag" confirmation method (only the content="…" part)
-export const YANDEX_METRICA_ID = "";
+export const YANDEX_METRICA_ID = "114946864";
 export const YANDEX_VERIFICATION = "";
 
 type Gtag = (...args: unknown[]) => void;
@@ -44,6 +44,6 @@ export function ga4HeadSnippet(): string {
   if (GA4_ID) parts.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_ID}"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4_ID}',{send_page_view:false});</script>`);
   // Yandex Metrica: "defer" = no automatic first hit, the app reports each page itself (as with GA4)
-  if (YANDEX_METRICA_ID) parts.push(`<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${Number(YANDEX_METRICA_ID)},"init",{defer:true,clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>`);
+  if (YANDEX_METRICA_ID) parts.push(`<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${Number(YANDEX_METRICA_ID)},"init",{defer:true,clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});</script>`);
   return parts.join("\n    ");
 }

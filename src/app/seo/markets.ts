@@ -6,7 +6,7 @@
 import type { Faq } from "./types";
 import type { LocalPage, LocalUi } from "./local-types";
 import { RU_PAGES, RU_UI } from "./local-ru";
-import { RU_GUIDES_DEC, RU_GUIDES_MORE, RU_PAGES_MORE, RU_STAND_PAGES } from "./local-ru-guides";
+import { RU_ABOUT, RU_GUIDES_DEC, RU_GUIDES_MORE, RU_PAGES_MORE, RU_STAND_PAGES } from "./local-ru-guides";
 import { RU_VENUE_PAGES } from "./local-ru-venues";
 import { IT_PAGES, IT_UI } from "./local-it";
 
@@ -182,7 +182,7 @@ export const RU: Market = {
     close: "Закрыть",
   },
   ui: RU_UI,
-  pages: [...RU_PAGES, ...RU_PAGES_MORE, ...RU_VENUE_PAGES, ...RU_GUIDES_MORE, ...RU_STAND_PAGES, ...RU_GUIDES_DEC],
+  pages: [...RU_PAGES, ...RU_PAGES_MORE, ...RU_VENUE_PAGES, ...RU_GUIDES_MORE, ...RU_STAND_PAGES, ...RU_GUIDES_DEC, ...RU_ABOUT],
 };
 
 export const IT: Market = {

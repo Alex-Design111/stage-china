@@ -41,7 +41,8 @@ const GUIDE_LINKS: Record<string, string[]> = {
   "guide:venues-beijing": ["venues:beijing", "city:beijing"],
   "guide:canton-fair": ["city:guangzhou", "guide:canton-fair-stand", "guide:business-trip", "svc:support"],
   "guide:business-trip": ["guide:canton-fair", "svc:support", "venues:beijing"],
-  "guide:choose-agency": ["guide:agency-vs-dmc", "guide:event-brief", "svc:support", "venues:shanghai"],
+  "guide:choose-agency": ["page:about", "guide:agency-vs-dmc", "guide:event-brief", "svc:support"],
+  "page:about": ["guide:agency-vs-dmc", "guide:choose-agency", "svc:support", "guide:business-trip"],
   "guide:agency-vs-dmc": ["guide:choose-agency", "guide:event-brief", "guide:business-trip", "svc:support"],
   "guide:event-brief": ["guide:choose-agency", "guide:agency-vs-dmc", "guide:planning", "guide:events-calendar-2027"],
   "guide:product-launch": ["venues:shanghai", "venues:beijing", "svc:av-technical"],
@@ -74,7 +75,7 @@ function Columns({ blocks, dark, cols }: { blocks: { h: string; p: string[]; lis
           {b.list && (
             <ul className="mt-3 space-y-1.5">
               {b.list.map((li) => (
-                <li key={li} className={`relative pl-4 text-[13px] lg:text-[14px] [@media(max-height:760px)]:!text-[12px] leading-relaxed ${muted}`}>
+                <li key={li} className={`relative pl-4 [overflow-wrap:anywhere] text-[13px] lg:text-[14px] [@media(max-height:760px)]:!text-[12px] leading-relaxed ${muted}`}>
                   <span className="absolute left-0 top-[0.6em] w-1.5 h-1.5 bg-brand" aria-hidden="true" />{withPartnerLink(li)}
                 </li>
               ))}
@@ -132,7 +133,7 @@ function PageCards({ items, dark, go, linkClick, h }: {
 }
 
 export function Crumbs({ m, page, go, linkClick }: { m: Market; page: LocalPage; go: (p: string) => void; linkClick: Click }) {
-  const section = { service: [m.ui.services, "services"], city: [m.ui.cities, "cities"], guide: [m.ui.guides, "guides"], case: [m.ui.cases, "cases"], venues: [m.ui.cities, "cities"] }[page.kind];
+  const section = page.key === "page:about" ? [m.nav.about, "about"] : { service: [m.ui.services, "services"], city: [m.ui.cities, "cities"], guide: [m.ui.guides, "guides"], case: [m.ui.cases, "cases"], venues: [m.ui.cities, "cities"] }[page.kind];
   const items = [{ name: m.ui.home, path: m.path }, { name: section[0], path: `${m.path}#${section[1]}` }];
   return (
     <nav aria-label="Breadcrumb" className="mb-4 lg:mb-6">
@@ -146,6 +147,108 @@ export function Crumbs({ m, page, go, linkClick }: { m: Market; page: LocalPage;
         <li className="flex items-center gap-2"><span aria-hidden="true">/</span><span aria-current="page" className="line-clamp-1">{page.nav}</span></li>
       </ol>
     </nav>
+  );
+}
+
+// ── «О компании» (/ru/o-kompanii): руководство, команды офисов и фото ──
+const RU_ROLES: Record<string, string> = {
+  "CEO": "Генеральный директор", "Creative Director": "Креативный директор",
+  "Digital Marketing Manager": "Менеджер по digital-маркетингу", "Project Manager": "Менеджер проектов",
+  "Event Design Coordinator": "Координатор по дизайну мероприятий", "Vendor & Production Manager": "Менеджер по подрядчикам и продакшну",
+  "Procurement Manager": "Менеджер по закупкам", "Logistics & Transportation Manager": "Менеджер по логистике и транспорту",
+  "Tech & AV Specialist": "Специалист по технике и AV", "Procurement Coordinator": "Координатор по закупкам",
+  "Senior Manager": "Старший менеджер", "Junior Project Manager": "Младший менеджер проектов",
+  "Logistics & Transportation Coordinator": "Координатор по логистике и транспорту",
+};
+const RU_LEADERS: Record<string, { name: string; sub: string; bio: string }> = {
+  "Dustin Chan": { name: "Дастин Чан", sub: "Основатель и генеральный менеджер New Imagination DMC China", bio: "Выпускник по специальности «Управление туризмом», более десяти лет в destination management. Дастин руководит New Imagination и курирует Stagency China — важную часть группы, помогая иностранным гостям открывать Китай за пределами привычного." },
+  "Alex Altenkov": { name: "Александр Алтенков", sub: "Stagency China", bio: "Восемь лет в дизайне, продакшне мероприятий и креативном руководстве. Александр сочетает художественное видение со структурным планированием и управлением проектами и понимает и ожидания иностранных корпоративных клиентов, и устройство местного рынка Китая." },
+};
+const RU_OFFICES: Record<string, { title: string; tag: string; intro: string }> = {
+  shanghai: { title: "Шанхай", tag: "Главный офис", intro: "Главный офис и креативный центр: управление проектами, дизайн мероприятий, продакшн и закупки для Шанхая и Восточного Китая. Адрес: Чжунъи Билдинг, корпус A, 34-й этаж, офис 3422, Наньцзин Вест Роуд, 580, район Цзинъань." },
+  beijing: { title: "Пекин", tag: "Офис в Пекине", intro: "Команда в столице, Северный Китай: управление проектами, техника и AV, дизайн мероприятий, логистика и закупки — от городских бальных залов до Великой стены. Здесь работает наш русскоязычный менеджер проектов." },
+  "southern-china": { title: "Шэньчжэнь и Гонконг", tag: "Большой залив", intro: "Команда в Шэньчжэне и Гонконге: Гонконг, Макао, Шэньчжэнь и Гуанчжоу. Местные сотрудники говорят на кантонском: управление проектами, дизайн мероприятий, продакшн и логистика." },
+};
+
+function AboutSlides({ c, page }: { c: ContentType; page: LocalPage }) {
+  const b = (h: string) => page.blocks.filter((x) => x.h === h);
+  const g1 = IMGS.getProject("great-wall-gala-beijing")?.gallery ?? [];
+  const g2 = IMGS.getProject("conference-1000-beijing")?.gallery ?? [];
+  const g3 = IMGS.getProject("gala-40-hongkong")?.gallery ?? [];
+  const g4 = IMGS.getProject("dinner-200-beijing")?.gallery ?? [];
+  const people = (dark: boolean, list: { name: string; full: string; role: string; photo: string }[]) => (
+    <ul className={`mt-6 lg:mt-10 grid grid-cols-3 ${list.length >= 6 ? "lg:grid-cols-6" : "lg:grid-cols-5"} gap-x-3 gap-y-5 lg:gap-x-4`}>
+      {list.map((p) => (
+        <li key={p.name}>
+          <div className="cut-sm overflow-hidden bg-[#F0EDE6] aspect-[3/4] max-h-[calc((100svh-360px)*0.8)] lg:max-h-[calc(100svh-470px)] mx-auto">
+            <Picture src={p.photo} alt={`${p.full}, ${RU_ROLES[p.role] ?? p.role}`} sizes="(min-width: 1024px) 240px, 33vw" className="w-full h-full object-cover object-top" />
+          </div>
+          <h3 className="display mt-2.5 lg:mt-3 text-[13px] lg:text-[17px] leading-tight">{p.name}</h3>
+          <p className={`mt-1 text-[11px] lg:text-[13px] leading-snug ${dark ? "text-white/60" : "text-black/60"}`}>{RU_ROLES[p.role] ?? p.role}</p>
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <>
+      {/* Кто мы + группа: текст слева, фото справа */}
+      <Slide dark={false} label="Кто мы">
+        <div className="grid lg:grid-cols-2 gap-x-16 gap-y-6 items-center">
+          <Columns blocks={[...b("Кто мы"), ...b("Группа New Imagination")]} dark={false} cols="lg:grid-cols-1" />
+          <div className="grid grid-cols-2 gap-3 lg:gap-4 h-[clamp(200px,calc(100svh-260px),560px)]">
+            {g1[0] && <div className="row-span-2 relative overflow-hidden cut-lg bg-zinc-200"><Picture src={g1[0]} alt="Гала-ужин у Великой стены в Пекине" sizes="(min-width: 1024px) 330px, 50vw" className="absolute inset-0 w-full h-full object-cover" /></div>}
+            {g2[0] && <div className="relative overflow-hidden bg-zinc-200"><Picture src={g2[0]} alt="Конференция на 1 000 делегатов в Пекине" sizes="(min-width: 1024px) 330px, 50vw" className="absolute inset-0 w-full h-full object-cover" /></div>}
+            {g3[0] && <div className="relative overflow-hidden bg-zinc-200"><Picture src={g3[0]} alt="Гала-ужин на крыше в Гонконге" sizes="(min-width: 1024px) 330px, 50vw" className="absolute inset-0 w-full h-full object-cover" /></div>}
+          </div>
+        </div>
+      </Slide>
+
+      {/* Руководство */}
+      <Slide dark label="Руководство">
+        <TitleRow title="Руководство" size={H2} intro="Проекты ведут люди, с которыми вы общаетесь напрямую." dark />
+        <div className="mt-6 lg:mt-10 grid lg:grid-cols-2 gap-5 lg:gap-10">
+          {c.team.leaders.map((l) => {
+            const r = RU_LEADERS[l.name];
+            return (
+              <article key={l.name} className="grid grid-cols-[120px_1fr] sm:grid-cols-[200px_1fr] lg:grid-cols-[min(20vw,calc((100svh-420px)*0.75),300px)_1fr] gap-4 lg:gap-8 items-start border-t border-white/25 pt-4 lg:pt-6">
+                <div className="cut-sm overflow-hidden bg-[#F0EDE6] aspect-[3/4]">
+                  <Picture src={l.photo} alt={`${r?.name ?? l.name}, ${RU_ROLES[l.role] ?? l.role}`} sizes="(min-width: 1024px) 300px, 200px" className="w-full h-full object-cover object-top" />
+                </div>
+                <div>
+                  <p className="text-[11px] lg:text-[13px] font-bold" style={{ color: "var(--signal)" }}>{RU_ROLES[l.role] ?? l.role}</p>
+                  <h3 className="display mt-1 lg:mt-2" style={{ fontSize: "clamp(1.1rem, 2vw, 1.75rem)" }}>{r?.name ?? l.name}</h3>
+                  <p className="mt-1 lg:mt-2 text-[12px] lg:text-[14px] font-bold text-white/85">{withPartnerLink(r?.sub ?? l.sub)}</p>
+                  <p className="mt-2 lg:mt-4 text-[12px] lg:text-[14px] leading-relaxed text-white/65 max-w-[48ch]">{r?.bio ?? l.bio}</p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </Slide>
+
+      {/* Офисы и команды */}
+      {c.team.offices.map((o, i) => {
+        const r = RU_OFFICES[o.id];
+        const dark = i % 2 === 1;
+        return (
+          <Slide key={o.id} dark={dark} label={r?.title ?? o.title}>
+            <span className={`inline-block mb-3 lg:mb-4 text-[11px] lg:text-[12px] font-bold px-2.5 py-1 ${dark ? "bg-white text-black" : "bg-black text-white"}`}>{r?.tag ?? o.tag}</span>
+            <TitleRow title={r?.title ?? o.title} size={H2} intro={r?.intro ?? o.intro} dark={dark} />
+            {people(dark, o.people)}
+          </Slide>
+        );
+      })}
+
+      {/* Как мы работаем + контакты */}
+      <Slide dark label="Как мы работаем">
+        <div className="grid lg:grid-cols-[1fr_1.1fr] gap-x-16 gap-y-6 items-center">
+          <div className="relative overflow-hidden cut-lg bg-zinc-800 h-[clamp(180px,calc(100svh-300px),520px)] max-lg:hidden">
+            {g4[0] && <Picture src={g4[0]} alt="Тематический корпоративный ужин на 200 гостей в Пекине" sizes="(min-width: 1024px) 600px, 100vw" className="absolute inset-0 w-full h-full object-cover" />}
+          </div>
+          <Columns blocks={[...b("Как мы работаем"), ...b("Контакты")]} dark cols="lg:grid-cols-2" />
+        </div>
+      </Slide>
+    </>
   );
 }
 
@@ -163,6 +266,11 @@ export function LocalEnding({ c, m, dark }: { c: ContentType; m: Market; dark: b
             <a href={c.footer.messengers.whatsapp} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">WhatsApp</a>
             <a href={c.footer.messengers.telegram} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">Telegram</a>
             <WeChatLink m={c.footer.messengers} className="font-bold underline underline-offset-4" ariaLabel="WeChat" title="WeChat">WeChat</WeChatLink>
+          </p>
+          <p className="mt-2 text-[11px] lg:text-[13px] font-medium">
+            {m.lang === "ru" ? "Телефон: " : "Telefono: "}<a href="tel:+8613074156537" className="font-bold underline underline-offset-4">+86 130 7415 6537</a>
+            {" · WhatsApp, Telegram: "}<a href="tel:+79375233037" className="font-bold underline underline-offset-4">+7 937 523 30 37</a>
+            <span className="max-sm:hidden [@media(max-height:760px)]:hidden">{m.lang === "ru" ? " · Офис: Шанхай, Наньцзин Вест Роуд, 580, район Цзинъань" : " · Ufficio: Shanghai, 580 Nanjing West Road, Jing'an"}</span>
           </p>
           <div className="mt-4 lg:mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 [@media(max-height:760px)]:hidden max-sm:hidden">
             <p className="text-[12px] font-bold w-full -mb-1">{m.ui.contactTitle}</p>
@@ -204,12 +312,12 @@ export function LocalPageView({ c, m, page, go, linkClick }: { c: ContentType; m
   const serviceCards = SVC_KEYS.filter((k) => k !== page.key).slice(0, 5).map((k) => link(k)).filter(Boolean).map((x) => ({ path: x!.path, title: x!.page.nav, image: x!.page.image, alt: x!.page.imageAlt }));
   const cityChips = CITY_KEYS.map((k) => link(k)).filter(Boolean).map((x) => ({ label: x!.page.nav, path: x!.path }));
   const serviceChips = SVC_KEYS.map((k) => link(k)).filter(Boolean).map((x) => ({ label: x!.page.nav, path: x!.path }));
-  const guides = m.pages.filter((p) => p.kind === "guide" && p.key !== page.key);
+  const guides = m.pages.filter((p) => p.kind === "guide" && p.key !== page.key && p.key !== "page:about");
   const guideChips = (GUIDE_LINKS[page.key] ?? []).map((k) => link(k)).filter(Boolean).map((x) => ({ label: x!.page.nav, path: x!.path }));
   // guide text in slides of two sections (three in the first slide when the count is odd, so none stands alone)
   const groups: LocalPage["blocks"][] = [];
   { const b = page.blocks; let i = 0; if (b.length % 2 === 1 && b.length >= 3) { groups.push(b.slice(0, 3)); i = 3; } for (; i < b.length; i += 2) groups.push(b.slice(i, i + 2)); }
-  const afterGuide = groups.length + (page.faq?.length ? 1 : 0);
+  const afterGuide = (page.key === "page:about" ? 6 : groups.length) + (page.faq?.length ? 1 : 0);
   const isCase = page.kind === "case";
   const project = isCase ? IMGS.getProject(page.caseId!) : undefined;
   const photos = (project?.gallery ?? []).slice(0, 6);
@@ -219,7 +327,7 @@ export function LocalPageView({ c, m, page, go, linkClick }: { c: ContentType; m
       <div className="max-w-[1360px] mx-auto">
         <Crumbs m={m} page={page} go={go} linkClick={linkClick} />
         <TitleRow as="h1" title={page.h1} size={page.h1.length > 40 ? "clamp(1.6rem, 3.1vw, 2.9rem)" : "clamp(1.9rem, 4vw, 3.8rem)"} intro={page.intro} dark
-          note={page.kind === "guide" ? <>{m.ui.updated}: <time dateTime={page.updated}>{new Date(page.updated + "T00:00:00Z").toLocaleDateString(m.htmlLang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></> : undefined}
+          note={page.kind === "guide" && page.key !== "page:about" ? <>{m.ui.updated}: <time dateTime={page.updated}>{new Date(page.updated + "T00:00:00Z").toLocaleDateString(m.htmlLang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></> : undefined}
           action={page.kind === "guide" ? undefined : brief} />
         {page.facts && (
           <dl className="mt-5 lg:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3">
@@ -234,7 +342,7 @@ export function LocalPageView({ c, m, page, go, linkClick }: { c: ContentType; m
         <div className={`relative mt-6 lg:mt-10 cut-lg overflow-hidden bg-zinc-900 ${page.facts
           ? "h-[clamp(140px,calc(100svh-620px),520px)] lg:h-[clamp(130px,calc(100svh-600px),520px)]"
           : "h-[clamp(160px,calc(100svh-540px),560px)] lg:h-[clamp(150px,calc(100svh-520px),560px)]"}`}>
-          <Picture src={page.image} alt={page.imageAlt} loading="eager" sizes="(min-width: 1440px) 1360px, 100vw" className="absolute inset-0 w-full h-full object-cover" />
+          <Picture src={page.image} alt={page.imageAlt} loading="eager" sizes="(min-width: 1440px) 1360px, 100vw" className={`absolute inset-0 w-full h-full object-cover ${page.image.includes("who-we-are-team") ? "object-[center_88%]" : ""}`} />
         </div>
       </div>
     </section>
@@ -356,14 +464,15 @@ export function LocalPageView({ c, m, page, go, linkClick }: { c: ContentType; m
         </>
       )}
 
+      {page.key === "page:about" && <AboutSlides c={c} page={page} />}
       {page.kind === "guide" && (
         <>
-          {groups.map((g, i) => (
+          {page.key !== "page:about" && groups.map((g, i) => (
             <Slide key={g[0].h} dark={i % 2 === 1} label={g[0].h}>
               <Columns blocks={g} dark={i % 2 === 1} cols={g.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"} />
             </Slide>
           ))}
-          {faq(groups.length % 2 === 1)}
+          {faq(page.key === "page:about" ? false : groups.length % 2 === 1)}
           <Slide dark={afterGuide % 2 === 1} label={m.ui.guidesTitle}>
             <TitleRow title={m.ui.guidesTitle} size={H2} intro={m.ui.guidesIntro} dark={afterGuide % 2 === 1} action={brief} />
             <div className="mt-6 lg:mt-10">
