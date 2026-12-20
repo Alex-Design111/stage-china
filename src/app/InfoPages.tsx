@@ -54,8 +54,8 @@ function HeadRow({ title, intro, action, dark }: { title: string; intro?: string
   return <TitleRow title={title} size={H2_SIZE} intro={intro} action={action} dark={dark} />;
 }
 
-function PageHero({ route, nav, h1, intro, image, imageAlt, cta = true, extra }: {
-  route: Route; nav: NavProps; h1: string; intro: string; image?: string; imageAlt?: string; cta?: boolean; extra?: ReactNode;
+function PageHero({ route, nav, h1, intro, image, imageAlt, cta = true, ctaLabel, extra }: {
+  route: Route; nav: NavProps; h1: string; intro: string; image?: string; imageAlt?: string; cta?: boolean; ctaLabel?: string; extra?: ReactNode;
 }) {
   // long titles get a smaller size so the header still fits one screen
   const size = h1.length > 40 ? "clamp(1.6rem, 3.1vw, 2.9rem)" : "clamp(1.9rem, 4vw, 3.8rem)";
@@ -64,7 +64,7 @@ function PageHero({ route, nav, h1, intro, image, imageAlt, cta = true, extra }:
       <div className="max-w-[1360px] mx-auto">
         <Breadcrumbs route={route} go={nav.go} linkClick={nav.linkClick} />
         <TitleRow as="h1" title={h1} size={size} intro={intro} note={extra} dark
-          action={cta ? <a href="#contact" onClick={nav.linkClick(nav.toContact)} className={BTN}>{nav.c.ending.briefCta}</a> : undefined} />
+          action={cta ? <a href="#contact" onClick={nav.linkClick(nav.toContact)} className={BTN}>{ctaLabel ?? nav.c.ending.briefCta}</a> : undefined} />
         {image && (
           <div className="relative mt-6 lg:mt-10 cut-lg overflow-hidden bg-zinc-900 h-[clamp(160px,calc(100svh-540px),560px)] lg:h-[clamp(150px,calc(100svh-520px),560px)]">
             <Picture src={image} alt={imageAlt ?? ""} loading="eager" sizes="(min-width: 1440px) 1360px, 100vw" className="absolute inset-0 w-full h-full object-cover" />
@@ -396,7 +396,7 @@ export function GuidePage({ id, nav }: { id: string; nav: NavProps }) {
   const nextDark = pairs.length % 2 === 1; // keeps the alternation going after the body
   return (
     <main id="main-content">
-      <PageHero route={route} nav={nav} h1={g.h1} intro={g.intro} image={g.image} imageAlt={g.imageAlt} cta={false}
+      <PageHero route={route} nav={nav} h1={g.h1} intro={g.intro} image={g.image} imageAlt={g.imageAlt} cta={id === "event-venues-shanghai" || id === "unique-event-venues-beijing"} ctaLabel="Request a venue shortlist"
         extra={<>Updated <time dateTime={g.updated}>{date}</time> · By the Stagency China team</>} />
       {pairs.map((pair, i) => (
         <Slide key={pair[0].h} dark={i % 2 === 1} label={pair[0].h}>
@@ -468,7 +468,7 @@ export function VenuesHubPage({ nav }: { nav: NavProps }) {
   const route: Route = { page: "venues", caseId: null };
   return (
     <main id="main-content">
-      <PageHero route={route} nav={nav} h1={VENUES_HUB.h1} intro={VENUES_HUB.intro} image={VENUES_HUB.image} imageAlt={VENUES_HUB.imageAlt} />
+      <PageHero route={route} nav={nav} ctaLabel="Request a venue shortlist" h1={VENUES_HUB.h1} intro={VENUES_HUB.intro} image={VENUES_HUB.image} imageAlt={VENUES_HUB.imageAlt} />
       <Slide dark={false} label="Choose a city">
         <HeadRow dark={false} title="Choose a city" intro="Each list groups the venues by type, with sizes where we have them and links to the events we've produced there." />
         <div className="mt-5 lg:mt-10"><Tiles nav={nav} cols={4} items={VENUE_CITIES.map((v) => ({ href: venuePath(v.id), title: v.city, image: v.image, alt: v.imageAlt }))} /></div>
@@ -496,7 +496,7 @@ export function VenueCityPage({ id, nav }: { id: string; nav: NavProps }) {
   ];
   return (
     <main id="main-content">
-      <PageHero route={route} nav={nav} h1={venueTitle(v.id)} intro={v.intro} image={v.image} imageAlt={v.imageAlt} />
+      <PageHero route={route} nav={nav} ctaLabel="Request a venue shortlist" h1={venueTitle(v.id)} intro={v.intro} image={v.image} imageAlt={v.imageAlt} />
       {v.groups.map((g, i) => (
         <Slide key={g.h} dark={i % 2 === 1} label={g.h}>
           <HeadRow dark={i % 2 === 1} title={g.h} intro={g.intro} />
