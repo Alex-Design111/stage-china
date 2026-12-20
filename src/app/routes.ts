@@ -101,6 +101,7 @@ const ORGANIZATION = {
   "@type": "ProfessionalService",
   "@id": ORG_ID,
   name: "Stagency China",
+  alternateName: "Stagency",
   legalName: "Stagency China by New Imagination DMC Group China",
   url: SITE_ORIGIN + "/",
   logo: SITE_ORIGIN + "/assets/stagency-logo-footer.png",
@@ -128,7 +129,7 @@ const ORGANIZATION = {
   },
 };
 
-const WEBSITE = { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_ORIGIN}/#website`, name: "Stagency China", url: SITE_ORIGIN + "/", publisher: orgRef, inLanguage: "en" };
+const WEBSITE = { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_ORIGIN}/#website`, name: "Stagency China", alternateName: "Stagency", url: SITE_ORIGIN + "/", publisher: orgRef, inLanguage: ["en", "ru", "it"] };
 
 function breadcrumbs(items: Crumb[]) {
   return {
@@ -384,9 +385,9 @@ function seoForBase(r: Route): Seo {
       };
     default:
       return {
-        title: "Event Agency in China: Production & Management | Stagency China",
-        description: "Event agency in China for international companies: event production and management for galas, conferences and launches in Shanghai, Beijing, Shenzhen and Hong Kong.",
-        path: "/", image: DEFAULT_IMAGE, updated: "2026-12-01", alternates: LANG_VERSIONS,
+        title: "Stagency China | Event Production & Exhibition Agency",
+        description: "Stagency China produces corporate events, conferences and product launches and builds exhibition stands in Shanghai, Beijing, Shenzhen and Hong Kong.",
+        path: "/", image: DEFAULT_IMAGE, updated: "2026-12-20", alternates: LANG_VERSIONS,
         jsonLd: [ORGANIZATION, WEBSITE, faqPage(C.homeSeo.faq)],
       };
   }

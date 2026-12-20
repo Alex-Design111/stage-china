@@ -226,9 +226,9 @@ export const C = {
   // Until a case has one, the gallery shows a placeholder in dev mode only.
   // Search-facing text on the home page (SEO plan, 1 Dec 2026)
   homeSeo: {
-    h1: "Event agency in China: event production and on-site support",
+    h1: "Stagency China — event production and exhibition stands",
     introTitle: "Event agency in China for production and management",
-    intro: "Stagency China is an event agency in China for international businesses, handling event production and event management. We plan, design, build and run gala dinners, conferences, launches, incentive events and exhibition stands in Shanghai, Beijing, Shenzhen, Hong Kong and across the country, with full DMC support from New Imagination DMC Group China for hotels, transport and programmes.",
+    intro: "Stagency China is an event agency based in Shanghai. We help international teams produce events and exhibit across China. We plan, design, build and run gala dinners, conferences, launches, incentive events and exhibition stands in Shanghai, Beijing, Shenzhen, Hong Kong and across the country, with full DMC support from New Imagination DMC Group China for hotels, transport and programmes.",
     support: {
       title: "Event support for agencies and planners",
       body: "Planning an event in China from abroad? We're your production partner in China: venues, suppliers, permits, staging, AV and on-site crew, with one producer reporting to you in English, Russian or Italian.",
