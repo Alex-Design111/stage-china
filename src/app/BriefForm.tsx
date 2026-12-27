@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import type { ContentType } from "./content";
-import { trackLead } from "./analytics";
+import { trackLead, trackBrief } from "./analytics";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -18,6 +18,12 @@ export function BriefForm({ c, onClose, form, lang, hints = EN_HINTS }: {
 }) {
   const f = form ?? c.ending.form;
   const [status, setStatus] = useState<Status>("idle");
+  const started = useRef(false);
+  const opened = useRef(false);
+  useEffect(() => {
+    if (!opened.current) trackBrief("brief_open");
+    opened.current = true;
+  }, []);
   const first = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -44,6 +50,7 @@ export function BriefForm({ c, onClose, form, lang, hints = EN_HINTS }: {
       onClose();
       window.dispatchEvent(new CustomEvent("stagency:navigate", { detail: "/thank-you" }));
     } catch {
+      trackBrief("brief_error");
       setStatus("error");
     }
   };
@@ -69,7 +76,10 @@ export function BriefForm({ c, onClose, form, lang, hints = EN_HINTS }: {
             <h2 id="brief-title" className="display pr-12" style={{ fontSize: "clamp(1.8rem, 4vw, 2.6rem)" }}>{f.title}</h2>
             <p className="mt-4 text-[14px] leading-relaxed text-black/70 max-w-[46ch]">{f.intro}</p>
 
-            <form name="brief" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="company-website" onSubmit={submit} className="mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-5">
+            <form name="brief" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="company-website" onSubmit={submit} onInput={() => {
+              if (!started.current) trackBrief("brief_start");
+              started.current = true;
+            }} className="mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-5">
               <input type="hidden" name="form-name" value="brief" />
               {lang && <input type="hidden" name="language" value={lang} />}
               {/* spam trap: people never see or fill this */}
@@ -79,9 +89,9 @@ export function BriefForm({ c, onClose, form, lang, hints = EN_HINTS }: {
               <div><label className={label} htmlFor="b-email">{f.fields.email} *</label><input id="b-email" name="email" type="email" required autoComplete="email" className={input} /></div>
               <div><label className={label} htmlFor="b-company">{f.fields.company}</label><input id="b-company" name="company" autoComplete="organization" className={input} /></div>
               <div><label className={label} htmlFor="b-phone">{f.fields.phone}</label><input id="b-phone" name="phone" autoComplete="tel" className={input} /></div>
-              <div><label className={label} htmlFor="b-city">{f.fields.city} *</label><input id="b-city" name="city" required placeholder={hints.city} className={input} /></div>
-              <div><label className={label} htmlFor="b-dates">{f.fields.dates} *</label><input id="b-dates" name="dates" required placeholder={hints.dates} className={input} /></div>
-              <div><label className={label} htmlFor="b-guests">{f.fields.guests} *</label><input id="b-guests" name="guests" required inputMode="numeric" placeholder={hints.guests} className={input} /></div>
+              <div><label className={label} htmlFor="b-city">{f.fields.city}</label><input id="b-city" name="city" placeholder={hints.city} className={input} /></div>
+              <div><label className={label} htmlFor="b-dates">{f.fields.dates}</label><input id="b-dates" name="dates" placeholder={hints.dates} className={input} /></div>
+              <div><label className={label} htmlFor="b-guests">{f.fields.guests}</label><input id="b-guests" name="guests" inputMode="numeric" placeholder={hints.guests} className={input} /></div>
               <div>
                 <label className={label} htmlFor="b-format">{f.fields.format}</label>
                 <select id="b-format" name="format" defaultValue="" className={input}>

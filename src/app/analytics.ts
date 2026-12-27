@@ -18,6 +18,12 @@ const ym = (...args: unknown[]) => {
   (window as unknown as { ym?: Gtag }).ym?.(Number(YANDEX_METRICA_ID), ...args);
 };
 
+const landing = typeof window === "undefined" ? "" : window.location.pathname;
+
+export function trackBrief(event: "proposal_click" | "venue_shortlist_click" | "brief_open" | "brief_start" | "brief_error") {
+  gtag()?.("event", event, { landing_path: landing, source_path: window.location.pathname });
+}
+
 let lastPath = "";
 export function trackPageView(path: string, title: string) {
   const g = gtag();
@@ -28,12 +34,12 @@ export function trackPageView(path: string, title: string) {
 }
 
 export function trackContactClick(method: string) {
-  gtag()?.("event", "contact_click", { method });
+  gtag()?.("event", "contact_click", { method, landing_path: landing });
   ym("reachGoal", "contact_click", { method });
 }
 
 export function trackLead(format?: string) {
-  gtag()?.("event", "generate_lead", { form: "brief", format: format ?? "" });
+  gtag()?.("event", "generate_lead", { form: "brief", landing_path: landing, source_path: window.location.pathname, format: format ?? "" });
   ym("reachGoal", "lead", { format: format ?? "" });
 }
 

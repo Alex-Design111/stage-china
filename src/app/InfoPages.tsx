@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import type { ContentType } from "./content";
 import { IMGS } from "./images";
 import { Accordion, CaseCard, EndingSection, Picture, PointGrid, TitleRow } from "./ui";
+import { trackBrief } from "./analytics";
 import { casePath, servicePath, cityPath, guidePath, SUPPORT_PATH, VENUES_PATH, venuePath, venueTitle, crumbsFor, type Route } from "./routes";
 import { SERVICES, SERVICES_HUB, PROCESS, serviceById } from "./seo/services";
 import { CITIES, cityById } from "./seo/cities";
@@ -64,7 +65,10 @@ function PageHero({ route, nav, h1, intro, image, imageAlt, cta = true, ctaLabel
       <div className="max-w-[1360px] mx-auto">
         <Breadcrumbs route={route} go={nav.go} linkClick={nav.linkClick} />
         <TitleRow as="h1" title={h1} size={size} intro={intro} note={extra} dark
-          action={cta ? <a href="#contact" onClick={nav.linkClick(nav.toContact)} className={BTN}>{ctaLabel ?? nav.c.ending.briefCta}</a> : undefined} />
+          action={cta ? <a href="#contact" onClick={nav.linkClick(() => {
+            trackBrief(ctaLabel === "Request a venue shortlist" ? "venue_shortlist_click" : "proposal_click");
+            window.dispatchEvent(new Event("stagency:brief"));
+          })} className={BTN}>{ctaLabel ?? "Request an Event Proposal"}</a> : undefined} />
         {image && (
           <div className="relative mt-6 lg:mt-10 cut-lg overflow-hidden bg-zinc-900 h-[clamp(160px,calc(100svh-540px),560px)] lg:h-[clamp(150px,calc(100svh-520px),560px)]">
             <Picture src={image} alt={imageAlt ?? ""} loading="eager" sizes="(min-width: 1440px) 1360px, 100vw" className="absolute inset-0 w-full h-full object-cover" />
@@ -229,7 +233,7 @@ export function ServicesHubPage({ nav }: { nav: NavProps }) {
       <Slide dark label={SERVICES_HUB.blocks[0].h}>
         <HeadRow dark title={SERVICES_HUB.blocks[0].h} />
         <div className="mt-5 lg:mt-10"><BlockColumns dark blocks={SERVICES_HUB.blocks[0].p.map((p, i) => ({ h: i === 0 ? "No more juggling suppliers" : "Full DMC support behind us", p: [p] }))} /></div>
-        <LinkRow dark nav={nav} links={CITIES.map((c) => ({ label: `Event production in ${c.name}`, path: cityPath(c.id) }))} />
+        <LinkRow dark nav={nav} links={[...CITIES.map((c) => ({ label: `Event production in ${c.name}`, path: cityPath(c.id) })), { label: "Production support for agencies", path: SUPPORT_PATH }]} />
       </Slide>
       <ProcessSection dark={false} />
       <EndingSection c={nav.c} dark />
@@ -321,7 +325,7 @@ export function CityPage({ id, nav }: { id: string; nav: NavProps }) {
         <div className="mt-5 lg:mt-10"><PointGrid dark items={city.notes} /></div>
       </Slide>
       <CasesSection ids={city.cases} nav={nav} dark={false} title={`Our events in ${city.name}`}
-        links={city.services.map((sid) => ({ label: serviceById(sid)!.name, path: servicePath(sid) }))} />
+        links={[...city.services.map((sid) => ({ label: serviceById(sid)!.name, path: servicePath(sid) })), { label: "Event management in China", path: "/services" }, { label: "Agency partnerships", path: SUPPORT_PATH }]} />
       <FaqSection faq={city.faq} dark />
       <EndingSection c={nav.c} />
     </main>
@@ -349,7 +353,7 @@ export function SupportPage({ nav }: { nav: NavProps }) {
       </Slide>
       <ProcessSection dark title="How a project runs" />
       <CasesSection ids={SUPPORT.cases} nav={nav} dark={false} title="Events we've produced"
-        links={[...SERVICES.map((s) => ({ label: s.name, path: servicePath(s.id) })), { label: "Event venues", path: VENUES_PATH }, { label: "Event permits in China", path: guidePath("event-permits-china") }, { label: "How to plan an event in China", path: guidePath("how-to-plan-a-corporate-event-in-china") }]} />
+        links={[{ label: "Event production in Shanghai", path: cityPath("shanghai") }, { label: "Event management in China", path: "/services" }, ...SERVICES.map((s) => ({ label: s.name, path: servicePath(s.id) })), { label: "Event venues", path: VENUES_PATH }, { label: "Event permits in China", path: guidePath("event-permits-china") }, { label: "How to plan an event in China", path: guidePath("how-to-plan-a-corporate-event-in-china") }]} />
       <FaqSection faq={SUPPORT.faq} dark />
       <EndingSection c={nav.c} />
     </main>

@@ -1,4 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback, type ReactNode, type CSSProperties } from "react";
+import { trackBrief } from "./analytics";
 import { BriefForm, type FormText, type FormHints } from "./BriefForm";
 import { IMAGE_SIZES } from "./imageSizes";
 import { BRAND_ICONS } from "./brandIcons";
@@ -476,6 +477,11 @@ export function EndingSection({ c, dark = false, text, form, lang, hints, extra 
     return () => ro.disconnect();
   }, [fontSize]);
   const [briefOpen, setBriefOpen] = useState(false);
+  useEffect(() => {
+    const open = () => setBriefOpen(true);
+    window.addEventListener("stagency:brief", open);
+    return () => window.removeEventListener("stagency:brief", open);
+  }, []);
   const closeBrief = useCallback(() => setBriefOpen(false), []);
   return (
     <section id="contact" data-bg={dark ? "dark" : "light"} className={`slide slide-anim px-6 lg:px-20 ${dark ? "bg-black" : "bg-white"}`} aria-labelledby="contact-heading">
@@ -486,7 +492,7 @@ export function EndingSection({ c, dark = false, text, form, lang, hints, extra 
             {e.headline}
           </h2>
           <p className="mt-4 lg:mt-6 text-[13px] lg:text-[17px] leading-snug max-w-[34ch] font-medium">{e.sub}</p>
-          <button type="button" onClick={() => setBriefOpen(true)}
+          <button type="button" onClick={() => { trackBrief("proposal_click"); setBriefOpen(true); }}
             className="group mt-5 lg:mt-10 self-start max-w-full inline-flex flex-col items-start gap-1 bg-black text-white pl-9 pr-10 py-5 lg:pl-11 lg:pr-14 lg:py-6 cut-sm text-left transition-transform duration-150 active:scale-[0.98] hover:bg-[#1a1a1a]">
             <span className="text-[12px] font-bold" style={{ color: "var(--signal)" }}>{e.briefCtaLabel}</span>
             <span className="font-bold leading-tight" style={{ fontSize: "clamp(1rem, 1.4vw, 1.5rem)" }}>{e.briefCta}</span>

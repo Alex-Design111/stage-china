@@ -169,7 +169,7 @@ export const RU: Market = {
   },
   form: {
     title: "Расскажите о мероприятии",
-    intro: "Достаточно нескольких деталей. Мы вернёмся с первыми идеями и диапазоном бюджета.",
+    intro: "Расскажите, что уже известно о проекте. Достаточно указать имя и электронную почту.",
     fields: { name: "Ваше имя", email: "Email", company: "Компания", phone: "WhatsApp, Telegram или телефон", city: "Город", dates: "Даты", guests: "Количество гостей", format: "Формат", budget: "Бюджет", message: "О мероприятии" },
     formats: ["Гала-ужин", "Конференция", "Мероприятие или активность", "Выставочный стенд", "Партнёрство для агентства", "Другое"],
     budgets: ["До US$30 000", "US$30 000–100 000", "US$100 000–300 000", "Более US$300 000", "Пока не знаю"],
@@ -300,7 +300,7 @@ export const IT: Market = {
   },
   form: {
     title: "Raccontateci il vostro evento",
-    intro: "Bastano pochi dettagli. Torneremo da voi con le prime idee e una stima del budget.",
+    intro: "Condividete i dettagli che avete già. Bastano il nome e l’indirizzo email.",
     fields: { name: "Nome", email: "Email", company: "Azienda", phone: "WhatsApp, WeChat o telefono", city: "Città", dates: "Date", guests: "Numero di ospiti", format: "Formato", budget: "Budget", message: "L'evento in breve" },
     formats: ["Cena di gala", "Conferenza", "Evento o attività", "Stand fieristico", "Collaborazione per agenzie", "Altro"],
     budgets: ["Meno di US$30.000", "US$30.000–100.000", "US$100.000–300.000", "Oltre US$300.000", "Non ancora definito"],

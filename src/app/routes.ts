@@ -385,9 +385,9 @@ function seoForBase(r: Route): Seo {
       };
     default:
       return {
-        title: "Stagency China | Event Production & Exhibition Agency",
+        title: "Stagency China | Full-Service Event Agency in China",
         description: "Stagency China produces corporate events, conferences and product launches and builds exhibition stands in Shanghai, Beijing, Shenzhen and Hong Kong.",
-        path: "/", image: DEFAULT_IMAGE, updated: "2026-12-20", alternates: LANG_VERSIONS,
+        path: "/", image: DEFAULT_IMAGE, updated: "2026-12-27", alternates: LANG_VERSIONS,
         jsonLd: [ORGANIZATION, WEBSITE, faqPage(C.homeSeo.faq)],
       };
   }

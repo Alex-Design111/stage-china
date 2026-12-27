@@ -12,7 +12,7 @@ import { TeamPage } from "./TeamPage";
 import { ServicesHubPage, ServicePage, CityPage, SupportPage, GuidesHubPage, GuidePage, VenuesHubPage, VenueCityPage, ThanksPage, type NavProps } from "./InfoPages";
 import { SERVICES } from "./seo/services";
 import { CITIES } from "./seo/cities";
-import { trackPageView, trackContactClick } from "./analytics";
+import { trackPageView, trackContactClick, trackBrief } from "./analytics";
 import { animateScrollTo, useSectionPaging } from "./smoothScroll";
 import { parsePath, routePath, seoFor, jsonLdFor, casePath, servicePath, cityPath, SUPPORT_PATH, SITE_ORIGIN, type Seo, type Route } from "./routes";
 
@@ -348,7 +348,12 @@ export default function App({ initialPath }: { initialPath?: string }) {
                   <h1 className="text-white text-[12px] sm:text-[13px] lg:text-[14px] font-bold leading-snug text-balance m-0">{c.homeSeo.h1}</h1>
                   <p className="mt-1 text-white/70 text-[11px] sm:text-[12px] lg:text-[13px] leading-snug text-balance m-0">{c.whatWeDo.heroLine}</p>
                 </div>
-                <div className="empty:hidden shrink-0">
+                <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-end">
+                  <button type="button" className="btn btn-brand cut-sm !px-4 !py-2.5 !text-[11px]" onClick={() => {
+                    trackBrief("proposal_click");
+                    window.dispatchEvent(new Event("stagency:brief"));
+                  }}>Request an Event Proposal</button>
+                  <a href="/portfolio" onClick={linkClick(() => go("/portfolio"))} className="text-[12px] font-bold underline underline-offset-4">Explore Our Projects</a>
                   <Placeholder ready={c.hero.reel.ready} label="showreel" compact>
                     <button onClick={() => c.hero.reel.url && setReelOpen(true)}
                       className="btn bg-white text-black hover:bg-[color:var(--signal)] hover:text-white gap-2 !px-4 !py-2.5 !text-[11px] lg:!text-[12px]">

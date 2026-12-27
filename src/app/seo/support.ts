@@ -4,11 +4,11 @@
 import type { Faq, TextBlock } from "./types";
 
 export const SUPPORT = {
-  updated: "2026-12-01",
-  metaTitle: "Event Support in China for Agencies & Planners | Stagency",
+  updated: "2026-12-27",
+  metaTitle: "Event Production Partner in China for Agencies | Stagency China",
   metaDescription: "Your production partner in China: venues, suppliers, permits, staging, AV and on-site crew for agencies, planners and private clients abroad. EN, RU, IT spoken.",
-  h1: "Event support in China for agencies and planners",
-  intro: "Your production partner in China. We take on venues, suppliers, permits, staging, AV and on-site crew for agencies, PCOs, DMCs, corporate event teams and private clients abroad, with one producer reporting to you in English, Russian or Italian.",
+  h1: "Your Local Event Production Partner in China",
+  intro: "Bring us a client brief or a finished design. Your agency keeps the client relationship while our team sources venues, coordinates local suppliers and runs production on site. One producer reports to you in English, Russian or Italian.",
   image: "/assets/content/great-wall-gala-setup-aerial.jpg",
   imageAlt: "Our crew in black preparing a gala dinner set with dragon stage décor at the Great Wall",
   whoFor: [

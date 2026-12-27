@@ -3,11 +3,11 @@
 import type { Faq, ServicePage } from "./types";
 
 export const SERVICES_HUB = {
-  updated: "2026-12-01",
-  metaTitle: "Event Agency Services in China | Stagency China",
-  metaDescription: "Planning, design, build, AV and shows for events in China: everything an international company needs, from one production team.",
-  h1: "Event agency services in China",
-  intro: "Everything an international company needs to run an event in China, from one production team: planning and permits, design and build, AV and show technology, performers and on-site crew. We work across Shanghai, Beijing, Shenzhen, Hong Kong and wherever your programme goes.",
+  updated: "2026-12-27",
+  metaTitle: "Event Management Company in China | Stagency China",
+  metaDescription: "Plan a conference, gala or launch in China with one multilingual team for venue sourcing, supplier management, production and on-site delivery.",
+  h1: "Event Management Services in China",
+  intro: "Stagency China manages corporate events for international teams. We turn your brief into a creative concept, shortlist venues and coordinate suppliers. Your producer manages the budget, technical rehearsals and show day, with support for hotels and transport from our DMC team.",
   image: "/assets/content/great-wall-stage-show.jpg",
   imageAlt: "Show on an LED stage between golden dragons at a Great Wall gala dinner",
   blocks: [
