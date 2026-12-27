@@ -27,11 +27,20 @@ export function BriefForm({ c, onClose, form, lang, hints = EN_HINTS }: {
   const first = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    const previous = document.activeElement;
+    const overflow = document.body.style.overflow;
+    const root = document.getElementById("root");
+    if (root) root.inert = true;
     document.body.style.overflow = "hidden";
-    first.current?.focus();
+    first.current?.focus({ preventScroll: true });
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", esc);
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", esc); };
+    return () => {
+      document.body.style.overflow = overflow;
+      if (root) root.inert = false;
+      window.removeEventListener("keydown", esc);
+      if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
+    };
   }, [onClose]);
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -56,11 +65,11 @@ export function BriefForm({ c, onClose, form, lang, hints = EN_HINTS }: {
   };
 
   const label = "block text-[12px] font-bold mb-1.5";
-  const input = "w-full bg-transparent border-b-2 border-black/25 focus:border-black outline-none py-2 text-[15px] transition-colors";
+  const input = "w-full bg-transparent border-b-2 border-black/25 focus:border-black outline-none py-2 text-[16px] transition-colors";
 
   return (
     <div className="reel-in fixed inset-0 z-[300] bg-black/70 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="brief-title" onClick={onClose}>
-      <div className="relative bg-white text-black w-full max-w-[640px] h-full overflow-y-auto px-6 sm:px-10 py-8 sm:py-12" onClick={(e) => e.stopPropagation()}>
+      <div className="relative bg-white text-black w-full max-w-[640px] h-full overflow-y-auto overscroll-contain px-6 sm:px-10 py-8 sm:py-12" onClick={(e) => e.stopPropagation()}>
         <button onClick={onClose} className="absolute top-4 right-4 w-11 h-11 flex items-center justify-center bg-black text-white hover:bg-[color:var(--signal)] transition-colors" aria-label={f.close}>
           <X size={20} />
         </button>

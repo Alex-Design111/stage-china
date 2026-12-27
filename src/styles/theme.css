@@ -317,3 +317,8 @@ html.snap.js-paging { scroll-snap-type: none; }
 @utility trim-cap {
   margin-block: calc((1.24em - 1lh) / 2 - 0.245em);
 }
+
+/* Keep long Russian display words intact where possible on narrow screens. */
+@media (max-width: 440px) {
+  main:lang(ru) .display.trim-cap { font-size: min(7vw, 1.8rem) !important; }
+}

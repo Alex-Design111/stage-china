@@ -331,7 +331,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
             </div>
 
             {/* Centre: the full logo lockup (with "by New Imagination…") and the slogan, with clear air between them */}
-            <div className="relative z-10 flex flex-col items-center justify-center px-5 pt-[72px] lg:pt-[84px] pb-[150px] lg:pb-[110px] h-full">
+            <div className="relative z-10 flex flex-col items-center justify-center px-5 pt-[72px] lg:pt-[84px] pb-[206px] lg:pb-[110px] h-full">
               <div style={{ width: "min(500px, 78vw)", filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.4)) drop-shadow(0 2px 8px rgba(0,0,0,0.22))" }}>
                 <div className="hero-logo m-0">
                   <img src="/assets/stagency-logo-hero.png" alt="Stagency China by New Imagination DMC Group China"
@@ -348,15 +348,15 @@ export default function App({ initialPath }: { initialPath?: string }) {
                   <h1 className="text-white text-[12px] sm:text-[13px] lg:text-[14px] font-bold leading-snug text-balance m-0">{c.homeSeo.h1}</h1>
                   <p className="mt-1 text-white/70 text-[11px] sm:text-[12px] lg:text-[13px] leading-snug text-balance m-0">{c.whatWeDo.heroLine}</p>
                 </div>
-                <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-end">
-                  <button type="button" className="btn btn-brand cut-sm !px-4 !py-2.5 !text-[11px]" onClick={() => {
+                <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-end">
+                  <button type="button" className="btn btn-brand cut-sm !px-4 !py-2.5 !text-[11px] min-h-[44px]" onClick={() => {
                     trackBrief("proposal_click");
                     window.dispatchEvent(new Event("stagency:brief"));
                   }}>Request an Event Proposal</button>
-                  <a href="/portfolio" onClick={linkClick(() => go("/portfolio"))} className="text-[12px] font-bold underline underline-offset-4">Explore Our Projects</a>
+                  <a href="/portfolio" onClick={linkClick(() => go("/portfolio"))} className="btn bg-black/80 text-white border border-white hover:bg-black !px-2 sm:!px-4 !py-2.5 !text-[11px] min-h-[44px]">View Our Cases</a>
                   <Placeholder ready={c.hero.reel.ready} label="showreel" compact>
                     <button onClick={() => c.hero.reel.url && setReelOpen(true)}
-                      className="btn bg-white text-black hover:bg-[color:var(--signal)] hover:text-white gap-2 !px-4 !py-2.5 !text-[11px] lg:!text-[12px]">
+                      className="btn bg-white text-black hover:bg-[color:var(--signal)] hover:text-white gap-2 min-h-[44px] !px-2 sm:!px-4 !py-2.5 !text-[11px] lg:!text-[12px]">
                       <Play size={11} fill="currentColor" aria-hidden="true" />
                       {c.hero.reel.label}
                     </button>
@@ -579,7 +579,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
       {/* ── FOOTER ─────────────────────────────────────── */}
       <footer id="contacts" data-bg="dark" className="snap-end bg-black text-white border-t border-white/15 px-6 lg:px-20 pt-16 lg:pt-20 pb-10">
         <div className="max-w-[1360px] mx-auto">
-          <div className="grid gap-10 md:gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.9fr_1fr]">
+          <div className="grid grid-cols-1 gap-10 md:gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.9fr_1fr]">
             <div>
               {/* logo and slogan share one width */}
               <div className="w-[260px] lg:w-[300px]">
@@ -630,7 +630,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
               <h2 className="text-[12px] font-bold text-white/50 mb-4">Contact</h2>
               <ul className="space-y-2.5 text-[14px] font-bold">
                 {c.ending.contacts.filter((x) => x.href).map((x) => (
-                  <li key={x.label}><a href={x.href} className="text-white/85 hover:text-[color:var(--signal)] transition-colors break-words">{x.value}</a></li>
+                  <li key={x.label}><a href={x.href} className="text-white/85 hover:text-[color:var(--signal)] transition-colors [overflow-wrap:anywhere]">{x.value}</a></li>
                 ))}
                 <li><WeChatLink m={c.footer.messengers} className="text-white/85 hover:text-[color:var(--signal)] transition-colors font-bold">WeChat: scan our QR code</WeChatLink></li>
               </ul>

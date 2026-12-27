@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { useState, useEffect, useLayoutEffect, useRef, useCallback, type ReactNode, type CSSProperties } from "react";
 import { trackBrief } from "./analytics";
 import { BriefForm, type FormText, type FormHints } from "./BriefForm";
@@ -136,7 +137,7 @@ export function TitleRow({ title, as: Tag = "h2", id, size, intro, note, action,
   const text = intro || note;
   return (
     <div className={`grid ${cols} gap-x-20 gap-y-5 ${text ? "lg:items-start" : action ? "items-end" : ""} ${className}`}>
-      <Tag id={id} className={`display trim-cap ${titleClassName}`} style={{ fontSize: size }}>{title}</Tag>
+      <Tag id={id} className={`display trim-cap min-w-0 [overflow-wrap:anywhere] ${titleClassName}`} style={{ fontSize: size }}>{title}</Tag>
       {text ? (
         <div className="flex flex-col gap-4 lg:gap-5 lg:items-end lg:self-stretch lg:justify-between">
           {intro && <p className={`trim-cap text-[13px] lg:text-[16px] leading-relaxed max-w-[56ch] lg:text-right ${dark ? "text-white/75" : "text-black/70"}`}>{intro}</p>}
@@ -248,7 +249,7 @@ export function WeChatLink({ m, className, children, ariaLabel, title }: {
   return (
     <>
       <button type="button" data-contact="wechat" onClick={() => setOpen(true)} className={className} aria-haspopup="dialog" aria-label={ariaLabel} title={title}>{children}</button>
-      {open && <WeChatModal m={m} onClose={close} />}
+      {open && createPortal(<WeChatModal m={m} onClose={close} />, document.body)}
     </>
   );
 }
@@ -510,7 +511,7 @@ export function EndingSection({ c, dark = false, text, form, lang, hints, extra 
           <Picture src={e.photo} alt={e.photoAlt} sizes="(min-width: 1024px) 50vw, 100vw" className="absolute inset-0 w-full h-full object-cover" />
         </div>
       </div>
-      {briefOpen && <BriefForm c={c} onClose={closeBrief} form={form} lang={lang} hints={hints} />}
+      {briefOpen && createPortal(<BriefForm c={c} onClose={closeBrief} form={form} lang={lang} hints={hints} />, document.body)}
     </section>
   );
 }
