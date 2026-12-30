@@ -77,6 +77,13 @@ export const C = {
         image: "/assets/projects/wild-dining-yangshuo-6.jpg",
         alt: "Outdoor dinner tables under chandelier arches set among the karst peaks of Yangshuo",
       },
+      {
+        title: "Launches",
+        service: "launch-events",
+        body: "Product presentations, brand introductions and launch ceremonies in China.",
+        image: "/assets/content/kinetic-light-installation.jpg",
+        alt: "Suspended rings of pink and blue light above a Beijing event",
+      },
     ],
     extra: {
       title: "Planning something truly outstanding? We'll build it.",
@@ -368,7 +375,7 @@ export const C = {
         budget: "Budget range",
         message: "About the event",
       },
-      formats: ["Gala dinner", "Conference", "Event or activity", "Exhibition stand", "Agency partnership", "Something else"],
+      formats: ["Gala dinner", "Conference", "Launch event or product presentation", "Event or activity", "Exhibition stand", "Agency partnership", "Something else"],
 
       budgets: ["Under US$30,000", "US$30,000–100,000", "US$100,000–300,000", "Over US$300,000", "Not sure yet"],
       submit: "Send brief",

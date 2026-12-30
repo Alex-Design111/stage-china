@@ -457,17 +457,17 @@ export default function App({ initialPath }: { initialPath?: string }) {
             <div className="max-w-[1360px] mx-auto">
               <SectionHeading light className="mb-[clamp(1rem,4svh,3.5rem)]"><span id="wwd-heading">{c.whatWeDo.headline}</span></SectionHeading>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5 lg:gap-8">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5">
                 {c.whatWeDo.items.map((item) => (
                   <article key={item.title}>
                     <a href={servicePath(item.service)} onClick={linkClick(() => go(servicePath(item.service)))} aria-label={`${item.title}: our ${item.title.toLowerCase()} service`}
-                      className="group block relative overflow-hidden bg-zinc-800 cut-md h-[clamp(90px,calc((100svh-370px)/3),260px)] md:h-[clamp(200px,calc(100svh-400px),520px)]">
-                      <Picture src={item.image} alt={item.alt} sizes="(min-width: 768px) 33vw, 100vw" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
+                      className="group block relative overflow-hidden bg-zinc-800 cut-md h-[clamp(125px,calc((100svh-360px)/2),310px)] lg:h-[clamp(200px,calc(100svh-400px),480px)]">
+                      <Picture src={item.image} alt={item.alt} sizes="(min-width: 1024px) 25vw, 50vw" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
                       {/* even shade so the centred title reads on any photo */}
                       <div className="absolute inset-0 bg-black/35 transition-colors duration-300 group-hover:bg-black/25" />
-                      <h3 className="display absolute inset-0 flex items-center justify-center text-center px-10 md:px-8 lg:px-10 text-white text-balance"
-                        style={{ fontSize: "clamp(1.3rem, 2.3vw, 2.4rem)", textShadow: "0 1px 12px rgba(0,0,0,0.35)" }}>
-                        {item.title}
+                      <h3 className="display absolute inset-0 flex items-center justify-center text-center px-1 text-white text-balance"
+                        style={{ fontSize: "clamp(0.75rem, 3.35vw, 1.65rem)" }}><span className="lg:text-[clamp(1rem,1.46vw,1.45rem)]" style={{ display: "block", textShadow: "0 1px 12px rgba(0,0,0,0.35)" }}>
+                        {item.title}</span>
                       </h3>
                       <span className="absolute bottom-0 left-[76px] right-0 h-[4px] bg-brand origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" aria-hidden="true" />
                     </a>

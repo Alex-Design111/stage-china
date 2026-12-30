@@ -765,7 +765,7 @@ export const GUIDES: Guide[] = [
         list: ["3–4 months before: concept, reveal moment, venue and schedule", "2–3 months before: approvals, production drawings, guest list and media plan", "4–6 weeks before: content, invitations, run of show", "Event week: build, technical rehearsal, full run-through"],
       },
     ],
-    services: ["events", "av-technical", "shows-entertainment"],
+    services: ["launch-events", "events", "av-technical", "shows-entertainment"],
     cities: ["shanghai", "beijing", "shenzhen-hong-kong"],
     cases: ["skyline-party-beijing", "event-80th-floor-beijing", "conference-250-beijing"],
   },

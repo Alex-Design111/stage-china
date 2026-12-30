@@ -45,7 +45,7 @@ export const CITIES: CityPage[] = [
       { h: "Permits", p: "Events open to the public with 1,000 or more participants need police approval. Private corporate events usually fall outside these rules, but venues may still ask for a safety plan, and outdoor or heritage sites have their own approvals." },
     ],
     cases: ["conference-400-shanghai", "gala-400-shanghai", "conference-100-shanghai", "tech-pavilion", "timber-booth"],
-    services: ["conferences", "gala-dinners", "events", "exhibition-stands"],
+    services: ["launch-events", "conferences", "gala-dinners", "events", "exhibition-stands"],
     faq: [
       { q: "Where is your Shanghai office?", a: "Room 3422, 34th Floor, Block A, Zhongyi Building, 580 Nanjing West Road, Jing'an District, Shanghai." },
       { q: "Can you organise events outside Shanghai, in Hangzhou or Suzhou?", a: "Yes. Our Shanghai team covers East China, and New Imagination DMC arranges transport and hotels for programmes across the region." },
@@ -93,7 +93,7 @@ export const CITIES: CityPage[] = [
       { h: "Lead times", p: "Three to six months for large galas and conferences; longer for heritage venues." },
     ],
     cases: ["great-wall-gala-beijing", "gala-1000-beijing", "conference-1000-beijing", "conference-250-beijing", "event-80th-floor-beijing", "skyline-party-beijing", "dinner-200-beijing", "tech-lounge"],
-    services: ["gala-dinners", "conferences", "events", "av-technical", "shows-entertainment"],
+    services: ["launch-events", "gala-dinners", "conferences", "events", "av-technical", "shows-entertainment"],
     faq: [
       { q: "Can we hold a private event at the Great Wall?", a: "Yes, at selected sections and venues that allow private events, with approvals from the site and the authorities. We've produced a 250-guest gala at the foot of a gate tower." },
       { q: "Do you have a team in Beijing?", a: "Yes. Our Beijing team covers project management, tech and AV, event design, logistics and procurement for North China." },
@@ -141,7 +141,7 @@ export const CITIES: CityPage[] = [
       { h: "Lead times", p: "Popular rooftop and harbour venues book early for the autumn and festive season." },
     ],
     cases: ["gala-40-hongkong"],
-    services: ["gala-dinners", "events", "conferences", "shows-entertainment"],
+    services: ["launch-events", "gala-dinners", "events", "conferences", "shows-entertainment"],
     faq: [
       { q: "Do you have a team in Shenzhen and Hong Kong?", a: "Yes. Our Shenzhen and Hong Kong team works from both cities and covers the Greater Bay Area." },
       { q: "Can you organise a programme across Shenzhen and Hong Kong?", a: "Yes. We plan cross-border transport, customs for equipment and suppliers on both sides." },

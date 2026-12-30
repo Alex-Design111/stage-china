@@ -156,8 +156,8 @@ export const SERVICES: ServicePage[] = [
     metaDescription: "Parties, launches and activities in China, from rooftops to heritage sites: concept, permits, build, shows and on-site crew.",
     h1: "Corporate events and activations in China",
     intro: "Parties, product launches, team events and brand activations in places your guests won't expect, from an 80th-floor lounge in Beijing to an open-air lawn in Yangshuo. We find the place, build the experience and run the night.",
-    image: "/assets/content/kinetic-light-installation.jpg",
-    imageAlt: "Kinetic light installation glowing in pink and blue above a party crowd",
+    image: "/assets/projects/wild-dining-yangshuo-6.jpg",
+    imageAlt: "Outdoor dining beneath the mountains of Yangshuo",
     blocks: [
       {
         h: "From an idea to a night people talk about",
@@ -193,10 +193,34 @@ export const SERVICES: ServicePage[] = [
     cases: ["skyline-party-beijing", "event-80th-floor-beijing", "wild-dining-yangshuo", "dinner-200-beijing"],
     cities: ["beijing", "shanghai", "shenzhen-hong-kong"],
     faq: [
-      {"q": "Can you manage a factory opening or brand activation?", "a": "Share the site rules, guest routes and proposed product reveal. We can scope a launch, opening ceremony or incentive event around the available space and access times."},
+      {"q": "Can you produce a brand activation alongside a launch?", "a": "We can plan a hands-on product area and a reception alongside the main presentation."},
       { q: "Can you organise team activities as part of an incentive trip?", a: "Yes. We design activities and cultural workshops, and with New Imagination DMC we combine them with hotels, transport and sightseeing." },
       { q: "Do you work outside the big cities?", a: "Yes. We've produced an outdoor gala dinner in Yangshuo, near Guilin, and we work wherever your programme goes in China." },
       ...COMMON_FAQ,
+    ],
+  },
+  {
+    id: "launch-events",
+    name: "Launch Events",
+    updated: "2026-12-30",
+    metaTitle: "Product Launch Events & Brand Experiences in China | Stagency China",
+    metaDescription: "Plan a brand debut, product presentation or launch ceremony in China with Stagency China. We handle venues, stage design, live demos and show production.",
+    h1: "Launch Events & Brand Experiences",
+    intro: "Introducing your brand to China or unveiling a new product? We plan the first look, from an intimate press preview in Shanghai to a live presentation for distributors in Beijing.",
+    image: "/assets/content/kinetic-light-installation.jpg",
+    imageAlt: "Pink and blue kinetic lighting suspended above an event in Beijing",
+    blocks: [
+      { h: "Brand introductions", p: ["Give local partners and journalists time with the people behind the brand. A short founder presentation can lead into guided previews, interviews and a private reception."] },
+      { h: "Product presentations", p: ["Show the product in use. For a small device, a close-up camera can bring the demonstration to the back row. Guests can then try it at staffed stations."] },
+      { h: "Launch ceremonies", p: ["For a joint launch, we rehearse the speakers, countdown and reveal together. Lighting, sound and screen content follow the same cue so the audience and cameras catch the moment."] },
+    ],
+    handle: ["Venue scouting and floor plans", "Stage and display design", "Product reveals and live demos", "Bilingual presenters and interpretation", "LED screens, lighting and sound", "Show calling and rehearsals", "Photography and live streaming", "Guest registration and VIP receptions"],
+    cases: ["conference-1000-beijing", "skyline-party-beijing", "conference-400-shanghai"],
+    cities: ["shanghai", "beijing", "shenzhen-hong-kong"],
+    faq: [
+      { q: "Can we combine a press preview with a distributor event?", a: "Yes. We can schedule interviews and product photography before the main presentation, then reset the room for demonstrations and partner meetings." },
+      { q: "Can our team present from overseas?", a: "We can connect remote speakers to the stage, rehearse the handover and prepare a recorded backup for the presentation." },
+      { q: "What do you need to plan a reveal?", a: "Tell us who will attend and what they should see first. Product dimensions, power needs, a preferred city and a launch date help us check venues and plan the demonstration." },
     ],
   },
   {

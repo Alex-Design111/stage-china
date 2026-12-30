@@ -242,7 +242,7 @@ export function PlanningLinks({ nav }: { nav: NavProps }) {
 
 export function ServicesHubPage({ nav }: { nav: NavProps }) {
   const route: Route = { page: "services", caseId: null };
-  const tiles: Tile[] = [...serviceTiles(), { href: "/guides", title: "Planning guides", image: "/assets/content/themed-lantern-dinner.jpg", alt: "Long-table dinner under hanging lanterns in a themed Chinese restaurant" }];
+  const tiles = serviceTiles();
   return (
     <main id="main-content">
       <PageHero route={route} nav={nav} h1={SERVICES_HUB.h1} intro={SERVICES_HUB.intro} image={SERVICES_HUB.image} imageAlt={SERVICES_HUB.imageAlt} />
@@ -253,7 +253,7 @@ export function ServicesHubPage({ nav }: { nav: NavProps }) {
       <Slide dark label={SERVICES_HUB.blocks[0].h}>
         <HeadRow dark title={SERVICES_HUB.blocks[0].h} />
         <div className="mt-5 lg:mt-10"><BlockColumns dark blocks={SERVICES_HUB.blocks[0].p.map((p, i) => ({ h: i === 0 ? "No more juggling suppliers" : "Full DMC support behind us", p: [p] }))} /></div>
-        <LinkRow dark nav={nav} links={[...regionalLinks,...CITIES.map((c) => ({ label: `Event production in ${c.name}`, path: cityPath(c.id) })), { label: "Production support for agencies", path: SUPPORT_PATH }]} />
+        <LinkRow dark nav={nav} links={[{ label: "Planning guides", path: "/guides" }, ...regionalLinks,...CITIES.map((c) => ({ label: `Event production in ${c.name}`, path: cityPath(c.id) })), { label: "Production support for agencies", path: SUPPORT_PATH }]} />
       </Slide>
       <ProcessSection dark={false} />
       <EndingSection c={nav.c} dark />
@@ -269,7 +269,7 @@ export function ServicePage({ id, nav }: { id: string; nav: NavProps }) {
   const cityLinks = s.cities.map((cid) => ({ label: `${s.name} in ${cityById(cid)!.name}`, path: cityPath(cid) }));
   return (
     <main id="main-content">
-      <PageHero route={route} nav={nav} h1={s.h1} intro={s.intro} image={s.image} imageAlt={s.imageAlt} />
+      <PageHero route={route} nav={nav} ctaLabel={id === "launch-events" ? "Plan Your Launch Event" : undefined} h1={s.h1} intro={s.intro} image={s.image} imageAlt={s.imageAlt} />
       <Slide dark={false} label="What to expect">
         <HeadRow dark={false} title="What to expect" />
         <div className="mt-5 lg:mt-10"><BlockColumns dark={false} blocks={s.blocks} /></div>
@@ -280,12 +280,12 @@ export function ServicePage({ id, nav }: { id: string; nav: NavProps }) {
         <div className="mt-5 lg:mt-10"><RuledList dark items={s.handle} /></div>
       </Slide>
       <ProcessSection dark={false} />
-      <CasesSection ids={s.cases} nav={nav} dark title={`${s.name}: our cases`} links={[...regionalLinks,...cityLinks, ...(SERVICE_EXTRA[id] ?? [])]} />
+      <CasesSection ids={s.cases} nav={nav} dark title={id === "launch-events" ? "Related production work" : `${s.name}: our cases`} links={[...regionalLinks,...cityLinks, ...(SERVICE_EXTRA[id] ?? [])]} />
       <FaqSection faq={s.faq} dark={false} />
       <Slide dark label="More services">
         <HeadRow dark title="More services"
           action={<a href="/services" onClick={nav.linkClick(() => nav.go("/services"))} className={BTN}>All services</a>} />
-        <div className="mt-5 lg:mt-10"><Tiles items={serviceTiles(id)} nav={nav} /></div>
+        <div className="mt-5 lg:mt-10"><Tiles items={serviceTiles(id)} cols={4} nav={nav} /></div>
       </Slide>
       <EndingSection c={nav.c} />
     </main>
@@ -296,7 +296,8 @@ export function ServicePage({ id, nav }: { id: string; nav: NavProps }) {
 const SERVICE_EXTRA: Record<string, { label: string; path: string }[]> = {
   "gala-dinners": [{ label: "Unique event venues", path: VENUES_PATH }, { label: "Chinese shows for gala dinners", path: guidePath("chinese-cultural-performances-for-corporate-events") }, { label: "Choosing a venue in Shanghai", path: guidePath("event-venues-shanghai") }],
   conferences: [{ label: "Event venues in China", path: VENUES_PATH }, { label: "How to plan a corporate event in China", path: guidePath("how-to-plan-a-corporate-event-in-china") }, { label: "Event permits in China", path: guidePath("event-permits-china") }],
-  events: [{ label: "Unique event venues", path: VENUES_PATH }, { label: "How to organise a product launch", path: guidePath("product-launch-china") }, { label: "Best time for events in China", path: guidePath("best-time-for-events-in-china") }],
+  "launch-events": [{ label: "How to organise a product launch", path: guidePath("product-launch-china") }, { label: "Find a venue", path: VENUES_PATH }],
+  events: [{ label: "Launch events and product presentations", path: servicePath("launch-events") }, { label: "Unique event venues", path: VENUES_PATH }, { label: "How to organise a product launch", path: guidePath("product-launch-china") }, { label: "Best time for events in China", path: guidePath("best-time-for-events-in-china") }],
   "av-technical": [{ label: "Event permits in China", path: guidePath("event-permits-china") }, { label: "Event support for agencies", path: SUPPORT_PATH }],
   "shows-entertainment": [{ label: "Chinese cultural performances guide", path: guidePath("chinese-cultural-performances-for-corporate-events") }, { label: "Unique event venues", path: VENUES_PATH }],
   "exhibition-stands": [{ label: "Stand at the Canton Fair", path: guidePath("canton-fair-exhibition-stand") }, { label: "Stand at CIIE Shanghai", path: guidePath("ciie-exhibition-stand") }, { label: "Event permits in China", path: guidePath("event-permits-china") }],
@@ -437,6 +438,7 @@ export function GuidePage({ id, nav }: { id: string; nav: NavProps }) {
   return (
     <main id="main-content">
       <PageHero route={route} nav={nav} h1={g.h1} intro={g.intro} image={g.image} imageAlt={g.imageAlt} ctaLabel={regional ? (id === singapore ? "Discuss your China project" : "Plan your regional event")
+        : id === "product-launch-china" ? "Plan Your Launch Event"
         : id.includes("event-venues") ? "Request a venue shortlist"
         : id.includes("exhibition-stand") ? "Discuss your stand"
         : id === "corporate-incentive-trips-china" ? "Plan an incentive trip"
@@ -536,6 +538,7 @@ export function VenueCityPage({ id, nav }: { id: string; nav: NavProps }) {
     { label: "Gala dinners", path: servicePath("gala-dinners") },
     { label: "Corporate events", path: servicePath("events") },
     { label: "Conferences", path: servicePath("conferences") },
+    { label: "Launch events", path: servicePath("launch-events") },
     ...others,
   ];
   return (

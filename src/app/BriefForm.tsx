@@ -112,7 +112,7 @@ export function BriefForm({ c, onClose, form, lang, hints = EN_HINTS }: {
                   <div><label className={label} htmlFor="b-guests">{f.fields.guests}</label><input id="b-guests" name="guests" inputMode="numeric" placeholder={hints.guests} className={input} /></div>
                   <div>
                     <label className={label} htmlFor="b-format">{f.fields.format}</label>
-                    <select id="b-format" name="format" defaultValue="" className={input}>
+                    <select id="b-format" name="format" defaultValue={!lang && ["/services/launch-events", "/guides/product-launch-china"].includes(window.location.pathname) ? f.formats.find(x => x.startsWith("Launch event")) ?? "" : ""} className={input}>
                       <option value="" disabled>{hints.choose}</option>
                       {f.formats.map((x) => <option key={x}>{x}</option>)}
                     </select>
