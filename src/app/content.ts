@@ -1,4 +1,4 @@
-export type Page = "home" | "portfolio" | "case" | "team" | "services" | "service" | "city" | "support" | "guides" | "guide" | "venues" | "venue" | "thanks" | "market";
+export type Page = "home" | "portfolio" | "case" | "careers" | "team" | "services" | "service" | "city" | "support" | "guides" | "guide" | "venues" | "venue" | "thanks" | "market";
 
 export type CaseItem = {
   id: string;
@@ -15,7 +15,7 @@ export const C = {
       { label: "Services", path: "/services" },
       { label: "Cases", path: "/portfolio" },
       { label: "Cities", path: "cities" },
-      { label: "For agencies", path: "/event-support-china" },
+      { label: "Agency partners", path: "/event-support-china" },
       { label: "Team", path: "/team" },
     ],
     // Footer "Explore" column: home sections and main pages
@@ -24,6 +24,7 @@ export const C = {
       { label: "Services", path: "/services" },
       { label: "Cases", path: "/portfolio" },
       { label: "Team", path: "/team" },
+      { label: "Careers", path: "/careers" },
       { label: "Guides", path: "/guides" },
       { label: "Venues", path: "/venues" },
       { label: "Contact", path: "/#contact" },
@@ -53,7 +54,7 @@ export const C = {
     headline: "What we do",
     intro: "Three formats, each one built from scratch for your guests.",
     // shown centred along the bottom of the welcome screen
-    heroLine: "Stagency China · Event management, production and destination services",
+    heroLine: "Shanghai-based producers for international companies and event agencies",
     items: [
       {
         title: "Conferences",
@@ -92,9 +93,9 @@ export const C = {
     headline: "Event production\nwith a DMC behind it",
     body: [
       "Stagency China is the event production team of New Imagination DMC Group China, a destination management company based in Shanghai.",
-      "Traditional DMCs rarely deliver event production to an international standard, while large event companies come with rigid budgets and slow communication. We give foreign corporate clients both: production quality and a flexible, direct team, with full DMC support behind it.",
+      "Our Shanghai producers work directly with your team from the first venue visit through rehearsals and show day.",
     ],
-    lead: "We're the event production team of New Imagination DMC Group China. Traditional DMCs rarely deliver production to an international standard, while large event companies come with rigid budgets and slow communication. We give foreign corporate clients both: real production quality and a flexible team you talk to directly.",
+    lead: "We’re the event production team of New Imagination DMC Group China. Your producer coordinates the venue, stage, technical crew and guest logistics from the first site visit to the final rehearsal and show.",
     // the part of the lead that links to the parent company
     leadLink: "New Imagination DMC Group China",
     advantages: [
@@ -112,8 +113,8 @@ export const C = {
       },
       {
         title: "Direct supplier network",
-        short: "Fair prices and short lead times across China.",
-        body: "Long-standing relationships with China's AV, staging, décor and production suppliers mean fair prices and short lead times.",
+        short: "Local production teams across China.",
+        body: "Long-standing relationships with China's AV, staging, décor and production suppliers help us coordinate tight production schedules.",
       },
       {
         title: "Every format, every scale",
@@ -146,7 +147,7 @@ export const C = {
     intro: "Five steps, one team, no hand-offs.",
     steps: [
       { title: "Brief", body: "We start with your people and your goals, not a template. A call, a brief and the right questions." },
-      { title: "Concept", body: "Ideas, venues and a clear budget. You see the event before anything is built." },
+      { title: "Concept", body: "Ideas, venues and a production plan. You see the event before anything is built." },
       { title: "Production", body: "Stage, AV, décor, artists, hotels and transfers, from suppliers we know and check before every job." },
       { title: "Show day", body: "A technical rehearsal, a backup plan for weather and power, and our producers on site until the last guest leaves." },
       { title: "Wrap-up", body: "Photos, video and a final report. Then we're ready for the next one." },
@@ -172,7 +173,7 @@ export const C = {
           { name: "Venue sourcing and booking" },
           { name: "Permits and approvals" },
           { name: "Event security" },
-          { name: "Budget planning and supplier management" },
+          { name: "Scheduling and supplier management" },
         ],
       },
       {
@@ -345,7 +346,7 @@ export const C = {
 
   ending: {
     headline: "Let's stage\nyour vision",
-    sub: "Tell us the city, the date and how many guests you expect. We'll come back with ideas and a budget.",
+    sub: "Tell us the city, the date and how many guests you expect. We'll come back with ideas and next steps.",
     cta: "stagency@newimaginationdmc.com",
     ctaLabel: "Write to us",
     mailto: "mailto:stagency@newimaginationdmc.com?subject=" + encodeURIComponent("Event in China") + "&body=" + encodeURIComponent("Hello Stagency team,\n\nCity:\nDates:\nNumber of guests:\nFormat (gala dinner, conference, event...):\n\nAbout the event:\n"),
@@ -368,6 +369,7 @@ export const C = {
         message: "About the event",
       },
       formats: ["Gala dinner", "Conference", "Event or activity", "Exhibition stand", "Agency partnership", "Something else"],
+
       budgets: ["Under US$30,000", "US$30,000–100,000", "US$100,000–300,000", "Over US$300,000", "Not sure yet"],
       submit: "Send brief",
       sending: "Sending…",

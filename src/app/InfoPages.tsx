@@ -10,6 +10,7 @@ import { trackBrief } from "./analytics";
 import { casePath, servicePath, cityPath, guidePath, SUPPORT_PATH, VENUES_PATH, venuePath, venueTitle, crumbsFor, type Route } from "./routes";
 import { SERVICES, SERVICES_HUB, PROCESS, serviceById } from "./seo/services";
 import { CITIES, cityById } from "./seo/cities";
+import { regionalById, regionalLinks, singapore } from "./seo/regional";
 import { SUPPORT } from "./seo/support";
 import { GUIDES, GUIDES_HUB, guideById } from "./seo/guides";
 import { VENUE_CITIES, VENUES_HUB, venueCityById, venuesForCityPage } from "./seo/venues";
@@ -123,17 +124,19 @@ function RuledList({ items, dark }: { items: string[]; dark: boolean }) {
 
 // Image plates with the title in the middle, as under "What we do"
 type Tile = { href: string; title: string; image: string; alt: string };
-function Tiles({ items, nav, cols = 3 }: { items: Tile[]; nav: NavProps; cols?: 3 | 4 }) {
+function Tiles({ items, nav, cols = 3, stack = false }: { items: Tile[]; nav: NavProps; cols?: 3 | 4; stack?: boolean }) {
   const rows = Math.ceil(items.length / cols);
-  const h = rows > 1
+  const h = stack
+    ? "h-[clamp(80px,calc((100svh-360px)/3),220px)] lg:h-[clamp(200px,calc(100svh-420px),460px)]"
+    : rows > 1
     ? "h-[clamp(84px,calc((100svh-360px)/4),200px)] lg:h-[clamp(140px,calc((100svh-380px)/2),300px)]"
     : "h-[clamp(100px,calc((100svh-360px)/3),220px)] lg:h-[clamp(200px,calc(100svh-420px),460px)]";
   return (
-    <ul className={`grid grid-cols-2 ${cols === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} gap-3 lg:gap-5`}>
+    <ul className={`grid grid-cols-1 ${stack ? "" : "min-[360px]:grid-cols-2"} ${cols === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} gap-3 lg:gap-5`}>
       {items.map((t) => (
         <li key={t.href}>
           <a href={t.href} onClick={nav.linkClick(() => nav.go(t.href))} className={`group block relative overflow-hidden bg-zinc-800 cut-md ${h}`}>
-            <Picture src={t.image} alt={t.alt} sizes={cols === 4 ? "(min-width: 1024px) 25vw, 50vw" : "(min-width: 1024px) 33vw, 50vw"}
+            <Picture src={t.image} alt={t.alt} sizes={stack ? "(min-width: 1024px) 33vw, 100vw" : cols === 4 ? "(min-width: 1024px) 25vw, 50vw" : "(min-width: 1024px) 33vw, 50vw"}
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
             <div className="absolute inset-0 bg-black/40 transition-colors duration-300 group-hover:bg-black/25" />
             <h3 className="display absolute inset-0 flex items-center justify-center text-center px-4 lg:px-6 text-white text-balance"
@@ -219,7 +222,24 @@ function FaqSection({ faq, dark, title = "Questions" }: { faq: Faq[]; dark: bool
   );
 }
 
-// ── Services hub: /services ──────────────────────────────
+export function PlanningLinks({ nav }: { nav: NavProps }) {
+  const dates = guideById("best-time-for-events-in-china")!;
+  const brief = guideById("china-event-brief-checklist")!;
+  const title = "Plan your event in China";
+  return (
+    <Slide id="planning-links" dark label={title}>
+      <HeadRow dark title={title} action={<a className={BTN} href="/guides" onClick={nav.linkClick(() => nav.go("/guides"))}>All guides</a>} />
+      <div className="mt-5 lg:mt-10">
+        <Tiles nav={nav} stack items={[
+          { title: "Find a venue", href: VENUES_PATH, image: VENUES_HUB.image, alt: VENUES_HUB.imageAlt },
+          { title: "Choose a date", href: guidePath(dates.id), image: dates.image, alt: dates.imageAlt },
+          { title: "Prepare your brief", href: guidePath(brief.id), image: brief.image, alt: brief.imageAlt },
+        ]} />
+      </div>
+    </Slide>
+  );
+}
+
 export function ServicesHubPage({ nav }: { nav: NavProps }) {
   const route: Route = { page: "services", caseId: null };
   const tiles: Tile[] = [...serviceTiles(), { href: "/guides", title: "Planning guides", image: "/assets/content/themed-lantern-dinner.jpg", alt: "Long-table dinner under hanging lanterns in a themed Chinese restaurant" }];
@@ -233,7 +253,7 @@ export function ServicesHubPage({ nav }: { nav: NavProps }) {
       <Slide dark label={SERVICES_HUB.blocks[0].h}>
         <HeadRow dark title={SERVICES_HUB.blocks[0].h} />
         <div className="mt-5 lg:mt-10"><BlockColumns dark blocks={SERVICES_HUB.blocks[0].p.map((p, i) => ({ h: i === 0 ? "No more juggling suppliers" : "Full DMC support behind us", p: [p] }))} /></div>
-        <LinkRow dark nav={nav} links={[...CITIES.map((c) => ({ label: `Event production in ${c.name}`, path: cityPath(c.id) })), { label: "Production support for agencies", path: SUPPORT_PATH }]} />
+        <LinkRow dark nav={nav} links={[...regionalLinks,...CITIES.map((c) => ({ label: `Event production in ${c.name}`, path: cityPath(c.id) })), { label: "Production support for agencies", path: SUPPORT_PATH }]} />
       </Slide>
       <ProcessSection dark={false} />
       <EndingSection c={nav.c} dark />
@@ -255,12 +275,12 @@ export function ServicePage({ id, nav }: { id: string; nav: NavProps }) {
         <div className="mt-5 lg:mt-10"><BlockColumns dark={false} blocks={s.blocks} /></div>
       </Slide>
       <Slide dark label="What we handle">
-        <HeadRow dark title="What we handle" intro="Everything on this list comes from one team, with one quotation and one contact."
+        <HeadRow dark title="What we handle" intro="Everything on this list comes from one team, with one production schedule and one contact."
           action={<a href="#contact" onClick={nav.linkClick(nav.toContact)} className={BTN}>{nav.c.ending.briefCta}</a>} />
         <div className="mt-5 lg:mt-10"><RuledList dark items={s.handle} /></div>
       </Slide>
       <ProcessSection dark={false} />
-      <CasesSection ids={s.cases} nav={nav} dark title={`${s.name}: our cases`} links={[...cityLinks, ...(SERVICE_EXTRA[id] ?? [])]} />
+      <CasesSection ids={s.cases} nav={nav} dark title={`${s.name}: our cases`} links={[...regionalLinks,...cityLinks, ...(SERVICE_EXTRA[id] ?? [])]} />
       <FaqSection faq={s.faq} dark={false} />
       <Slide dark label="More services">
         <HeadRow dark title="More services"
@@ -307,7 +327,7 @@ export function CityPage({ id, nav }: { id: string; nav: NavProps }) {
         <Slide dark={false} label={`Our ${city.name} team`}>
           <HeadRow dark={false} title="The team behind your event" intro={office.intro}
             action={<a href="/team" onClick={nav.linkClick(() => nav.go("/team"))} className={BTN}>{nav.c.team.meetLabel}</a>} />
-          <ul className="mt-5 lg:mt-10 grid grid-cols-3 lg:grid-cols-6 gap-x-3 gap-y-4 lg:gap-x-4">
+          <ul className="mt-5 lg:mt-10 grid grid-cols-2 min-[400px]:grid-cols-3 lg:grid-cols-6 gap-x-3 gap-y-4 lg:gap-x-4">
             {office.people.map((p) => (
               <li key={p.name}>
                 <div className="cut-sm overflow-hidden bg-[#F0EDE6] aspect-[3/4] max-h-[calc((100svh-400px)*0.8)] lg:max-h-none">
@@ -338,24 +358,38 @@ export function SupportPage({ nav }: { nav: NavProps }) {
   const [plate, ...rest] = SUPPORT.blocks;
   return (
     <main id="main-content">
-      <PageHero route={route} nav={nav} h1={SUPPORT.h1} intro={SUPPORT.intro} image={SUPPORT.image} imageAlt={SUPPORT.imageAlt} />
+      <PageHero route={route} nav={nav} h1={SUPPORT.h1} intro={SUPPORT.intro} image={SUPPORT.image} imageAlt={SUPPORT.imageAlt} ctaLabel="Discuss production support" />
       <Slide dark={false} label="Who we work with">
         <HeadRow dark={false} title="Who we work with" />
         <div className="mt-5 lg:mt-10"><PointGrid dark={false} items={SUPPORT.whoFor} /></div>
       </Slide>
-      <Slide dark label={plate.h}>
-        <HeadRow dark title={plate.h} intro={plate.p[0]} />
-        <div className="mt-5 lg:mt-10"><RuledList dark items={plate.list ?? []} /></div>
+          <section data-bg="dark" data-free className="slide bg-black text-white px-6 lg:px-20" id="asia-pacific" aria-label="Asia Pacific">
+            <div className="max-w-[1360px] mx-auto grid lg:grid-cols-2 gap-7 lg:gap-16 items-center">
+              <img className="cut-lg w-full object-cover h-[26svh] lg:h-[58svh]" src="/assets/projects/conference-100-shanghai-1-1600.webp" loading="lazy" alt="Partner conference in Shanghai for 100 delegates"/>
+              <div>
+                <p className="font-bold mb-5 text-[color:var(--signal)]">SINGAPORE / SOUTHEAST ASIA</p>
+                <h2 className="display text-balance" style={{fontSize:"clamp(2rem,4vw,4.3rem)"}}>Planning a China event from Southeast Asia?</h2>
+                <p className="my-6 max-w-xl leading-relaxed">Bring us your client’s design or a regional meeting agenda. Our Shanghai team checks venues, plans the production and runs rehearsals and show day in China.</p>
+                <div className="flex flex-wrap gap-4 items-center">
+                  <a className="btn btn-brand cut-sm" href="/china-events-for-singapore-agencies">For Singapore agencies</a>
+                  <a className="font-bold underline underline-offset-4" href="/apac-corporate-events-china">For APAC corporate teams ↗</a>
+                </div>
+              </div>
+            </div>
+          </section>
+      <Slide dark={false} label={plate.h}>
+        <HeadRow dark={false} title={plate.h} intro={plate.p[0]} />
+        <div className="mt-5 lg:mt-10"><RuledList dark={false} items={plate.list ?? []} /></div>
       </Slide>
-      <Slide dark={false} label="Working with you">
-        <HeadRow dark={false} title="Working with you" />
-        <div className="mt-5 lg:mt-10"><BlockColumns dark={false} blocks={rest} /></div>
+      <Slide dark label="Working with you">
+        <HeadRow dark title="Working with you" />
+        <div className="mt-5 lg:mt-10"><BlockColumns dark blocks={rest} /></div>
       </Slide>
-      <ProcessSection dark title="How a project runs" />
-      <CasesSection ids={SUPPORT.cases} nav={nav} dark={false} title="Events we've produced"
+      <ProcessSection dark={false} title="How a project runs" />
+      <CasesSection ids={SUPPORT.cases} nav={nav} dark title="Events we've produced"
         links={[{ label: "Event production in Shanghai", path: cityPath("shanghai") }, { label: "Event management in China", path: "/services" }, ...SERVICES.map((s) => ({ label: s.name, path: servicePath(s.id) })), { label: "Event venues", path: VENUES_PATH }, { label: "Event permits in China", path: guidePath("event-permits-china") }, { label: "How to plan an event in China", path: guidePath("how-to-plan-a-corporate-event-in-china") }]} />
-      <FaqSection faq={SUPPORT.faq} dark />
-      <EndingSection c={nav.c} />
+      <FaqSection faq={SUPPORT.faq} dark={false} />
+      <EndingSection c={nav.c} dark />
     </main>
   );
 }
@@ -383,11 +417,13 @@ export function GuidesHubPage({ nav }: { nav: NavProps }) {
 
 // ── One guide: /guides/<id> ──────────────────────────────
 export function GuidePage({ id, nav }: { id: string; nav: NavProps }) {
-  const g = guideById(id);
+  const regional = regionalById(id);
+  const g = regional ?? guideById(id);
   if (!g) return null;
   const route: Route = { page: "guide", caseId: id };
   const date = new Date(g.updated + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const related = [
+    ...regionalLinks.filter(l=>l.path!==guidePath(id)),
     ...g.services.map((sid) => ({ label: serviceById(sid)!.name, path: servicePath(sid) })),
     ...g.cities.map((cid) => ({ label: `Event agency in ${cityById(cid)!.name}`, path: cityPath(cid) })),
     ...(g.venues ?? []).map((vid) => ({ label: `Event venues in ${venueCityById(vid)!.city}`, path: venuePath(vid) })),
@@ -400,8 +436,12 @@ export function GuidePage({ id, nav }: { id: string; nav: NavProps }) {
   const nextDark = pairs.length % 2 === 1; // keeps the alternation going after the body
   return (
     <main id="main-content">
-      <PageHero route={route} nav={nav} h1={g.h1} intro={g.intro} image={g.image} imageAlt={g.imageAlt} cta={id === "event-venues-shanghai" || id === "unique-event-venues-beijing"} ctaLabel="Request a venue shortlist"
-        extra={<>Updated <time dateTime={g.updated}>{date}</time> · By the Stagency China team</>} />
+      <PageHero route={route} nav={nav} h1={g.h1} intro={g.intro} image={g.image} imageAlt={g.imageAlt} ctaLabel={regional ? (id === singapore ? "Discuss your China project" : "Plan your regional event")
+        : id.includes("event-venues") ? "Request a venue shortlist"
+        : id.includes("exhibition-stand") ? "Discuss your stand"
+        : id === "corporate-incentive-trips-china" ? "Plan an incentive trip"
+        : "Discuss your event"}
+        extra={regional ? undefined : <>Updated <time dateTime={g.updated}>{date}</time> · By the Stagency China team</>} />
       {pairs.map((pair, i) => (
         <Slide key={pair[0].h} dark={i % 2 === 1} label={pair[0].h}>
           <BlockColumns dark={i % 2 === 1} blocks={pair} cols={2} />
@@ -413,7 +453,7 @@ export function GuidePage({ id, nav }: { id: string; nav: NavProps }) {
           <div>
             <h3 className={`trim-cap text-[12px] lg:text-[13px] font-bold ${nextDark ? "text-white/55" : "text-black/55"}`}>More guides</h3>
             <ul className="mt-4 grid sm:grid-cols-2 gap-x-6">
-              {GUIDES.filter((x) => x.id !== id).map((o) => (
+              {GUIDES.filter((x) => x.id !== id && (!regional || ["corporate-incentive-trips-china","china-event-brief-checklist","event-permits-china","event-venues-shanghai","product-launch-china","how-to-plan-a-corporate-event-in-china","planning-china-from-singapore"].includes(x.id))).sort((a,b)=>Number(b.services.some(s=>g.services.includes(s)))-Number(a.services.some(s=>g.services.includes(s)))).slice(0,10).map((o) => (
                 <li key={o.id} className={`border-t-2 ${nextDark ? "border-white/40" : "border-black"} py-1.5 lg:py-2`}>
                   <a href={guidePath(o.id)} onClick={nav.linkClick(() => nav.go(guidePath(o.id)))} className="text-[13px] lg:text-[15px] font-bold hover:text-[color:var(--signal)] transition-colors">{o.title}</a>
                 </li>

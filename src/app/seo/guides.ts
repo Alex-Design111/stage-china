@@ -7,14 +7,267 @@ import type { Guide } from "./types";
 const IMG = "/assets/projects/";
 
 export const GUIDES_HUB = {
-  updated: "2026-12-01",
+  updated: "2026-12-30",
   metaTitle: "China Event Planning Guides | Stagency China",
-  metaDescription: "Practical guides for foreign companies planning events in China: venues, permits, timelines, cultural shows and budgets.",
+  metaDescription: "Practical guides for foreign companies planning events in China: venues, permits, timelines, cultural shows and rehearsals.",
   h1: "Guides to planning events in China",
   intro: "Practical guides for international companies planning a gala, conference or incentive event in China, written by the producers who run them. Venues, permits, timelines, performances and the best months to go.",
 };
 
 export const GUIDES: Guide[] = [
+
+  {
+    id: "corporate-incentive-trips-china",
+    title: "Corporate incentive trips to China",
+    h1: "How to plan a corporate incentive trip to China",
+    metaTitle: "Corporate Incentive Trips to China | Stagency China",
+    metaDescription: "Compare Shanghai and Beijing for a corporate incentive trip. Build a three-day reward programme with guest activities, transfers and an awards dinner.",
+    updated: "2026-12-30", published: "2026-12-30",
+    image: IMG + "gala-400-shanghai-1.jpg", imageAlt: "Gala dinner for 400 guests in Shanghai",
+    blocks: [
+      {h:"What should the winners remember?", p:["For a sales team flying in from Singapore, start with the moment you want everyone to share. If that is an awards dinner overlooking the Bund, choose a Shanghai hotel within easy reach of the dinner venue. If the highlight is a Great Wall visit, base the group in Beijing and keep that afternoon free of meetings."]},
+      {h:"A three-day Shanghai itinerary", p:["Day one brings staggered arrivals and a welcome dinner at the hotel. Save the awards for the second evening so guests arriving late can still join the ceremony.","On day two, offer a neighbourhood walk or a hands-on workshop. Bring both groups back to the hotel before the evening transfer. On day three, offer breakfast and optional time together before departures."]},
+      {h:"How the guest list shapes the show", p:["For 120 guests including 24 award winners, a minute per winner takes 24 minutes before introductions and group photos. Rehearse the walk from the furthest table. Agree with the banquet captain when service will pause and which course follows the last award."]},
+      {h:"What to include in the brief", p:["Send the city options, travel dates, departure airports, guest count and preferred activities. Specify whether partners are invited and which travel arrangements are in place.","Agree who will coordinate transport, activities, dinner and show production. Agree who will handle flight changes, accessibility requests and a wet-weather alternative before confirming the programme."]}
+    ],
+    services:["gala-dinners","events"], cities:["shanghai","beijing"], venues:["shanghai","beijing"],
+    cases:["gala-400-shanghai","great-wall-gala-beijing","conference-100-shanghai"]
+  },
+  {
+    "id": "planning-china-from-singapore",
+    "title": "How to plan a China event from Singapore",
+    "h1": "How to plan a China event from Singapore",
+    "metaTitle": "How to plan a China event from Singapore | Stagency",
+    "intro": "Plan a conference or gala in China from Singapore. Compare venue options, divide responsibilities and check the guest route before your site visit. Decide who approves the venue, stage design and programme.",
+    "metaDescription": "Start with a decision sheet that your Singapore team and the local producer can both update.",
+    "updated": "2026-12-30",
+    "published": "2026-12-30",
+    "image": "/assets/projects/conference-100-shanghai-1.jpg",
+    "imageAlt": "Partner meeting in Shanghai",
+    "blocks": [
+      {
+        "h": "Before a pitch",
+        "p": [
+          "Ask for two venue options with identical production assumptions. Check whether the crew can rehearse the day before the show. Check freight access and crew meals on both."
+        ]
+      },
+      {
+        "h": "Before the flight",
+        "p": [
+          "Review a marked floor plan together. Trace the route from coach drop-off to registration, then from the last table to the stage. List the checks that need a site visit and give each one an owner."
+        ]
+      }
+    ],
+    "services": [
+      "conferences",
+      "gala-dinners"
+    ],
+    "cities": [
+      "shanghai",
+      "beijing"
+    ],
+    "cases": [
+      "conference-100-shanghai",
+      "gala-400-shanghai",
+      "conference-1000-beijing"
+    ]
+  },
+  {
+    "id": "china-production-partner",
+    "title": "Choosing a local production partner in China",
+    "h1": "Choosing a local production partner in China",
+    "metaTitle": "Choosing a local production partner in China | Stagency",
+    "intro": "Choose a local event production partner in China. Compare technical proposals and who handles changes on show day. A product reveal is a useful test of technical planning.",
+    "metaDescription": "Ask two potential partners to plan the same scene from your show.",
+    "updated": "2026-12-30",
+    "published": "2026-12-30",
+    "image": "/assets/projects/conference-1000-beijing-1.jpg",
+    "imageAlt": "Conference stage in Beijing",
+    "blocks": [
+      {
+        "h": "Compare a single cue",
+        "p": [
+          "Ask who checks the access door, moves the product backstage, tests the sightlines and calls the reveal. A proposal should name the people responsible and the rehearsal slot."
+        ]
+      },
+      {
+        "h": "Check the handover",
+        "p": [
+          "Request an anonymised run sheet, a recent comparable build and a breakdown of exclusions. Agree how your client will see design changes and who can approve revisions."
+        ]
+      }
+    ],
+    "services": [
+      "conferences",
+      "gala-dinners"
+    ],
+    "cities": [
+      "shanghai",
+      "beijing"
+    ],
+    "cases": [
+      "conference-100-shanghai",
+      "gala-400-shanghai",
+      "conference-1000-beijing"
+    ]
+  },
+  {
+    "id": "apac-conference-cities",
+    "title": "Where to hold an APAC conference in China",
+    "h1": "Where to hold an APAC conference in China",
+    "metaTitle": "Where to hold an APAC conference in China | Stagency",
+    "intro": "Compare Chinese cities for an APAC conference using flight schedules, meeting locations and time available for the evening programme. Then compare the hours left for the conference itself.",
+    "metaDescription": "Shortlist cities by the one appointment or experience the delegates cannot miss.",
+    "updated": "2026-12-30",
+    "published": "2026-12-30",
+    "image": "/assets/projects/conference-1000-beijing-1.jpg",
+    "imageAlt": "Conference stage in Beijing",
+    "blocks": [
+      {
+        "h": "Shanghai and Beijing",
+        "p": [
+          "For a partner meeting followed by a formal dinner, compare a hotel with a separate landmark venue in Shanghai. For a large Beijing plenary, check whether the ballroom can be reset for dinner the next day."
+        ]
+      },
+      {
+        "h": "Southern China",
+        "p": [
+          "For a Shenzhen product demonstration or Guangzhou supplier day, plot each visit before choosing the conference hotel. For Hangzhou or Chengdu, check actual delegate connections before promising a one-day programme."
+        ]
+      }
+    ],
+    "services": [
+      "conferences",
+      "gala-dinners"
+    ],
+    "cities": [
+      "shanghai",
+      "beijing"
+    ],
+    "cases": [
+      "conference-100-shanghai",
+      "gala-400-shanghai",
+      "conference-1000-beijing"
+    ]
+  },
+  {
+    "id": "shanghai-or-guangzhou",
+    "title": "Shanghai or Guangzhou for a corporate event?",
+    "h1": "Shanghai or Guangzhou for a corporate event?",
+    "metaTitle": "Shanghai or Guangzhou for a corporate event? | Stagency",
+    "intro": "Choosing between Shanghai and Guangzhou for a corporate event? Weigh factory visits, transfer times and rehearsal access before booking. Map the guests, equipment and key appointments first.",
+    "metaDescription": "A supplier visit can settle the city decision faster than a hotel comparison.",
+    "updated": "2026-12-30",
+    "published": "2026-12-30",
+    "image": "/assets/projects/gala-400-shanghai-3.jpg",
+    "imageAlt": "Gala at Shanghai Exhibition Center",
+    "blocks": [
+      {
+        "h": "Shanghai for a multi-venue programme",
+        "p": [
+          "Our 400-person programme paired 1933 Shanghai with a dinner at Shanghai Exhibition Center. For a similar brief, allow separate crews or enough time for the second venue to be ready before guests leave the first."
+        ]
+      },
+      {
+        "h": "Guangzhou for a factory visit",
+        "p": [
+          "For a visit to Foshan, get the factory gate address, access rules and group limits. Test the coach route at the planned time. During the Canton Fair, check availability before announcing dates."
+        ]
+      }
+    ],
+    "services": [
+      "conferences",
+      "gala-dinners"
+    ],
+    "cities": [
+      "shanghai",
+      "beijing"
+    ],
+    "cases": [
+      "conference-100-shanghai",
+      "gala-400-shanghai",
+      "conference-1000-beijing"
+    ]
+  },
+  {
+    "id": "dealer-conference-china",
+    "title": "Organising a dealer conference in China",
+    "h1": "Organising a dealer conference in China",
+    "metaTitle": "Organising a dealer conference in China | Stagency",
+    "intro": "Plan a dealer conference in China with product demonstrations, private meeting rooms and a practical schedule for distributors. Plan the agenda around product access and market groups.",
+    "metaDescription": "A distributor meeting needs space for private conversations as well as a main stage.",
+    "updated": "2026-12-30",
+    "published": "2026-12-30",
+    "image": "/assets/projects/conference-1000-beijing-1.jpg",
+    "imageAlt": "Conference stage in Beijing",
+    "blocks": [
+      {
+        "h": "Design the rotations",
+        "p": [
+          "For 120 dealers and three demonstration stations, test groups of 40 against the viewing distance. If only 20 can see each demo, double the sessions or repeat the setup."
+        ]
+      },
+      {
+        "h": "Protect the evening",
+        "p": [
+          "Collect award names in advance. Set a deadline for spelling changes and reserve a rehearsal window for graphics, announcements and photography while delegates are in workshops."
+        ]
+      }
+    ],
+    "services": [
+      "conferences",
+      "gala-dinners"
+    ],
+    "cities": [
+      "shanghai",
+      "beijing"
+    ],
+    "cases": [
+      "conference-100-shanghai",
+      "gala-400-shanghai",
+      "conference-1000-beijing"
+    ]
+  },
+  {
+    "id": "annual-dinner-china",
+    "title": "Planning a corporate Dinner & Dance in China",
+    "h1": "Planning a corporate Dinner & Dance in China",
+    "metaTitle": "Planning a corporate Dinner & Dance in China | Stagency",
+    "intro": "Plan a company annual dinner in China for a Southeast Asian team, from awards and entertainment to rehearsals and dinner service. Build one running order for service and stage cues.",
+    "metaDescription": "For Singapore and Malaysian teams, an annual dinner often combines awards, entertainment and dancing.",
+    "updated": "2026-12-30",
+    "published": "2026-12-30",
+    "image": "/assets/projects/gala-400-shanghai-3.jpg",
+    "imageAlt": "Gala at Shanghai Exhibition Center",
+    "blocks": [
+      {
+        "h": "Start with table positions",
+        "p": [
+          "Mark the stage approach, dance floor and service aisles on one plan. Check visibility from the furthest tables and keep the photographer clear of serving routes."
+        ]
+      },
+      {
+        "h": "Rehearse one award",
+        "p": [
+          "Time a walk from the back table, the presentation, a photograph and the return trip. Multiply by the number of recipients and leave a margin before the next course."
+        ]
+      }
+    ],
+    "services": [
+      "conferences",
+      "gala-dinners"
+    ],
+    "cities": [
+      "shanghai",
+      "beijing"
+    ],
+    "cases": [
+      "conference-100-shanghai",
+      "gala-400-shanghai",
+      "conference-1000-beijing"
+    ]
+  }
+,
   {
     id: "how-to-plan-a-corporate-event-in-china",
     title: "How to plan a corporate event in China",
@@ -30,15 +283,15 @@ export const GUIDES: Guide[] = [
       {
         h: "Six months or more before: set the frame",
         p: [
-          "Agree what the event must achieve, who the guests are, the budget range and two or three possible date windows. Check those dates against Chinese public holidays and major trade fairs, which fill hotels and raise prices (see our guide to the best months for events in China).",
+          "Agree what the event must achieve, who the guests are, the format and two or three possible date windows. Check those dates against Chinese public holidays and major trade fairs, which fill hotels (see our guide to the best months for events in China).",
           "Shortlist one or two cities and bring in a local production team early. A producer who knows the venues can tell you in a day which ideas are easy, which need permits and which won't work, and that saves weeks of back-and-forth.",
         ],
       },
       {
-        h: "Four to six months before: venue, concept and budget",
+        h: "Four to six months before: venue, concept and programme",
         p: [
-          "Visit or video-tour the shortlisted venues, then lock the venue and dates with a contract and deposit. In parallel, develop the concept: the look, the guest journey and the key moments, with 3D visuals if your stakeholders need to sign off on the same picture.",
-          "Ask for an itemised quotation rather than a lump sum. Line-by-line pricing lets you compare options, cut what doesn't matter and see exactly where the money goes.",
+          "Visit or video-tour the shortlisted venues, then lock the venue and dates with a signed contract. In parallel, develop the concept: the look, the guest journey and the key moments, with 3D visuals if your stakeholders need to sign off on the same picture.",
+          "Ask each venue to confirm access times for setup, rehearsals and dismantling in writing.",
           "This is also when permits start. Heritage sites, outdoor venues, foreign performers, drones and fireworks all need approvals that take weeks, sometimes months.",
         ],
       },
@@ -66,10 +319,10 @@ export const GUIDES: Guide[] = [
         p: ["A few things catch out even experienced planners:"],
         list: [
           "Many foreign apps, including Google services and WhatsApp, don't work on mainland networks without international roaming or a VPN. Set up WeChat groups for guest communication.",
-          "Suppliers usually expect deposits, and paying them from abroad takes time. A local production partner can contract and pay suppliers in China for you.",
+          "Confirm the loading dock schedule with the venue before booking deliveries.",
           "Any map shown on screens or in print must follow China's official map rules. Use an approved standard map.",
           "Public advertising rules restrict superlatives such as \"best\" or \"No. 1\" on public-facing signage.",
-          "Bringing equipment or printed materials into China needs customs paperwork. Sourcing locally is often faster and cheaper.",
+          "Bringing equipment or printed materials into China needs customs paperwork. Sourcing locally is often faster.",
         ],
       },
     ],
@@ -191,7 +444,7 @@ export const GUIDES: Guide[] = [
         list: [
           "Security tightens around major state events; deliveries, drones and approvals can be affected.",
           "Winters are cold and dry, and spring can be windy and dusty: outdoor events work best in May–June and September–October.",
-          "Avoid National Day Golden Week in early October, when sites are crowded and prices high.",
+          "Avoid National Day Golden Week in early October, when sites are crowded.",
         ],
       },
     ],
@@ -360,12 +613,12 @@ export const GUIDES: Guide[] = [
         h: "Public holidays in 2027",
         p: [
           "China's State Council published the 2027 holiday schedule on 5 November 2026. The two long breaks are the Spring Festival, from 5 to 13 February, and National Day, from 1 to 7 October. Labour Day brings another five-day break in early May.",
-          "During these weeks, hotels and attractions are crowded and expensive, transport is busy and many suppliers and factories slow down or close, especially around the Spring Festival. Some weekends before or after the holidays become working days.",
+          "During these weeks, hotels and attractions are crowded, transport is busy and many suppliers and factories slow down or close, especially around the Spring Festival. Some weekends before or after the holidays become working days.",
         ],
       },
       {
         h: "Trade fairs that fill hotels",
-        p: ["Large fairs push up hotel prices and venue demand in their cities:"],
+        p: ["Large fairs increase demand for hotels and venues in their cities:"],
         list: [
           "Canton Fair, Guangzhou: two sessions every year, mid-April to early May and mid-October to early November.",
           "Auto Shanghai 2027: 25 April to 2 May 2027 at the National Exhibition and Convention Center.",
@@ -375,7 +628,7 @@ export const GUIDES: Guide[] = [
       {
         h: "Indoor events are flexible",
         p: [
-          "Conferences and ballroom galas can run any month, as long as you avoid the holiday weeks and big trade fairs. Winter can even be an advantage: lower hotel rates outside the festive season and good availability at popular venues.",
+          "Conferences and ballroom galas can run any month, as long as you avoid the holiday weeks and big trade fairs. Winter can even be an advantage: outside the festive season there is often more availability at popular venues.",
           "Outdoor and heritage-site events are where the season really matters. Plan them for spring or autumn, and always with a weather back-up.",
         ],
       },
@@ -426,7 +679,7 @@ export const GUIDES: Guide[] = [
         list: [
           "Do they have their own team in the city where your event takes place?",
           "Can they show cases of similar size and format?",
-          "Will they give you an itemised quotation, line by line?",
+          "Who coordinates the venue and technical suppliers?",
           "Who speaks your language on site, and who talks to the venue and suppliers?",
           "Who handles permits and the venue's rules?",
         ],
@@ -442,9 +695,9 @@ export const GUIDES: Guide[] = [
     published: "2026-12-04",
     updated: "2026-12-04",
     metaTitle: "China Event Brief Checklist: What to Send an Agency | Stagency",
-    metaDescription: "What to include in an event brief for China: goals, guests, dates, budget, programme, production, travel and approvals. A checklist for planners.",
+    metaDescription: "What to include in an event brief for China: goals, guests, dates, programme, production, travel and approvals. A checklist for planners.",
     h1: "China event brief checklist: what to send your event agency",
-    intro: "A good brief saves weeks. It lets an agency come back with the right venues, a realistic budget and an itemised quotation instead of a list of questions. Here is what to include, even if some answers are still rough.",
+    intro: "A good brief saves weeks. It lets an agency come back with the right venues, a realistic schedule and a production plan instead of a list of questions. Here is what to include, even if some answers are still rough.",
     image: "/assets/content/ballroom-stage-lighting-led.jpg",
     imageAlt: "Ballroom with a lit stage and LED screens ready for a corporate event",
     blocks: [
@@ -454,9 +707,9 @@ export const GUIDES: Guide[] = [
         list: ["What the event must achieve: reward, launch, train, celebrate, sell", "Who the guests are: staff, partners, clients, media", "Approximate number of guests and their nationalities", "Languages needed on stage and on site"],
       },
       {
-        h: "Dates, city and budget",
+        h: "Dates, city and venue",
         p: ["These three shape everything else:"],
-        list: ["Preferred dates and any flexibility", "City or region, or 'open to suggestions'", "Budget range, and what it includes (event only, or travel too)", "Any dates to avoid, such as Chinese public holidays or major trade fairs"],
+        list: ["Preferred dates and any flexibility", "City or region, or 'open to suggestions'", "Venue preferences and access requirements", "Any dates to avoid, such as Chinese public holidays or major trade fairs"],
       },
       {
         h: "Format and programme",
@@ -471,7 +724,7 @@ export const GUIDES: Guide[] = [
       {
         h: "Travel, approvals and decisions",
         p: ["Finally, the practical side:"],
-        list: ["Flights, hotels, transfers and visa support, if needed", "Rules from your company: compliance, procurement, insurance", "Who approves the concept and budget, and by when", "How you would like to communicate: email, WhatsApp, Telegram or WeChat"],
+        list: ["Flights, hotels, transfers and visa support, if needed", "Rules from your company: compliance, procurement, insurance", "Who approves the concept and programme, and by when", "How you would like to communicate: email, WhatsApp, Telegram or WeChat"],
       },
     ],
     services: ["events", "gala-dinners", "conferences"],
@@ -509,7 +762,7 @@ export const GUIDES: Guide[] = [
       {
         h: "Timeline",
         p: ["A typical launch schedule:"],
-        list: ["3–4 months before: concept, reveal moment, venue and budget", "2–3 months before: approvals, production drawings, guest list and media plan", "4–6 weeks before: content, invitations, run of show", "Event week: build, technical rehearsal, full run-through"],
+        list: ["3–4 months before: concept, reveal moment, venue and schedule", "2–3 months before: approvals, production drawings, guest list and media plan", "4–6 weeks before: content, invitations, run of show", "Event week: build, technical rehearsal, full run-through"],
       },
     ],
     services: ["events", "av-technical", "shows-entertainment"],

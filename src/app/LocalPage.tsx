@@ -116,7 +116,7 @@ function PageCards({ items, dark, go, linkClick, h }: {
   items: { path: string; title: string; text?: string; image: string; alt: string }[]; dark: boolean; go: (p: string) => void; linkClick: Click; h: string;
 }) {
   return (
-    <ul className={`grid grid-cols-2 ${items.length > 3 ? "lg:grid-cols-5" : "lg:grid-cols-3"} gap-x-4 lg:gap-x-6 gap-y-5`}>
+    <ul className={`grid grid-cols-1 min-[360px]:grid-cols-2 ${items.length > 3 ? "lg:grid-cols-3 xl:grid-cols-5" : "lg:grid-cols-3"} gap-x-4 lg:gap-x-6 gap-y-5`}>
       {items.map((it) => (
         <li key={it.path}>
           <a href={it.path} onClick={linkClick(() => go(it.path))} className="group block">
@@ -177,7 +177,7 @@ function AboutSlides({ c, page }: { c: ContentType; page: LocalPage }) {
   const g3 = IMGS.getProject("gala-40-hongkong")?.gallery ?? [];
   const g4 = IMGS.getProject("dinner-200-beijing")?.gallery ?? [];
   const people = (dark: boolean, list: { name: string; full: string; role: string; photo: string }[]) => (
-    <ul className={`mt-6 lg:mt-10 grid grid-cols-3 ${list.length >= 6 ? "lg:grid-cols-6" : "lg:grid-cols-5"} gap-x-3 gap-y-5 lg:gap-x-4`}>
+    <ul className={`mt-6 lg:mt-10 grid grid-cols-2 min-[400px]:grid-cols-3 ${list.length >= 6 ? "lg:grid-cols-6" : "lg:grid-cols-5"} gap-x-3 gap-y-5 lg:gap-x-4`}>
       {list.map((p) => (
         <li key={p.name}>
           <div className="cut-sm overflow-hidden bg-[#F0EDE6] aspect-[3/4] max-h-[calc((100svh-360px)*0.8)] lg:max-h-[calc(100svh-470px)] mx-auto">
@@ -378,7 +378,7 @@ export function LocalPageView({ c, m, page, go, linkClick }: { c: ContentType; m
           ))}
           <Slide dark={page.groups.length % 2 === 1} label={page.blocks[0]?.h ?? m.ui.more}>
             <TitleRow title={VENUE_NOTES_TITLE[m.lang] ?? "Booking a venue"} size={H2} dark={page.groups.length % 2 === 1} action={brief} />
-            <div className="mt-5 lg:mt-10"><Columns blocks={page.blocks} dark={page.groups.length % 2 === 1} cols="lg:grid-cols-4" /></div>
+            <div className="mt-5 lg:mt-10"><Columns blocks={page.blocks} dark={page.groups.length % 2 === 1} cols="lg:grid-cols-2 xl:grid-cols-4" /></div>
             <Chips links={[...guideChips, ...serviceChips.slice(0, 3)]} dark={page.groups.length % 2 === 1} go={go} linkClick={linkClick} />
           </Slide>
           {page.cases && (
@@ -406,7 +406,7 @@ export function LocalPageView({ c, m, page, go, linkClick }: { c: ContentType; m
           )}
           <Slide dark={false} label={m.process.title}>
             <TitleRow title={m.process.title} size={H2} dark={false} />
-            <ol className="mt-6 lg:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 lg:gap-x-8 gap-y-5">
+            <ol className="mt-6 lg:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 min-[1340px]:grid-cols-5 gap-x-6 lg:gap-x-8 gap-y-5">
               {m.process.steps.map((s, i) => (
                 <li key={s.h} className="relative pt-3 lg:pt-5">
                   <div className={`absolute top-0 left-0 right-0 h-[2px] ${i === 0 ? "bg-brand" : "bg-black/20"}`} />

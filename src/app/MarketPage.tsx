@@ -74,7 +74,7 @@ export function MarketPage({ c, m, onPromo, linkClick, go, openCases }: {
         <div className="relative z-10 flex flex-col items-center justify-center px-5 pt-[72px] lg:pt-[84px] pb-[150px] lg:pb-[110px] h-full">
           <div style={{ width: "min(500px, 78vw)", filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.4)) drop-shadow(0 2px 8px rgba(0,0,0,0.22))" }}>
             <div className="hero-logo m-0">
-              <img src="/assets/stagency-logo-hero.png" alt="Stagency China by New Imagination DMC Group China" width={1000} height={512} className="block w-full h-auto" />
+              <img src="/assets/stagency-logo-hero.webp" alt="Stagency China by New Imagination DMC Group China" width={1000} height={512} className="block w-full h-auto" />
             </div>
             <FitText text={c.hero.slogan} className="hero-in d-3 display text-white mt-9 lg:mt-12 text-center" />
           </div>
@@ -142,7 +142,7 @@ export function MarketPage({ c, m, onPromo, linkClick, go, openCases }: {
 
       <Slide dark={false} id="process" label={m.process.title}>
         <TitleRow title={m.process.title} size={H2} dark={false} />
-        <ol className="mt-6 lg:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 lg:gap-x-8 gap-y-5">
+        <ol className="mt-6 lg:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 min-[1340px]:grid-cols-5 gap-x-6 lg:gap-x-8 gap-y-5">
           {m.process.steps.map((s, i) => (
             <li key={s.h} className="relative pt-3 lg:pt-5">
               <div className={`absolute top-0 left-0 right-0 h-[2px] ${i === 0 ? "bg-brand" : "bg-black/20"}`} />

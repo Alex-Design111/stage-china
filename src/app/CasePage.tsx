@@ -1,4 +1,5 @@
 // One page per case: /cases/<id>
+import { trackBrief } from "./analytics";
 import { useState } from "react";
 import type { ContentType } from "./content";
 import { IMGS } from "./images";
@@ -144,6 +145,10 @@ export function CasePage({ c, id, openCase, openCases, go, linkClick }: {
                   <li key={s} className="inline-block px-3 py-1.5 text-[12px] font-bold border-2 border-black">{s}</li>
                 ))}
               </ul>
+              <a href="#contact" className="btn btn-brand cut-sm mt-6" onClick={linkClick(() => {
+                trackBrief("proposal_click");
+                window.dispatchEvent(new Event("stagency:brief"));
+              })}>Plan a similar event</a>
               {(service || city) && (
                 <>
                   <p className="mt-5 lg:mt-8 text-[12px] font-bold text-black/55">See also</p>

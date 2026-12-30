@@ -7,6 +7,7 @@ import { CASE_META, caseIdBySlug } from "./seo/cases";
 import { SERVICES, SERVICES_HUB, serviceById, COMMON_FAQ } from "./seo/services";
 import { CITIES, cityById } from "./seo/cities";
 import { SUPPORT } from "./seo/support";
+import { regionalById, regionalPages } from "./seo/regional";
 import { GUIDES, GUIDES_HUB, guideById } from "./seo/guides";
 import { VENUE_CITIES, VENUES_HUB, venueCityById } from "./seo/venues";
 import { MARKETS, marketPage, localPath, pageByKey, type Market } from "./seo/markets";
@@ -21,7 +22,7 @@ export type Route = { page: Page; caseId: string | null };
 export const casePath = (id: string) => `/cases/${CASE_META[id]?.slug ?? id}`;
 export const servicePath = (id: string) => `/services/${id}`;
 export const cityPath = (id: string) => `/event-production-${id}`;
-export const guidePath = (id: string) => `/guides/${id}`;
+export const guidePath = (id: string) => regionalById(id) ? "/"+id : `/guides/${id}`;
 export const SUPPORT_PATH = "/event-support-china";
 export const VENUES_PATH = "/venues";
 export const venuePath = (id: string) => `/venues/${id}`;
@@ -33,12 +34,14 @@ export function parsePath(pathname: string): Route {
   let m = p.match(/^\/cases\/([a-z0-9-]+)$/);
   if (m) { const id = caseIdBySlug(m[1]); if (id) return { page: "case", caseId: id }; }
   if (p === "/portfolio" || p === "/cases") return { page: "portfolio", caseId: null };
+  if (p === "/careers") return {page:"careers",caseId:null};
   if (p === "/team") return { page: "team", caseId: null };
   if (p === "/services") return { page: "services", caseId: null };
   m = p.match(/^\/services\/([a-z0-9-]+)$/);
   if (m && serviceById(m[1])) return { page: "service", caseId: m[1] };
   m = p.match(/^\/event-production-([a-z0-9-]+)$/);
   if (m && cityById(m[1])) return { page: "city", caseId: m[1] };
+  if (regionalById(p.slice(1))) return {page:"guide",caseId:p.slice(1)};
   if (p === SUPPORT_PATH) return { page: "support", caseId: null };
   if (p === "/guides") return { page: "guides", caseId: null };
   m = p.match(/^\/guides\/([a-z0-9-]+)$/);
@@ -59,6 +62,7 @@ export function routePath(r: Route): string {
   switch (r.page) {
     case "case": return r.caseId ? casePath(r.caseId) : "/portfolio";
     case "portfolio": return "/portfolio";
+    case "careers": return "/careers";
     case "team": return "/team";
     case "services": return "/services";
     case "service": return r.caseId ? servicePath(r.caseId) : "/services";
@@ -155,13 +159,14 @@ export function crumbsFor(r: Route): Crumb[] {
       return [{ name: "Cases", path: "/portfolio" }, { name: CASE_META[id]?.title ?? id, path: casePath(id) }];
     }
     case "portfolio": return [{ name: "Cases", path: "/portfolio" }];
+    case "careers": return [{name:"Careers",path:"/careers"}];
     case "team": return [{ name: "Team", path: "/team" }];
     case "services": return [{ name: "Services", path: "/services" }];
     case "service": { const s = serviceById(r.caseId!)!; return [{ name: "Services", path: "/services" }, { name: s.name, path: servicePath(s.id) }]; }
     case "city": { const c = cityById(r.caseId!)!; return [{ name: `Event production in ${c.name}`, path: cityPath(c.id) }]; }
     case "support": return [{ name: "Event support in China", path: SUPPORT_PATH }];
     case "guides": return [{ name: "Guides", path: "/guides" }];
-    case "guide": { const g = guideById(r.caseId!)!; return [{ name: "Guides", path: "/guides" }, { name: g.title, path: guidePath(g.id) }]; }
+    case "guide": { const regional = regionalById(r.caseId!); if (regional) return [{name:"Services",path:"/services"},{name:regional.title,path:guidePath(regional.id)}]; const g = guideById(r.caseId!)!; return [{ name: "Guides", path: "/guides" }, { name: g.title, path: guidePath(g.id) }]; }
     case "venues": return [{ name: "Venues", path: VENUES_PATH }];
     case "venue": { const v = venueCityById(r.caseId!)!; return [{ name: "Venues", path: VENUES_PATH }, { name: `Event venues in ${v.city}`, path: venuePath(v.id) }]; }
     default: return [];
@@ -289,6 +294,8 @@ function seoForBase(r: Route): Seo {
         description: "Gala dinners, conferences and events we produced in Beijing, Shanghai, Shenzhen–Hong Kong and Yangshuo for international companies.",
         path: "/portfolio", image: DEFAULT_IMAGE, updated: "2026-12-01", jsonLd: bc,
       };
+    case "careers":
+      return {title:"Event Production Careers in China | Stagency China", description:"Explore event coordinator, manager, planner, producer, AV technician and 3D design roles in Shanghai and across China.",path:"/careers",image:abs("/assets/content/crew-building-gala-set.jpg"),updated:"2026-12-30",jsonLd:bc};
     case "team": {
       const people = C.team.leaders.map((l) => ({
         "@context": "https://schema.org", "@type": "Person", name: l.name, jobTitle: l.role, image: abs(l.photo), worksFor: orgRef,
@@ -336,6 +343,8 @@ function seoForBase(r: Route): Seo {
     case "guides":
       return { title: GUIDES_HUB.metaTitle, description: GUIDES_HUB.metaDescription, path: "/guides", image: DEFAULT_IMAGE, updated: GUIDES_HUB.updated, jsonLd: bc };
     case "guide": {
+      const region = regionalById(r.caseId!);
+      if(region) return {title:region.metaTitle,description:region.metaDescription,path:guidePath(region.id),image:abs(region.image),updated:region.updated,jsonLd:bc};
       const g = guideById(r.caseId!)!;
       const article = {
         "@context": "https://schema.org", "@type": "Article", headline: g.h1, description: g.metaDescription, image: [abs(g.image)],
@@ -376,7 +385,7 @@ function seoForBase(r: Route): Seo {
             address: { "@type": "PostalAddress", addressLocality: v.city, addressCountry: country } },
         })),
       };
-      return { title: `Event Venues in ${v.city}: Unique Event Spaces | Stagency`, description: v.metaDescription, path: venuePath(v.id), image: abs(v.image), updated: v.updated, jsonLd: [list, faqPage(v.faq), ...bc] };
+      return { title: `${all.length} Event Venues in ${v.city} for Corporate Events | Stagency`, description: v.metaDescription, path: venuePath(v.id), image: abs(v.image), updated: v.updated, jsonLd: [list, faqPage(v.faq), ...bc] };
     }
     case "thanks":
       return {
@@ -387,7 +396,7 @@ function seoForBase(r: Route): Seo {
       return {
         title: "Stagency China | Full-Service Event Agency in China",
         description: "Stagency China produces corporate events, conferences and product launches and builds exhibition stands in Shanghai, Beijing, Shenzhen and Hong Kong.",
-        path: "/", image: DEFAULT_IMAGE, updated: "2026-12-27", alternates: LANG_VERSIONS,
+        path: "/", image: DEFAULT_IMAGE, updated: "2026-12-30", alternates: LANG_VERSIONS,
         jsonLd: [ORGANIZATION, WEBSITE, faqPage(C.homeSeo.faq)],
       };
   }
@@ -404,13 +413,14 @@ export function jsonLdFor(r: Route): object[] {
 export const ALL_ROUTES: Route[] = [
   { page: "home", caseId: null },
   { page: "portfolio", caseId: null },
+  { page: "careers", caseId: null },
   { page: "team", caseId: null },
   { page: "services", caseId: null },
   ...SERVICES.map((s) => ({ page: "service" as Page, caseId: s.id })),
   ...CITIES.map((c) => ({ page: "city" as Page, caseId: c.id })),
   { page: "support", caseId: null },
   { page: "guides", caseId: null },
-  ...GUIDES.map((g) => ({ page: "guide" as Page, caseId: g.id })),
+  ...[...GUIDES,...regionalPages].map((g) => ({ page: "guide" as Page, caseId: g.id })),
   { page: "venues", caseId: null },
   ...VENUE_CITIES.map((v) => ({ page: "venue" as Page, caseId: v.id })),
   ...C.cases.items.map((i) => ({ page: "case" as Page, caseId: i.id })),

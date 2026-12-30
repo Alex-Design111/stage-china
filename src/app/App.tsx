@@ -1,3 +1,4 @@
+import { useDialogFocus } from "./useDialogFocus";
 import { useState, useEffect } from "react";
 import { C, type Page } from "./content";
 import { IMGS, VIDEOS } from "./images";
@@ -8,11 +9,13 @@ import { MarketPage } from "./MarketPage";
 import { MARKETS, marketPage } from "./seo/markets";
 import { LocalPageView } from "./LocalPage";
 import { CasePage } from "./CasePage";
+import { Careers } from "./Careers";
+import { ClientFeedback } from "./ClientFeedback";
 import { TeamPage } from "./TeamPage";
-import { ServicesHubPage, ServicePage, CityPage, SupportPage, GuidesHubPage, GuidePage, VenuesHubPage, VenueCityPage, ThanksPage, type NavProps } from "./InfoPages";
+import { PlanningLinks, ServicesHubPage, ServicePage, CityPage, SupportPage, GuidesHubPage, GuidePage, VenuesHubPage, VenueCityPage, ThanksPage, type NavProps } from "./InfoPages";
 import { SERVICES } from "./seo/services";
 import { CITIES } from "./seo/cities";
-import { trackPageView, trackContactClick, trackBrief } from "./analytics";
+import { trackPageView, trackApplicationClick, trackContactClick, trackBrief } from "./analytics";
 import { animateScrollTo, useSectionPaging } from "./smoothScroll";
 import { parsePath, routePath, seoFor, jsonLdFor, casePath, servicePath, cityPath, SUPPORT_PATH, SITE_ORIGIN, type Seo, type Route } from "./routes";
 
@@ -59,6 +62,19 @@ function applyHead(m: Seo, ld: object[]) {
   let el = document.getElementById("page-jsonld");
   if (!el) { el = document.createElement("script"); el.id = "page-jsonld"; el.setAttribute("type", "application/ld+json"); document.head.appendChild(el); }
   el.textContent = JSON.stringify(ld);
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => link.remove());
+  for (const alternate of m.alternates ?? []) {
+    const link = document.createElement("link");
+    link.rel = "alternate";
+    link.hreflang = alternate.lang;
+    link.href = SITE_ORIGIN + alternate.path;
+    document.head.append(link);
+  }
+  for (const [dimension, size] of [["width", "1200"], ["height", "630"]]) {
+    const key = "og:image:" + dimension;
+    if (m.image.endsWith("/assets/og-cover.jpg")) setMeta("property", key, size);
+    else document.head.querySelector(`meta[property="${key}"]`)?.remove();
+  }
   document.title = m.title;
   setMeta("name", "description", m.description);
   setMeta("property", "og:title", m.title);
@@ -78,6 +94,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [caseId, setCaseId] = useState<string | null>(initial.caseId);
   const [reelOpen, setReelOpen] = useState(false);
+  const reelDialog = useDialogFocus(reelOpen);
   useEffect(() => {
     if (!reelOpen) return;
     document.body.style.overflow = "hidden";
@@ -103,23 +120,36 @@ export default function App({ initialPath }: { initialPath?: string }) {
   // Coming in on /#services etc.: jump straight to that section once
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (!id) return;
-    const t = window.setTimeout(() => {
+    if (!id || initial.page === "careers") return;
+    let cancelled = false;
+    const align = () => {
+      if (cancelled || location.hash.slice(1) !== id) return;
       const el = document.getElementById(id);
       if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" as ScrollBehavior });
-    }, 60);
-    return () => window.clearTimeout(t);
+    };
+    const frame = requestAnimationFrame(() => {
+      align();
+      document.fonts.ready.then(align);
+    });
+    const stop = () => { cancelled = true; };
+    const events = ["wheel", "touchstart", "pointerdown", "keydown"];
+    events.forEach(event => window.addEventListener(event, stop, { once: true }));
+    return () => {
+      stop();
+      cancelAnimationFrame(frame);
+      events.forEach(event => window.removeEventListener(event, stop));
+    };
   }, []);
 
   // Every page change starts at the top, instantly (not with the smooth-scroll animation)
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    const role = page === "careers" && document.getElementById(location.hash.slice(1));
+    if (role) role.scrollIntoView({behavior:"instant"});
+    else window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
   }, [page, caseId]);
 
   // Slide-in animation and scroll snapping on both pages
   useEffect(() => {
-    // Home slides snap firmly on desktop; the long cases page snaps softly so it never jumps
-    // Every page moves section by section
     const snapClass = "snap";
     if (snapClass) document.documentElement.classList.add(snapClass);
     const io = new IntersectionObserver((entries) => {
@@ -223,6 +253,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
       const el = (e.target as HTMLElement | null)?.closest?.("a, button") as HTMLElement | null;
       if (!el) return;
       const href = el.getAttribute("href") ?? "";
+      if (el.dataset.application) return trackApplicationClick(el.dataset.application);
       const method = href.startsWith("mailto:") ? "email" : href.startsWith("tel:") ? "phone"
         : href.includes("wa.me") ? "whatsapp" : href.includes("t.me") ? "telegram"
         : el.dataset.contact === "wechat" ? "wechat" : null;
@@ -254,7 +285,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
       </a>
 
       {reelOpen && c.hero.reel.url && (
-        <div className="reel-in fixed inset-0 z-[300] bg-black/95 flex items-center justify-center p-4 lg:p-10" role="dialog" aria-modal="true" aria-label={c.hero.reel.label}
+        <div ref={reelDialog} className="reel-in fixed inset-0 z-[300] bg-black/95 flex items-center justify-center p-4 lg:p-10" role="dialog" aria-modal="true" aria-label={c.hero.reel.label}
           onClick={() => setReelOpen(false)}>
           <button onClick={() => setReelOpen(false)} className="absolute top-5 right-5 lg:top-7 lg:right-7 w-11 h-11 flex items-center justify-center bg-white text-black hover:bg-[color:var(--signal)] transition-colors" aria-label="Close promo video">
             <X size={20} />
@@ -288,6 +319,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
       )}
 
       {/* ── TEAM PAGE ──────────────────────────────────── */}
+      {page === "careers" && <Careers />}
       {page === "team" && <TeamPage c={c} nav={nav} />}
 
       {/* ── SERVICES, CITIES, EVENT SUPPORT, GUIDES ────── */}
@@ -334,7 +366,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
             <div className="relative z-10 flex flex-col items-center justify-center px-5 pt-[72px] lg:pt-[84px] pb-[206px] lg:pb-[110px] h-full">
               <div style={{ width: "min(500px, 78vw)", filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.4)) drop-shadow(0 2px 8px rgba(0,0,0,0.22))" }}>
                 <div className="hero-logo m-0">
-                  <img src="/assets/stagency-logo-hero.png" alt="Stagency China by New Imagination DMC Group China"
+                  <img src="/assets/stagency-logo-hero.webp" alt="Stagency China by New Imagination DMC Group China"
                     width={1000} height={512} className="block w-full h-auto" />
                 </div>
                 <FitText text={c.hero.slogan} className="hero-in d-3 display text-white mt-9 lg:mt-12 text-center" />
@@ -345,7 +377,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
             <div className="absolute bottom-0 inset-x-0 z-10 px-6 lg:px-20 hero-in d-5">
               <div className="max-w-[1360px] mx-auto border-t border-white/25 py-5 lg:py-6 flex flex-col items-center sm:flex-row sm:justify-between gap-4 sm:gap-8 text-center sm:text-left">
                 <div className="min-w-0">
-                  <h1 className="text-white text-[12px] sm:text-[13px] lg:text-[14px] font-bold leading-snug text-balance m-0">{c.homeSeo.h1}</h1>
+                  <h1 className="text-white text-[17px] sm:text-[20px] lg:text-[26px] font-bold leading-snug text-balance m-0">{c.homeSeo.h1}</h1>
                   <p className="mt-1 text-white/70 text-[11px] sm:text-[12px] lg:text-[13px] leading-snug text-balance m-0">{c.whatWeDo.heroLine}</p>
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-end">
@@ -473,7 +505,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
           {/* Services */}
           <section data-bg="dark" id="services" className="slide slide-anim bg-black text-white px-6 lg:px-20" aria-labelledby="svc-heading">
             <div className="max-w-[1360px] mx-auto">
-              <div className="flex flex-row items-end justify-between gap-3 sm:gap-4 mb-[clamp(1rem,4svh,3.5rem)]">
+              <div className="flex flex-col items-start min-[420px]:flex-row min-[420px]:items-end justify-between gap-3 sm:gap-4 mb-[clamp(1rem,4svh,3.5rem)]">
                 <SectionHeading light className="min-w-0"><span id="svc-heading">{c.services.headline}</span></SectionHeading>
                 <a href="/services" onClick={linkClick(() => go("/services"))} className="btn btn-brand cut-sm shrink-0 !py-3 lg:!py-3.5 !text-[12px] lg:!text-[13px] max-sm:!px-4">{c.services.cta}</a>
               </div>
@@ -551,27 +583,28 @@ export default function App({ initialPath }: { initialPath?: string }) {
             </div>
           </section>
 
+          <ClientFeedback />
           {/* Numbers and questions */}
-          <section data-bg="dark" id="faq" className="slide slide-anim slide-top bg-black text-white px-6 lg:px-20" aria-labelledby="faq-heading">
+          <section data-bg="light" id="faq" className="slide slide-anim slide-top bg-white text-black px-6 lg:px-20" aria-labelledby="faq-heading">
             <div className="max-w-[1360px] mx-auto">
               <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 lg:gap-x-10 gap-y-4">
                 {c.stats.items.map((st, i) => (
-                  <div key={st.label} className="relative pt-3 lg:pt-5">
-                    <div className={`absolute top-0 left-0 right-0 h-[2px] ${i === 0 ? "bg-brand" : "bg-white/25"}`} />
+                  <div key={st.label} className={`flex flex-col border-t-2 pt-3 lg:pt-5 ${i === 0 ? "border-[color:var(--signal)]" : "border-black/25"}`}>
+                    <dt className="order-2 mt-1 lg:mt-2 text-[12px] lg:text-[14px] font-bold text-black/65">{st.label}</dt>
                     <dd className="display m-0" style={{ fontSize: "clamp(1.8rem, 4vw, 3.6rem)" }}>{st.value}</dd>
-                    <dt className="mt-1 lg:mt-2 text-[12px] lg:text-[14px] font-bold text-white/60">{st.label}</dt>
                   </div>
                 ))}
               </dl>
               <div className="mt-8 lg:mt-14 grid lg:grid-cols-4 gap-x-10 gap-y-4">
                 <h2 id="faq-heading" className="display trim-cap lg:col-span-2" style={{ fontSize: "clamp(1.6rem, 3vw, 2.8rem)" }}>{c.homeSeo.faqTitle}</h2>
                 <div className="lg:col-span-2">
-                  <Accordion items={c.homeSeo.faq} dark />
+                  <Accordion items={c.homeSeo.faq} />
                 </div>
               </div>
             </div>
           </section>
 
+          <PlanningLinks nav={nav} />
           <EndingSection c={c} />
         </main>
       )}
@@ -579,11 +612,11 @@ export default function App({ initialPath }: { initialPath?: string }) {
       {/* ── FOOTER ─────────────────────────────────────── */}
       <footer id="contacts" data-bg="dark" className="snap-end bg-black text-white border-t border-white/15 px-6 lg:px-20 pt-16 lg:pt-20 pb-10">
         <div className="max-w-[1360px] mx-auto">
-          <div className="grid grid-cols-1 gap-10 md:gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.9fr_1fr]">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 xl:grid-cols-[1.35fr_0.75fr_0.9fr_minmax(330px,1.2fr)]">
             <div>
               {/* logo and slogan share one width */}
-              <div className="w-[260px] lg:w-[300px]">
-                <img src="/assets/stagency-logo-footer.png" alt="Stagency China by New Imagination DMC Group China" className="w-full h-auto" />
+              <div className="w-[260px] max-w-full lg:w-[300px]">
+                <img src="/assets/stagency-logo-footer.webp" width={640} height={328} loading="lazy" alt="Stagency China by New Imagination DMC Group China" className="w-full h-auto" />
                 <FitText text={c.footer.tagline} className="mt-5 font-bold" />
               </div>
               <a href={c.newImaginationUrl} target="_blank" rel="noopener noreferrer"
@@ -596,13 +629,12 @@ export default function App({ initialPath }: { initialPath?: string }) {
               {/* EVINTRA member badge (backlink to our EVINTRA profile) */}
               <a href="https://www.evintra.com/ref/1JQUE63W" target="_blank" rel="noopener"
                 className="inline-block mt-6 hover:opacity-70 transition-opacity">
-                {/* white version of the EVINTRA badge, to match the footer's white icons */}
                 <img src="/assets/evintra-member-white.png" alt="EVINTRA Member" width={213} height={64}
                   loading="lazy" className="block h-7 w-auto border-0" />
               </a>
             </div>
             <nav aria-label="Footer navigation">
-              <h2 className="text-[12px] font-bold text-white/50 mb-4">Explore</h2>
+              <h2 className="text-[12px] font-bold text-white/65 mb-4">Explore</h2>
               <ul className="space-y-2.5">
                 {c.nav.explore.map((l) => (
                   <li key={l.path}>
@@ -612,14 +644,14 @@ export default function App({ initialPath }: { initialPath?: string }) {
               </ul>
             </nav>
             <nav aria-label="Services and cities">
-              <h2 className="text-[12px] font-bold text-white/50 mb-4">Services</h2>
+              <h2 className="text-[12px] font-bold text-white/65 mb-4">Services</h2>
               <ul className="space-y-2.5">
                 {SERVICES.map((sv) => (
                   <li key={sv.id}><a href={servicePath(sv.id)} onClick={linkClick(() => go(servicePath(sv.id)))} className="text-[14px] font-bold text-white/85 hover:text-[color:var(--signal)] transition-colors">{sv.name}</a></li>
                 ))}
                 <li><a href={SUPPORT_PATH} onClick={linkClick(() => go(SUPPORT_PATH))} className="text-[14px] font-bold text-white/85 hover:text-[color:var(--signal)] transition-colors">Event support</a></li>
               </ul>
-              <h2 className="text-[12px] font-bold text-white/50 mt-8 mb-4">Cities</h2>
+              <h2 className="text-[12px] font-bold text-white/65 mt-8 mb-4">Cities</h2>
               <ul className="space-y-2.5">
                 {CITIES.map((ct) => (
                   <li key={ct.id}><a href={cityPath(ct.id)} onClick={linkClick(() => go(cityPath(ct.id)))} className="text-[14px] font-bold text-white/85 hover:text-[color:var(--signal)] transition-colors">{ct.name}</a></li>
@@ -627,24 +659,24 @@ export default function App({ initialPath }: { initialPath?: string }) {
               </ul>
             </nav>
             <div>
-              <h2 className="text-[12px] font-bold text-white/50 mb-4">Contact</h2>
-              <ul className="space-y-2.5 text-[14px] font-bold">
+              <h2 className="text-[12px] font-bold text-white/65 mb-4">Contact</h2>
+              <ul className="space-y-2.5 text-[14px] font-bold" style={{containerType:"inline-size"}}>
                 {c.ending.contacts.filter((x) => x.href).map((x) => (
-                  <li key={x.label}><a href={x.href} className="text-white/85 hover:text-[color:var(--signal)] transition-colors [overflow-wrap:anywhere]">{x.value}</a></li>
+                  <li key={x.label}><a href={x.href} style={{fontSize:"min(14px, 4.15cqi)"}} className="text-white/85 hover:text-[color:var(--signal)] transition-colors whitespace-nowrap">{x.value}</a></li>
                 ))}
                 <li><WeChatLink m={c.footer.messengers} className="text-white/85 hover:text-[color:var(--signal)] transition-colors font-bold">WeChat: scan our QR code</WeChatLink></li>
               </ul>
-              <p className="mt-4 text-[12px] text-white/50 leading-relaxed max-w-[34ch]">{c.ending.contacts.find((x) => x.label === "Office")?.value}</p>
+              <p className="mt-4 text-[12px] text-white/65 leading-relaxed max-w-[34ch]">{c.ending.contacts.find((x) => x.label === "Office")?.value}</p>
             </div>
           </div>
           <div className="mt-16 pt-6 border-t border-white/15 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
-            <p className="text-[12px] text-white/45">{c.footer.legal}</p>
+            <p className="text-[12px] text-white/65">{c.footer.legal}</p>
             {/* language versions: English site, Russian and Italian landing pages */}
             <ul className="flex gap-4 text-[12px] font-bold" aria-label="Languages">
               {langs.map((l) => (
                 <li key={l.lang}>
                   <a href={l.path} hrefLang={l.lang} lang={l.lang} onClick={linkClick(() => go(l.path))}
-                    className={`transition-colors hover:text-[color:var(--signal)] ${currentLang === l.lang ? "text-white" : "text-white/55"}`}>{l.name}</a>
+                    className={`transition-colors hover:text-[color:var(--signal)] ${currentLang === l.lang ? "text-white" : "text-white/65"}`}>{l.name}</a>
                 </li>
               ))}
             </ul>

@@ -53,9 +53,9 @@ export function useSectionPaging(enabled: boolean) {
     const sections = () =>
       Array.from(document.querySelectorAll<HTMLElement>("main [data-bg], footer[data-bg]"))
         .filter((el) => el.offsetHeight > 0)
-        .map((el) => ({ top: el.getBoundingClientRect().top + window.scrollY, height: el.offsetHeight }))
+        .map((el) => ({ full: el.hasAttribute("data-page-fully"), top: el.getBoundingClientRect().top + window.scrollY, height: el.offsetHeight }))
         // a short band (like a page title) pages together with the section after it
-        .reduce<{ top: number; height: number; short: boolean }[]>((acc, sec) => {
+        .reduce<{ top: number; height: number; full: boolean; short: boolean }[]>((acc, sec) => {
           const last = acc[acc.length - 1];
           if (last && last.short) { last.height = sec.top + sec.height - last.top; last.short = false; return acc; }
           acc.push({ ...sec, short: sec.height < window.innerHeight * 0.5 });
@@ -82,6 +82,8 @@ export function useSectionPaging(enabled: boolean) {
       const i = list.findIndex((s) => s.top <= y + 2 && s.top + s.height > y + 2);
       if (i < 0) return null;
       const cur = list[i];
+      // Keep the application links reachable even when a role only slightly exceeds the viewport.
+      const edge = cur.full ? 4 : vh * 0.25;
       if (dir === 1) {
         const end = cur.top + cur.height - vh;
         // marked rows (data-step): bring the first row that isn't fully on screen up under the menu
@@ -90,14 +92,14 @@ export function useSectionPaging(enabled: boolean) {
           if (row) return Math.min(row.target, end);
         }
         // read the rest of a tall section; a sliver left below the screen isn't worth a stop
-        if (end - y > vh * 0.25) {
+        if (end - y > edge) {
           const t = Math.min(y + vh * 0.85, end);
           return end - t < vh * 0.25 ? end : t;
         }
         const next = list[i + 1];
         return next ? next.top : null;
       } else {
-        if (y - cur.top > vh * 0.25) {
+        if (y - cur.top > edge) {
           const back = stops(cur, y).find((m) => m.target < y - 10 && m.target >= y - vh * 0.85);
           if (back) return back.target;
           const t = Math.max(cur.top, y - vh * 0.85);

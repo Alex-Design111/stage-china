@@ -4,7 +4,7 @@
 import type { VenueCity } from "./types";
 
 const P = "/assets/projects/";
-const U = "2026-12-03";
+const U = "2026-12-30";
 
 export const VENUES_HUB = {
   updated: U,
@@ -132,7 +132,7 @@ export const VENUE_CITIES: VenueCity[] = [
       { h: "Approvals take time", p: "Heritage sites such as the Great Wall and Dongjingyuan need approvals from the site and the authorities. Allow four to six months." },
       { h: "Security", p: "Security tightens around major state events, which can affect deliveries, drones and approvals." },
       { h: "Weather", p: "Winters are cold and dry, springs windy. For outdoor events, May–June and September–October work best." },
-      { h: "Avoid Golden Week", p: "The National Day holiday in early October fills heritage sites and raises prices." },
+      { h: "Avoid Golden Week", p: "The National Day holiday in early October fills heritage sites." },
     ],
     cases: ["great-wall-gala-beijing", "event-80th-floor-beijing", "skyline-party-beijing"],
     faq: [

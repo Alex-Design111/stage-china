@@ -74,10 +74,10 @@ export const RU: Market = {
     intro: "Stagency China — продакшн-команда New Imagination DMC Group China, DMC-компании из Шанхая. Мы организуем мероприятия в Китае для международных компаний, агентств и частных клиентов: от идеи и концепции до техники, шоу и работы на площадке.",
     imageAlt: "Команда Stagency China на сцене гала-ужина у Великой стены в Пекине",
     points: [
-      { h: "Продакшн и DMC вместе", p: "Сцена, техника и шоу, а также отели, трансферы и программа: один план и одна смета." },
+      { h: "Продакшн и DMC вместе", p: "Сцена, техника и шоу, а также отели, трансферы и программа: единый план." },
       { h: "Говорим по-русски", p: "Команда работает на русском, английском, итальянском и китайском языках." },
       { h: "Без ограничений по масштабу", p: "От частного ужина до гала-вечеров и конференций на 1 000+ гостей." },
-      { h: "Прямые поставщики", p: "Давние связи с подрядчиками по технике, сценам и декору по всему Китаю: честные цены и короткие сроки." },
+      { h: "Прямые поставщики", p: "Давние связи с подрядчиками по технике, сценам и декору по всему Китаю: работаем в сжатые сроки." },
     ],
   },
   services: {
@@ -120,9 +120,9 @@ export const RU: Market = {
     title: "Как мы работаем",
     step: "Шаг",
     steps: [
-      { h: "Бриф и звонок", p: "Вы рассказываете о цели, гостях, датах и бюджете. Мы задаём вопросы, которые влияют на стоимость." },
+      { h: "Бриф и звонок", p: "Вы рассказываете о цели, гостях, датах и формате. Мы уточняем требования к площадке." },
       { h: "Концепция", p: "Предлагаем концепцию и варианты площадок, а при необходимости — 3D-визуализацию сцены и зала." },
-      { h: "Подробная смета", p: "Каждая позиция отдельной строкой, от сцены до бейджей, с вариантами и альтернативами." },
+      { h: "План проекта", p: "Согласуем схему зала, технические задачи и ответственных за каждый этап." },
       { h: "График производства", p: "У каждой позиции свои сроки, крайняя дата запуска и статус, который мы отслеживаем до площадки." },
       { h: "Команда на площадке", p: "Техническая репетиция, запасной план на погоду и питание, продюсеры на площадке до последнего гостя." },
     ],
@@ -139,7 +139,7 @@ export const RU: Market = {
     points: [
       { h: "Своя команда в Китае", p: "Продюсеры и техники в Шанхае, Пекине, Шэньчжэне и Гонконге, переводчики и техподдержка на русском." },
       { h: "Оплата из-за рубежа", p: "Принимаем оплату из-за рубежа в разных валютах." },
-      { h: "Один продюсер", p: "Один контакт ведёт проект от первой сметы до демонтажа." },
+      { h: "Один продюсер", p: "Один контакт ведёт проект от первого звонка до демонтажа." },
       { h: "Продакшн и DMC", p: "Отели, трансферы и программа поездки — вместе с New Imagination DMC Group China." },
     ],
   },
@@ -156,11 +156,11 @@ export const RU: Market = {
     { q: "Какого масштаба мероприятия вы проводите?", a: "Мы не ограничены масштабом: от частных ужинов до гала-вечеров и конференций на 1 000 гостей и больше." },
     { q: "Работаете ли вы с агентствами и частными клиентами?", a: "Да. Многие проекты приходят от агентств и DMC из-за рубежа: работаем по вашему брифу и стандартам и держим вас в курсе на каждом этапе. Частные праздники делаем с тем же уровнем продакшна." },
     { q: "На каком языке мы будем общаться?", a: "Наша команда работает на русском, английском, итальянском и китайском языках." },
-    { q: "Можно ли оплатить из-за рубежа?", a: "Да. Мы принимаем оплату из-за рубежа в разных валютах по подробной смете." },
+    { q: "Можно ли оплатить из-за рубежа?", a: "Да. Мы принимаем оплату из-за рубежа в разных валютах." },
   ],
   ending: {
     headline: "Обсудим\nваш проект",
-    sub: "Расскажите, в каком городе, когда и сколько будет гостей. Мы предложим идеи и бюджет.",
+    sub: "Расскажите, в каком городе, когда и сколько будет гостей. Мы предложим идеи и план подготовки.",
     briefCtaLabel: "Займёт минуту",
     briefCta: "Отправить бриф",
     orEmail: "Или напишите нам на",
@@ -173,6 +173,7 @@ export const RU: Market = {
     fields: { name: "Ваше имя", email: "Email", company: "Компания", phone: "WhatsApp, Telegram или телефон", city: "Город", dates: "Даты", guests: "Количество гостей", format: "Формат", budget: "Бюджет", message: "О мероприятии" },
     formats: ["Гала-ужин", "Конференция", "Мероприятие или активность", "Выставочный стенд", "Партнёрство для агентства", "Другое"],
     budgets: ["До US$30 000", "US$30 000–100 000", "US$100 000–300 000", "Более US$300 000", "Пока не знаю"],
+
     submit: "Отправить бриф",
     sending: "Отправляем…",
     sentTitle: "Спасибо, ваш бриф у нас.",
@@ -205,10 +206,10 @@ export const IT: Market = {
     intro: "Stagency China è il team di produzione eventi di New Imagination DMC Group China, DMC con sede a Shanghai. Organizziamo eventi in Cina per aziende internazionali, agenzie e clienti privati: dall'idea e dal concept alla tecnica, agli show e al team in loco.",
     imageAlt: "Il team di Stagency China sul palco della cena di gala alla Grande Muraglia, a Pechino",
     points: [
-      { h: "Produzione e DMC insieme", p: "Palco, tecnica e show, ma anche hotel, transfer e programma: un solo piano e un solo preventivo." },
+      { h: "Produzione e DMC insieme", p: "Palco, tecnica e show, ma anche hotel, transfer e programma: un unico piano." },
       { h: "Parliamo italiano", p: "Il team lavora in italiano, inglese, russo e cinese." },
       { h: "Nessun limite di scala", p: "Dalla cena privata ai gala e alle conferenze per oltre 1.000 ospiti." },
-      { h: "Fornitori diretti", p: "Rapporti di lunga data con fornitori di tecnica, allestimenti e décor in tutta la Cina: prezzi corretti e tempi brevi." },
+      { h: "Fornitori diretti", p: "Rapporti di lunga data con fornitori di tecnica, allestimenti e décor in tutta la Cina: tempi brevi." },
     ],
   },
   services: {
@@ -251,9 +252,9 @@ export const IT: Market = {
     title: "Come lavoriamo",
     step: "Fase",
     steps: [
-      { h: "Brief e call", p: "Ci raccontate obiettivo, ospiti, date e budget. Noi facciamo le domande che incidono sul prezzo." },
+      { h: "Brief e call", p: "Ci raccontate obiettivo, ospiti, date e formato. Definiamo insieme le esigenze tecniche." },
       { h: "Concept", p: "Proponiamo un concept e le location possibili e, se serve, rendering 3D del palco e della sala." },
-      { h: "Preventivo dettagliato", p: "Ogni voce su una riga separata, dal palco ai badge, con opzioni e alternative." },
+      { h: "Piano di produzione", p: "Definiamo la disposizione della sala, le esigenze tecniche e i responsabili di ogni fase." },
       { h: "Cronoprogramma", p: "Ogni voce ha i suoi tempi, una data di avvio limite e uno stato che seguiamo fino alla consegna." },
       { h: "Team in loco", p: "Prova tecnica, un piano B per meteo e corrente, e i nostri producer in loco fino all'ultimo ospite." },
     ],
@@ -270,7 +271,7 @@ export const IT: Market = {
     points: [
       { h: "Il nostro team in Cina", p: "Producer e tecnici a Shanghai, Pechino, Shenzhen e Hong Kong, con interpreti e assistenza tecnica in loco." },
       { h: "Pagamenti dall'estero", p: "Accettiamo pagamenti dall'estero in diverse valute." },
-      { h: "Un solo producer", p: "Un unico referente segue il progetto dal primo preventivo allo smontaggio." },
+      { h: "Un solo producer", p: "Un unico referente segue il progetto dal primo incontro allo smontaggio." },
       { h: "Produzione e DMC", p: "Hotel, transfer e programma del viaggio insieme a New Imagination DMC Group China." },
     ],
   },
@@ -287,11 +288,11 @@ export const IT: Market = {
     { q: "Che dimensioni hanno gli eventi che gestite?", a: "Non abbiamo limiti di scala: dalle cene private ai gala e alle conferenze per 1.000 ospiti e oltre." },
     { q: "Lavorate con agenzie e clienti privati?", a: "Sì. Molti progetti arrivano da agenzie e DMC dall'estero: lavoriamo sul vostro brief e sui vostri standard e vi aggiorniamo a ogni fase. Per gli eventi privati offriamo lo stesso livello di produzione." },
     { q: "In che lingua comunicheremo?", a: "Il nostro team lavora in italiano, inglese, russo e cinese." },
-    { q: "Si può pagare dall'estero?", a: "Sì. Accettiamo pagamenti dall'estero in diverse valute, sulla base di un preventivo dettagliato." },
+    { q: "Si può pagare dall'estero?", a: "Sì. Accettiamo pagamenti dall'estero in diverse valute." },
   ],
   ending: {
     headline: "Parliamone\ninsieme",
-    sub: "Diteci la città, le date e il numero di ospiti. Torneremo da voi con idee e un budget.",
+    sub: "Diteci la città, le date e il numero di ospiti. Torneremo da voi con idee e un piano di lavoro.",
     briefCtaLabel: "Basta un minuto",
     briefCta: "Inviate il brief",
     orEmail: "Oppure scriveteci a",
@@ -304,6 +305,7 @@ export const IT: Market = {
     fields: { name: "Nome", email: "Email", company: "Azienda", phone: "WhatsApp, WeChat o telefono", city: "Città", dates: "Date", guests: "Numero di ospiti", format: "Formato", budget: "Budget", message: "L'evento in breve" },
     formats: ["Cena di gala", "Conferenza", "Evento o attività", "Stand fieristico", "Collaborazione per agenzie", "Altro"],
     budgets: ["Meno di US$30.000", "US$30.000–100.000", "US$100.000–300.000", "Oltre US$300.000", "Non ancora definito"],
+
     submit: "Invia il brief",
     sending: "Invio in corso…",
     sentTitle: "Grazie, abbiamo ricevuto il vostro brief.",

@@ -58,7 +58,7 @@ const notFound = withHead(template, { title: "Page not found | Stagency China", 
   .replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex" />')
   .replace(/<script type="module"[^>]*><\/script>/, "")
   .replace('<div id="root"></div>', `<div id="root"><main style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#000;color:#fff;text-align:center;padding:24px;font-family:var(--font-sans)">
-    <a href="/"><img src="/assets/stagency-logo-nav.png" alt="Stagency China" style="height:56px;width:auto"></a>
+    <a href="/"><img src="/assets/stagency-logo-nav.webp" alt="Stagency China" style="height:56px;width:auto"></a>
     <h1 style="font-size:clamp(2rem,6vw,4rem);font-weight:700;text-transform:uppercase;margin:0">Page not found</h1>
     <p style="margin:0;color:rgba(255,255,255,.7)">The page you're looking for doesn't exist or has moved.</p>
     <p style="margin:0;display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn btn-brand cut-sm" href="/">Home page</a><a class="btn btn-ghost" href="/portfolio" style="color:#fff">Our cases</a></p>

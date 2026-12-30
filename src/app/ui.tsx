@@ -1,3 +1,4 @@
+import { useDialogFocus } from "./useDialogFocus";
 import { createPortal } from "react-dom";
 import { useState, useEffect, useLayoutEffect, useRef, useCallback, type ReactNode, type CSSProperties } from "react";
 import { trackBrief } from "./analytics";
@@ -42,27 +43,46 @@ export function VideoBg({ src, mobileSrc, poster }: { src: string; mobileSrc?: s
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    // data-saver on: stay on the still image
-    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
-    // phones get the small loop (about 2 MB) instead of the full 1080p file
-    const file = mobileSrc && window.matchMedia?.("(max-width: 767px)").matches ? mobileSrc : src;
-    const id = window.setTimeout(() => {
-      if (v.getAttribute("src")) return;
-      v.setAttribute("src", file);
-      v.load();
-      const play = () => v.play().catch(() => {});
-      if (v.readyState >= 2) play();
-      else v.addEventListener("canplay", play, { once: true });
-    }, 180);
-    return () => window.clearTimeout(id);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const net = (navigator as Navigator & {connection?: {saveData?: boolean; effectiveType?: string}}).connection;
+    if (net?.saveData || net?.effectiveType?.includes("2g")) return;
+    const compact = window.matchMedia("(max-width: 767px)").matches || net?.effectiveType === "3g";
+    const file = compact && mobileSrc ? mobileSrc : src;
+    let visible = false;
+    let pending = 0;
+    const sync = () => {
+      window.clearTimeout(pending);
+      if (!visible || document.hidden || motion.matches) {
+        v.pause();
+        if (motion.matches) setReady(false);
+        return;
+      }
+      pending = window.setTimeout(() => {
+        if (!v.hasAttribute("src")) v.src = file;
+        v.play().catch(() => {});
+      }, v.hasAttribute("src") ? 0 : 180);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(v);
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(pending);
+      document.removeEventListener("visibilitychange", sync);
+      motion.removeEventListener("change", sync);
+      v.pause();
+    };
   }, [src, mobileSrc]);
 
   return (
     <>
-      <img src={poster} alt="" aria-hidden="true" {...{ fetchpriority: "high" }} className="absolute inset-0 w-full h-full object-cover" />
-      <video ref={ref} poster={poster} muted loop playsInline autoPlay preload="none"
-        aria-hidden="true" onCanPlay={() => setReady(true)}
+      <img src={poster} srcSet={mobileSrc ? poster.replace(".jpg","-800.webp") + " 800w, " + poster.replace(".jpg","-1600.webp") + " 1600w" : undefined} sizes="100vw" alt="" aria-hidden="true" {...{ fetchpriority: "high" }} className="absolute inset-0 w-full h-full object-cover" />
+      <video ref={ref} muted loop playsInline preload="none"
+        aria-hidden="true" onPlaying={() => setReady(true)} onError={() => setReady(false)}
         className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700"
         style={{ opacity: ready ? 1 : 0 }} />
     </>
@@ -215,6 +235,7 @@ export function Accordion({ items, dark = false }: { items: { q: string; a: stri
 
 // ── WeChat QR pop-up ─────────────────────────────────────
 function WeChatModal({ m, onClose }: { m: ContentType["footer"]["messengers"]; onClose: () => void }) {
+  const dialog = useDialogFocus();
   useEffect(() => {
     document.body.style.overflow = "hidden";
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -222,7 +243,7 @@ function WeChatModal({ m, onClose }: { m: ContentType["footer"]["messengers"]; o
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", esc); };
   }, [onClose]);
   return (
-    <div className="reel-in fixed inset-0 z-[300] bg-black/80 flex items-center justify-center p-6" onClick={onClose}
+    <div ref={dialog} className="reel-in fixed inset-0 z-[300] bg-black/80 flex items-center justify-center p-6" onClick={onClose}
       role="dialog" aria-modal="true" aria-labelledby="wechat-title">
       <div className="relative bg-white text-black w-full max-w-[360px] p-7 sm:p-8 text-center" onClick={(e) => e.stopPropagation()}>
         <button onClick={onClose} className="absolute top-3 right-3 w-10 h-10 flex items-center justify-center bg-black text-white hover:bg-[color:var(--signal)] transition-colors" aria-label="Close">
@@ -258,9 +279,9 @@ export function WeChatLink({ m, className, children, ariaLabel, title }: {
 export function SocialButtons({ socials, m }: {
   socials: ContentType["footer"]["socials"]["links"]; m: ContentType["footer"]["messengers"];
 }) {
-  // white app icons spread across the logo's width (first icon under its left edge, last under its right);
+  // App icons spread across the logo's width (first icon under its left edge, last under its right);
   // the padding/negative margin gives each a 40 px tap area without moving it
-  const icon = "flex items-center justify-center p-2 -m-2 text-white hover:text-[color:var(--signal)] transition-colors";
+  const icon = "flex items-center justify-center p-2 -m-2 text-inherit hover:text-[color:var(--signal)] transition-colors";
   const Glyph = ({ name }: { name: string }) => (
     <svg viewBox="0 0 24 24" className="w-6 h-6 lg:w-[26px] lg:h-[26px]" fill="currentColor" aria-hidden="true"><path d={BRAND_ICONS[name]} /></svg>
   );
@@ -362,6 +383,7 @@ export function ImageGallery({ images, video, poster, title, subtitle, tag, stor
   const total = media.length;
   const cur = media[idx];
 
+  const dialog = useDialogFocus();
   useEffect(() => {
     document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = ""; };
@@ -370,6 +392,7 @@ export function ImageGallery({ images, video, poster, title, subtitle, tag, stor
   useEffect(() => {
     const fn = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.target instanceof HTMLVideoElement) return;
       if (e.key === "ArrowRight") setIdx((i) => (i + 1) % total);
       if (e.key === "ArrowLeft") setIdx((i) => (i - 1 + total) % total);
     };
@@ -382,7 +405,7 @@ export function ImageGallery({ images, video, poster, title, subtitle, tag, stor
 
   // Full-screen viewer: the whole photo or video at the largest size the screen allows, never cropped
   return (
-    <div className="reel-in fixed inset-0 z-[300] flex flex-col" style={{ backgroundColor: "#000" }} onClick={onClose}
+    <div ref={dialog} className="reel-in fixed inset-0 z-[300] flex flex-col" style={{ backgroundColor: "#000" }} onClick={onClose}
       role="dialog" aria-modal="true" aria-label={title}>
       <div className="flex items-center justify-between gap-6 px-4 lg:px-8 pt-3 lg:pt-5 pb-3 text-white shrink-0">
         <div className="min-w-0">
@@ -426,8 +449,8 @@ export function ImageGallery({ images, video, poster, title, subtitle, tag, stor
         <div className="flex justify-center flex-wrap gap-2 px-4 py-4 lg:py-5 shrink-0" onClick={(e) => e.stopPropagation()}>
           {media.map((m, i) => (
             <button key={m.src} onClick={() => setIdx(i)} aria-label={m.kind === "video" ? "Video" : `Photo ${i + (video ? 0 : 1)}`}
-              className="h-1 transition-all duration-200"
-              style={{ width: i === idx ? "40px" : "16px", background: i === idx ? "var(--brand-gradient)" : "rgba(255,255,255,0.3)" }} />
+              aria-current={i === idx ? "true" : undefined} className="h-7 border-y-[12px] border-transparent transition-all duration-200"
+              style={{ width: i === idx ? "40px" : "16px", background: i === idx ? "var(--brand-gradient)" : "rgba(255,255,255,0.3)", backgroundClip: "padding-box" }} />
           ))}
         </div>
       ) : <div className="h-4 lg:h-5 shrink-0" />}
@@ -500,8 +523,8 @@ export function EndingSection({ c, dark = false, text, form, lang, hints, extra 
           </button>
           <p className="mt-4 text-[12px] lg:text-[14px] font-medium">
             {e.orEmail}{" "}
-            <a href={e.mailto} className="font-bold underline underline-offset-4 break-words">
-              {e.cta.split("@")[0]}@<wbr />{e.cta.split("@")[1]}
+            <a href={e.mailto} className="font-bold underline underline-offset-4 inline-block whitespace-nowrap" style={{fontSize:"min(1em, 4.15cqi)"}}>
+              {e.cta}
             </a>
           </p>
           {extra}

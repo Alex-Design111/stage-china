@@ -1,3 +1,4 @@
+import { careerLinks } from "./Careers";
 // Team page: /team — leadership, then one screen per office
 import type { ContentType } from "./content";
 import { EndingSection, Picture, TitleRow } from "./ui";
@@ -29,7 +30,7 @@ function OfficeSection({ office, dark, nav }: { office: Office; dark: boolean; n
           ))}
         </div>
         <TitleRow id={`${office.id}-heading`} title={office.title} size="clamp(1.9rem, 4vw, 3.6rem)" intro={office.intro} dark={dark} />
-        <ul className={`mt-6 lg:mt-12 grid grid-cols-3 ${cols} gap-x-3 gap-y-5 lg:gap-x-4`}>
+        <ul className={`mt-6 lg:mt-12 grid grid-cols-2 min-[400px]:grid-cols-3 ${cols} gap-x-3 gap-y-5 lg:gap-x-4`}>
           {office.people.map((p) => (
             <li key={p.name}>
               <div className="cut-sm overflow-hidden bg-[#F0EDE6] aspect-[3/4] max-h-[calc((100svh-330px)*0.82)] lg:max-h-none mx-auto">
@@ -53,7 +54,7 @@ export function TeamPage({ c, nav }: { c: ContentType; nav: NavProps }) {
       {/* Title + leadership */}
       <section data-bg="dark" className="slide slide-anim bg-black text-white px-6 lg:px-20" aria-labelledby="team-heading">
         <div className="max-w-[1360px] mx-auto">
-          <TitleRow as="h1" id="team-heading" title={t.headline} size="clamp(2.2rem, 4.8vw, 4.6rem)" intro={t.intro} dark />
+          <TitleRow as="h1" id="team-heading" title={t.headline} size="clamp(2.2rem, 4.8vw, 4.6rem)" intro={t.intro} dark action={<a href="/careers" className="btn btn-brand cut-sm">Explore careers</a>} />
           <h2 className="mt-7 lg:mt-10 text-[12px] lg:text-[13px] font-bold text-white/50">{t.leadershipLabel}</h2>
           <div className="mt-3 lg:mt-5 grid lg:grid-cols-2 gap-5 lg:gap-10">
             {t.leaders.map((l) => (
@@ -85,8 +86,19 @@ export function TeamPage({ c, nav }: { c: ContentType; nav: NavProps }) {
 
       {t.offices.map((o, i) => <OfficeSection key={o.id} office={o} dark={i % 2 === 1} nav={nav} />)}
 
-      {/* sections alternate: title (dark), Shanghai (light), Beijing (dark), Southern China (light) */}
-      <EndingSection c={c} dark />
+      <section data-bg="dark" className="slide bg-black text-white px-6 lg:px-20" aria-labelledby="team-careers">
+        <div className="max-w-[1360px] mx-auto w-full">
+          <h2 id="team-careers" className="display mb-10" style={{fontSize:"clamp(2rem,4vw,4rem)"}}>Careers in event production</h2>
+          <nav aria-label="Explore roles" className="grid md:grid-cols-2 gap-x-12">
+            {careerLinks.map(({title,id}) => (
+              <a key={id} className="flex justify-between items-center py-5 border-t border-white font-bold text-lg hover:text-[color:var(--signal)]" href={"/careers#"+id}>
+                {title}<span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+      </section>
+      <EndingSection c={c} />
     </main>
   );
 }

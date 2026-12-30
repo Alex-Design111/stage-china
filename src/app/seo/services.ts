@@ -7,7 +7,7 @@ export const SERVICES_HUB = {
   metaTitle: "Event Management Company in China | Stagency China",
   metaDescription: "Plan a conference, gala or launch in China with one multilingual team for venue sourcing, supplier management, production and on-site delivery.",
   h1: "Event Management Services in China",
-  intro: "Stagency China manages corporate events for international teams. We turn your brief into a creative concept, shortlist venues and coordinate suppliers. Your producer manages the budget, technical rehearsals and show day, with support for hotels and transport from our DMC team.",
+  intro: "Our event management company in Shanghai plans corporate events and MICE programmes across China for international teams. We turn your brief into a creative concept, shortlist venues and coordinate suppliers. Your producer manages the schedule, technical rehearsals and show day, with support for hotels and transport from our DMC team.",
   image: "/assets/content/great-wall-stage-show.jpg",
   imageAlt: "Show on an LED stage between golden dragons at a Great Wall gala dinner",
   blocks: [
@@ -15,7 +15,7 @@ export const SERVICES_HUB = {
       h: "One team from the first sketch to the last cue",
       p: [
         "Most international companies planning an event in China end up juggling a venue, an AV supplier, a décor company, a performer agency and a local DMC. We bring all of that under one production team that works in English, Russian, Italian and Chinese, directly with the suppliers.",
-        "Because Stagency China is the event production team of New Imagination DMC Group China, the same people can also arrange hotels, transport, guides and the rest of your programme. You get one plan, one quotation and one point of contact.",
+        "Because Stagency China is the event production team of New Imagination DMC Group China, the same people can also arrange hotels, transport, guides and the rest of your programme. You get one plan and one point of contact.",
       ],
     },
   ],
@@ -23,9 +23,9 @@ export const SERVICES_HUB = {
 
 // The five steps every project follows
 export const PROCESS = [
-  { h: "Brief and call", p: "You tell us the goal, the guests, the dates and the budget. We ask the questions that change the price: venue type, timing, show and technical needs." },
+  { h: "Brief and call", p: "You tell us the goal, the guests, the dates and the format. We clarify venue type, timing, show and technical needs." },
   { h: "Concept", p: "We come back with a concept and venue options, and 3D visuals of the stage and room if you need them, so everyone signs off on the same picture." },
-  { h: "Itemised quotation", p: "Every line priced separately, from the stage to the badges, with clear options and alternatives. No lump sums you can't check." },
+  { h: "Production plan", p: "We map out the stage, guest flow and technical requirements, then agree who signs off each element." },
   { h: "Production timeline", p: "Each item gets a production and shipping time, a latest start date and a status we track until it's delivered on site." },
   { h: "On-site crew", p: "Our producers, technicians and staff run the set-up, rehearsals and show, and stay until the last guest leaves." },
 ];
@@ -34,7 +34,7 @@ export const PROCESS = [
 export const COMMON_FAQ: Faq[] = [
   { q: "How far ahead should we start planning?", a: "For a large gala or conference, three to six months gives the best choice of venues and time for permits and custom builds. Smaller events can come together in a few weeks, depending on venue availability." },
   { q: "Which languages does your team work in?", a: "English, Russian, Italian and Chinese, with one producer as your main contact." },
-  { q: "Can we pay from abroad?", a: "Yes. We accept payments from abroad in different currencies, against an itemised quotation." },
+  { q: "Can we pay from abroad?", a: "Yes. We accept payments from abroad in different currencies." },
   { q: "Do you handle permits and approvals?", a: "Yes. We advise on what your event needs, from venue and heritage-site approvals to performance and safety filings, and handle the applications with the venue and the authorities." },
 ];
 
@@ -88,6 +88,7 @@ export const SERVICES: ServicePage[] = [
     cases: ["great-wall-gala-beijing", "gala-1000-beijing", "wild-dining-yangshuo", "gala-400-shanghai", "gala-40-hongkong", "dinner-200-beijing"],
     cities: ["shanghai", "beijing", "shenzhen-hong-kong"],
     faq: [
+      {"q": "Do you organise corporate Dinner & Dance events in China?", "a": "Yes. For Singapore and Malaysian teams planning an annual dinner or D&D, we coordinate awards, entertainment and dinner service. Send the award categories and a rough table count so we can plan the stage and photo sequence."},
       { q: "What size of gala dinner can you produce?", a: "We're not limited by scale. Our cases range from private dinners to 1,000 guests in a Beijing ballroom, and larger events are possible with the right venue." },
       { q: "Can we hold a gala dinner at the Great Wall?", a: "Yes, at selected sections and venues that allow private events, with the right approvals. We've produced a gala for 250 guests at the foot of a Great Wall gate tower, including the heritage-site permits and a marquee." },
       { q: "Do you arrange the food and drinks?", a: "We coordinate catering with the venue or an outside caterer, plan menus around your guests' dietary needs and time the service with the show." },
@@ -98,15 +99,15 @@ export const SERVICES: ServicePage[] = [
     id: "conferences",
     name: "Conferences",
     updated: "2026-12-01",
-    metaTitle: "Conference Production in China | Stagency China",
+    metaTitle: "Conference Organiser in China | Stagency China",
     metaDescription: "Conferences for 100 to 1,000+ delegates in Beijing and Shanghai: stage design, LED, sound, registration, live streaming and on-site technical crew.",
-    h1: "Conference production in China",
-    intro: "Corporate conferences, partner summits and kick-offs for 100 to 1,000+ delegates in Beijing, Shanghai and across China. We design the stage, run the technology and keep every session on time.",
+    h1: "Conference management and production in China",
+    intro: "As your conference organiser in Shanghai, Beijing or elsewhere in China, we plan dealer conferences, distributor summits and sales kick-offs for 100 to 1,000+ delegates. We design the stage, run the technology and keep every session on time.",
     image: IMG + "conference-1000-beijing-1.jpg",
     imageAlt: "Wide conference stage with LED screens and broadcast lighting in front of 1,000 delegates",
     blocks: [
       {
-        h: "A stage built for your message",
+        h: "Dealer meetings and regional conferences",
         p: [
           "A conference stage has one job: to make your speakers and content look clear and confident to every seat in the hall. We design the set, LED screens and lighting around your agenda, from a plenary for 1,000 to a branded room for 100 partners, and can show it in 3D before anything is built.",
           "Opening moments matter. We've started conferences with laser shows, video openers and live performances, and handed over smoothly to the first speaker.",
@@ -140,6 +141,7 @@ export const SERVICES: ServicePage[] = [
     cases: ["conference-1000-beijing", "conference-250-beijing", "conference-400-shanghai", "conference-100-shanghai"],
     cities: ["beijing", "shanghai", "shenzhen-hong-kong"],
     faq: [
+      {"q": "Can a regional sales meeting include a dealer conference?", "a": "Yes. Share the product demonstration schedule and expected group sizes. We can plan the main stage, separate distributor workshops and an evening awards ceremony around that agenda."},
       { q: "How many delegates can you handle?", a: "We're not limited by scale. Our cases run from partner conferences for 100 to plenaries for 1,000 delegates in Beijing, and larger programmes are possible with the right venue." },
       { q: "Can you stream our conference to people abroad?", a: "Yes. We set up live streaming and recording, and plan the platform with you, since some services are not accessible from mainland China." },
       { q: "Can you organise the delegates' hotels and transfers too?", a: "Yes. Through New Imagination DMC we arrange hotels, transfers, meals and activities around the conference." },
@@ -191,6 +193,7 @@ export const SERVICES: ServicePage[] = [
     cases: ["skyline-party-beijing", "event-80th-floor-beijing", "wild-dining-yangshuo", "dinner-200-beijing"],
     cities: ["beijing", "shanghai", "shenzhen-hong-kong"],
     faq: [
+      {"q": "Can you manage a factory opening or brand activation?", "a": "Share the site rules, guest routes and proposed product reveal. We can scope a launch, opening ceremony or incentive event around the available space and access times."},
       { q: "Can you organise team activities as part of an incentive trip?", a: "Yes. We design activities and cultural workshops, and with New Imagination DMC we combine them with hotels, transport and sightseeing." },
       { q: "Do you work outside the big cities?", a: "Yes. We've produced an outdoor gala dinner in Yangshuo, near Guilin, and we work wherever your programme goes in China." },
       ...COMMON_FAQ,
@@ -241,6 +244,7 @@ export const SERVICES: ServicePage[] = [
     cases: ["conference-250-beijing", "gala-1000-beijing", "conference-1000-beijing", "skyline-party-beijing", "conference-400-shanghai"],
     cities: ["beijing", "shanghai", "shenzhen-hong-kong"],
     faq: [
+      {"q": "What should an overseas AV producer send?", "a": "Start with the stage drawing, venue plan, screen sizes and playback list. Highlight equipment that must match an international specification."},
       { q: "Can you supply AV only, without the rest of the production?", a: "Yes. We can take on the technical production alone and work with your agency, venue or designers." },
       { q: "Are lasers and special effects allowed at venues in China?", a: "Often, but rules depend on the venue and the city. We check what's allowed before we propose an effect and plan it with the venue's safety team." },
       ...COMMON_FAQ,
@@ -267,7 +271,7 @@ export const SERVICES: ServicePage[] = [
       {
         h: "Performers we know",
         p: [
-          "We work directly with performers and agencies in Beijing, Shanghai, Shenzhen, Hong Kong and beyond. Booking without middlemen means fair prices, and we agree costumes, music, stage space and timings with every act well before the night.",
+          "We work directly with performers and agencies in Beijing, Shanghai, Shenzhen, Hong Kong and beyond. We agree costumes, music, stage space and timings with every act well before the night.",
           "Performances by foreign artists in mainland China need approval from the local culture authorities, and some venues need performance filings. We tell you what applies and handle the paperwork.",
         ],
       },
@@ -291,6 +295,7 @@ export const SERVICES: ServicePage[] = [
     cases: ["great-wall-gala-beijing", "gala-40-hongkong", "wild-dining-yangshuo", "gala-1000-beijing", "dinner-200-beijing"],
     cities: ["beijing", "shanghai", "shenzhen-hong-kong"],
     faq: [
+      {"q": "How should we brief an incentive show?", "a": "Include the room layout, audience languages and available changeover time. These determine which acts can perform between courses."},
       { q: "Do foreign performers need a permit to perform in China?", a: "Commercial performances by foreign artists in mainland China need approval from the local culture and tourism authorities. Allow several weeks; we prepare the application with you." },
       { q: "Can performances be adapted to our brand?", a: "Yes. Costumes, music, props and even choreography can be adapted to your colours, product or theme." },
       ...COMMON_FAQ,
@@ -340,6 +345,7 @@ export const SERVICES: ServicePage[] = [
     cases: ["tech-pavilion", "tech-lounge", "timber-booth"],
     cities: ["shanghai", "beijing"],
     faq: [
+      {"q": "Can you work from a US trade show booth design?", "a": "Send the booth drawings, exhibitor manual and handover date. Our exhibition stand team checks build dimensions, finishes and on-site installation requirements."},
       { q: "Do you also build the stand?", a: "Yes. We design the stand, build it, install it at the fair and take it down afterwards, and handle the drawings and approvals the organiser asks for." },
       { q: "Can you help us get space at a trade fair?", a: "Yes. We help book stand space, advise on choosing the fair and prepare everything the organiser needs. We can also provide stand staff and interpreters." },
       { q: "Which trade fairs do you work at?", a: "Shanghai and Beijing so far, and anywhere in China on request." },

@@ -126,6 +126,9 @@ export const CASE_STORIES: Record<string, CaseStory> = {
     services: ["Venue sourcing and booking", "Special effects", "Bands, live music and DJs", "Venue setup and décor"],
   },
   "gala-400-shanghai": {
+    brief: "Move a group of 400 from a conference at 1933 Shanghai to a formal dinner at Shanghai Exhibition Center before a skyline party.",
+    challenge: "The colonnades shaped both the table plan and the view of the evening programme. The room needed to work for a welcome reception, dinner and entertainment.",
+    built: ["We arranged long tables under the chandeliers and used candlelight at table level. Warm architectural lighting carried the same colour up the columns.","The floor plan included a welcome area and a photo zone alongside the dinner seating."],
     format: "Gala dinner",
     overview: [
       "A gala dinner for 400 guests at the iconic Shanghai Exhibition Center, part of a series of events that began with a conference at 1933 Shanghai and ended with a party with a breathtaking view of the Shanghai skyline.",

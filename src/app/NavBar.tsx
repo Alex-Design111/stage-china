@@ -122,6 +122,40 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, go, goto, goPage, curre
   // Contrast with the section underneath: white section -> black bar, black section -> white bar
   const bar = mode === "hero" ? "transparent" : mode === "light" ? "#000" : "#fff";
   const ink = mode === "dark" ? "#000" : "#fff";
+  const opener = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const desktop = window.matchMedia(local ? "(min-width: 80rem)" : "(min-width: 64rem)");
+    const closeOnResize = () => { if (desktop.matches) setMenuOpen(false); };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMenuOpen(false);
+      }
+      if (event.key !== "Tab" || !panel.current) return;
+      const controls = Array.from(panel.current.querySelectorAll<HTMLElement>("button, a[href]"))
+        .filter(el => el.tabIndex >= 0 && el.getClientRects().length);
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    };
+    closeButton.current?.focus({preventScroll:true});
+    document.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", closeOnResize);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", closeOnResize);
+      opener.current?.focus({preventScroll:true});
+    };
+  }, [menuOpen, !!local, setMenuOpen]);
+
   const [citiesOpen, setCitiesOpen] = useState(false);
   useEffect(() => { if (!menuOpen) setCitiesOpen(false); }, [menuOpen]);
 
@@ -133,12 +167,12 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, go, goto, goPage, curre
         <div className="px-6 lg:px-20"><div className="max-w-[1360px] mx-auto flex items-center justify-between gap-6 h-[72px] lg:h-[84px]">
           <a href={local ? local.base : "/"} onClick={click(() => (local ? (current === local.base ? animateScrollTo(0) : go(local.base)) : goPage("home")))} className="shrink-0 flex items-center"
             aria-label="Stagency China, home">
-            <img src="/assets/stagency-logo-nav.png" alt="Stagency China by New Imagination DMC Group China"
+            <img src="/assets/stagency-logo-nav.webp" alt="Stagency China by New Imagination DMC Group China"
               width={360} height={160} {...{ fetchpriority: "high" }} className="h-10 lg:h-12 w-auto" />
           </a>
 
           {local ? (
-            <div className="hidden lg:flex items-center gap-6 xl:gap-9">
+            <div className="hidden xl:flex items-center gap-5 2xl:gap-9">
               {local.links.map((l) => (
                 <a key={l.id} href={`${local.base}#${l.id}`} onClick={click(() => toSection(l.id))} className={LINK}>{l.label}</a>
               ))}
@@ -174,19 +208,20 @@ export function NavBar({ c, mode, menuOpen, setMenuOpen, go, goto, goPage, curre
           </div>
           )}
 
-          <button className="lg:hidden w-11 h-11 flex items-center justify-center text-inherit"
+          <button ref={opener} aria-controls="mobile-menu" aria-expanded={menuOpen}
+            className={`${local ? "xl:hidden" : "lg:hidden"} w-11 h-11 flex items-center justify-center text-inherit`}
             onClick={() => setMenuOpen(true)} aria-label="Open menu">
             <Menu size={26} />
           </button>
         </div></div>
       </nav>
 
-      <div className="fixed inset-0 z-[100] flex flex-col bg-black px-5 pt-4 pb-8 overflow-y-auto transition-opacity duration-300"
+      <div id="mobile-menu" ref={panel} role="dialog" aria-modal="true" aria-label="Navigation" {...(menuOpen ? {} : { inert: "" })} className="fixed inset-0 z-[100] flex flex-col bg-black px-5 pt-4 pb-8 overflow-y-auto transition-opacity duration-300"
         style={{ opacity: menuOpen ? 1 : 0, pointerEvents: menuOpen ? "auto" : "none" }}
         aria-hidden={!menuOpen}>
         <div className="flex justify-between items-center h-[56px] mb-10 shrink-0">
-          <img src="/assets/stagency-logo-nav.png" alt="" className="h-10 w-auto" />
-          <button onClick={() => setMenuOpen(false)} className="w-11 h-11 flex items-center justify-center text-white" aria-label="Close menu">
+          <img src="/assets/stagency-logo-nav.webp" width={360} height={160} alt="" className="h-10 w-auto" />
+          <button ref={closeButton} onClick={() => setMenuOpen(false)} className="w-11 h-11 flex items-center justify-center text-white" aria-label="Close menu">
             <X size={26} />
           </button>
         </div>

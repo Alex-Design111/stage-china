@@ -22,6 +22,16 @@ export default defineConfig({
   build: {
     // hashed bundles get their own folder so they can be cached for a year
     assetsDir: 'static',
+    // Keep stable dependencies and translations cached across English copy edits.
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/node_modules/')) return 'vendor'
+          if (id.includes('/seo/local-ru')) return 'content-ru'
+          if (id.includes('/seo/local-it')) return 'content-it'
+        },
+      },
+    },
   },
   plugins: [
     figmaAssetResolver(),

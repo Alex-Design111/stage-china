@@ -18,7 +18,7 @@ const ym = (...args: unknown[]) => {
   (window as unknown as { ym?: Gtag }).ym?.(Number(YANDEX_METRICA_ID), ...args);
 };
 
-const landing = typeof window === "undefined" ? "" : window.location.pathname;
+export const landing = typeof window === "undefined" ? "" : window.location.pathname;
 
 export function trackBrief(event: "proposal_click" | "venue_shortlist_click" | "brief_open" | "brief_start" | "brief_error") {
   gtag()?.("event", event, { landing_path: landing, source_path: window.location.pathname });
@@ -27,10 +27,14 @@ export function trackBrief(event: "proposal_click" | "venue_shortlist_click" | "
 let lastPath = "";
 export function trackPageView(path: string, title: string) {
   const g = gtag();
-  if (!g || path === lastPath) return;
+  if (path === lastPath) return;
   lastPath = path;
-  g("event", "page_view", { page_location: window.location.origin + path, page_path: path, page_title: title });
+  g?.("event", "page_view", { page_location: window.location.origin + path, page_path: path, page_title: title });
   ym("hit", window.location.origin + path, { title });
+}
+
+export function trackApplicationClick(role: string) {
+  gtag()?.("event", "job_application_click", { role });
 }
 
 export function trackContactClick(method: string) {
@@ -45,6 +49,7 @@ export function trackLead(format?: string) {
 
 // Snippet the build puts in <head> when GA4_ID is set (page views are sent by the app, not on load)
 export function ga4HeadSnippet(): string {
+  if (import.meta.env.VITE_LOCAL_PREVIEW === "1") return "";
   const parts: string[] = [];
   if (YANDEX_VERIFICATION) parts.push(`<meta name="yandex-verification" content="${YANDEX_VERIFICATION}" />`);
   if (GA4_ID) parts.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_ID}"></script>

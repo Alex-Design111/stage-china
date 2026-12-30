@@ -8,10 +8,10 @@ export const CITIES: CityPage[] = [
     id: "shanghai",
     name: "Shanghai",
     updated: "2026-12-27",
-    metaTitle: "Event Production in Shanghai | Stagency China",
+    metaTitle: "Event Agency in Shanghai | Management & Production | Stagency",
     metaDescription: "Event agency in Shanghai for international companies: event production with venues, staging, AV, décor and on-site crew, run by our Jing'an office.",
-    h1: "Event Production and Management in Shanghai",
-    intro: "Our Jing’an team plans conferences, product launches and gala dinners in Shanghai. We check venue access, stage layouts and AV requirements before you commit to a space, then coordinate suppliers, rehearsals and the event itself.",
+    h1: "Event agency in Shanghai",
+    intro: "Our Shanghai event planners and production crew in Jing’an organise conferences, product launches and gala dinners in Shanghai. We check venue access, stage layouts and AV requirements before you commit to a space, then coordinate suppliers, rehearsals and the event itself.",
     image: IMG + "gala-400-shanghai-3.jpg",
     imageAlt: "Shanghai Exhibition Center lit in red for a 400-guest gala evening",
     officeId: "shanghai",
@@ -40,7 +40,7 @@ export const CITIES: CityPage[] = [
     ],
     notes: [
       { h: "Best months", p: "April to May and October to November are the most comfortable. June to early July brings the plum-rain season, and summer is hot and humid with occasional typhoons." },
-      { h: "Busy dates", p: "Hotels fill up and prices rise during major trade fairs, such as the China International Import Expo every November, and around national holidays." },
+      { h: "Busy dates", p: "Hotels fill up quickly during major trade fairs, such as the China International Import Expo every November, and around national holidays." },
       { h: "Lead times", p: "Three to six months for large galas and conferences; popular venues for autumn dates often book well ahead." },
       { h: "Permits", p: "Events open to the public with 1,000 or more participants need police approval. Private corporate events usually fall outside these rules, but venues may still ask for a safety plan, and outdoor or heritage sites have their own approvals." },
     ],
@@ -117,7 +117,7 @@ export const CITIES: CityPage[] = [
         h: "One team for Shenzhen, Hong Kong and the Greater Bay Area",
         p: [
           "Our Shenzhen and Hong Kong team works from both cities and covers the whole Greater Bay Area, including Macau and Guangzhou. They handle project management, event design, production and logistics, and know how to move people, equipment and suppliers across the border between the two cities. Local team members speak Cantonese, so working with venues, suppliers and crews in the region is faster and more efficient.",
-          "Shenzhen and Hong Kong work best together: Hong Kong for high-end evenings on rooftops, in private dining rooms and on harbour cruises; Shenzhen for modern venues, technology showrooms, factory visits and large conferences at a lower cost.",
+          "Shenzhen and Hong Kong work best together: Hong Kong for high-end evenings on rooftops, in private dining rooms and on harbour cruises; Shenzhen for modern venues, technology showrooms, factory visits and large conferences.",
         ],
       },
       {

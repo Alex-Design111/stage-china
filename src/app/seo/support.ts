@@ -22,11 +22,11 @@ export const SUPPORT = {
     {
       h: "What we take off your plate",
       p: [
-        "Planning an event in China from abroad means new languages, payment systems and local rules. Suppliers quote in Chinese, venues expect a local contract, and permits depend on the city and the site. We handle all of it in China.",
+        "Planning an event in China from abroad means new languages, payment systems and local rules. Suppliers often work in Chinese, venues expect a local contract, and permits depend on the city and the site. We handle all of it in China.",
       ],
       list: [
         "Venue scouting, site visits and contracts",
-        "Supplier sourcing, quotations and contracts in China",
+        "Supplier sourcing and contracts in China",
         "Permits and approvals for venues, performances and heritage sites",
         "Stage, set and décor production from your designs or ours",
         "Sound, lighting, LED, special effects and show control",
@@ -37,11 +37,11 @@ export const SUPPORT = {
     },
     {
       h: "One producer",
-      p: ["One contact runs your project and reports to you in English, Russian or Italian, from the first quote to load-out."],
+      p: ["One contact runs your project and reports to you in English, Russian or Italian, from the first call to load-out."],
     },
     {
-      h: "Clear numbers",
-      p: ["Itemised quotations and a production timeline with a tracked status for every item. We accept payments from abroad in different currencies."],
+      h: "Production schedule",
+      p: ["Your producer shares a timeline for design approvals, fabrication, installation and rehearsals."],
     },
     {
       h: "Our own team on the ground",
@@ -54,9 +54,13 @@ export const SUPPORT = {
   ] as TextBlock[],
   cases: ["great-wall-gala-beijing", "conference-1000-beijing", "gala-1000-beijing", "wild-dining-yangshuo"],
   faq: [
+    {q:"Can you help with a pitch from Singapore?",a:"Send your presentation deadline, guest count, city and the elements you need costed. Tell us which numbers are for comparison and which need supplier confirmation."},
+    {q:"Who handles client calls and white-label production?",a:"Your agency leads the client relationship. Before the first call, agree who will present, whose branding to use and how to share supplier documents."},
+    {q:"How do we review a venue from Europe or the US?",a:"Send your event planner’s requirements for room dimensions, load-in, sightlines and power. Ask about a video walkthrough and agree what needs checking before you approve the venue."},
+    {q:"How should we handle changes across several cities?",a:"Give each revision a date and name an approver. We can identify which suppliers and rehearsal times a change affects in each city."},
     { q: "Do you work with agencies?", a: "Yes. Many of our projects come from agencies and planners abroad. We work to your brief, and keep you informed at every step." },
     { q: "Can you produce our creative design in China?", a: "Yes. Send us your designs and specifications; we source, build and run them locally, and flag anything that needs adapting to Chinese materials, venues or rules." },
-    { q: "How do you price?", a: "Itemised quotations, line by line, so agencies can add their fee and present them to their client. We accept payments from abroad in different currencies." },
+
     { q: "Which languages do you work in?", a: "English, Russian, Italian and Chinese." },
     { q: "Do you work with private clients?", a: "Yes. Individuals and families planning a private celebration or event in China get the same team and production standard as our corporate clients." },
     { q: "Can you also handle hotels, transfers and excursions?", a: "Yes. As part of New Imagination DMC Group China we can run the whole programme, or only the production part if you have a DMC already." },
